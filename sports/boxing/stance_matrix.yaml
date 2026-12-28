@@ -1,0 +1,235 @@
+schema_version: "0.3.0"
+sport: "boxing"
+title: "Symmetric 4-Zone Stance & Range State Machine Chassis (Boxing)"
+
+constants:
+  exchanges_per_round: 10
+  open_stance_switch_threshold: 0.56
+  open_stance_switch_min_round: 4
+  body_shot_fatigue_weight: 0.20
+  knockdown_carryover_decay: 0.58
+  round_execution_sigma: 0.34
+  judge_observation_sigma: 0.28
+  # How far a man's whole night strays from his usual rates. Not guesses: set so that simulated fights
+  # stray from forecast as far as real ones do (engine/adjusted_rates.py; a test checks the match).
+  night_output_sigma: 0.24
+  night_accuracy_sigma: 0.41
+  # Chance that a knockdown ends the fight there, before the man's composure cuts it, and how much of the
+  # damage term counts. Set so that simulated fights end early as often as real ones, with and without a
+  # knockdown (engine/stoppages.py; a test checks the match). The shape of the damage term is still a guess.
+  stoppage_per_knockdown: 0.51
+  stoppage_from_damage: 0.39
+
+zones:
+  - zone_id: "outer_range"
+    label: "Outer Range (Reach Barrier & Jab Control)"
+    archetype_edge: "outside_boxer"
+    description: >
+      Long-range perimeter favoring the longer-reach, higher-accuracy fighter with
+      low metabolic expenditure and minimal stoppage risk.
+    tactical_mechanics:
+      - "Reach-barrier range control & stabbing chest/body jab"
+      - "Lead-hand timing traps & perimeter footwork resets"
+    base_transition_probs:
+      outer_range: 0.30
+      entry_battle: 0.52
+      mid_pocket: 0.12
+      clinch_reset: 0.06
+    mechanics:
+      volume_mult: 0.82
+      accuracy_mult: 1.08
+      power_shock_mult: 0.52
+      reach_advantage_weight: 0.42
+      pressure_advantage_weight: -0.22
+      counter_advantage_weight: 0.26
+      exertion_mult: 0.80
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+
+  - zone_id: "entry_battle"
+    label: "Entry Battle (Lead-Foot War & Pull-Counter Zone)"
+    archetype_edge: "contested"
+    description: >
+      Primary tactical transition zone where multi-angle split-step feints contest
+      micro-step pull-counters and check hooks.
+    tactical_mechanics:
+      - "Hick's Law multi-angle feint branching vs. Quiet Eye torso fixation"
+      - "Open-stance outside lead-foot battle & check-hook counter window"
+    base_transition_probs:
+      outer_range: 0.24
+      entry_battle: 0.32
+      mid_pocket: 0.32
+      clinch_reset: 0.12
+    mechanics:
+      volume_mult: 1.04
+      accuracy_mult: 1.00
+      power_shock_mult: 0.98
+      reach_advantage_weight: 0.12
+      pressure_advantage_weight: 0.08
+      counter_advantage_weight: 0.18
+      exertion_mult: 1.02
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+
+  - zone_id: "mid_pocket"
+    label: "Mid-Pocket (Burst Combinations & Blind-Spot Pivots)"
+    archetype_edge: "pocket_pressure"
+    description: >
+      High-velocity interior exchange zone amplifying combination output, clean power
+      shock hazard, body-shot landings, and anaerobic metabolic load.
+    tactical_mechanics:
+      - "4-6 punch combination bursts & right-hook counter-leans"
+      - "High-impulse knockdown/crisis hazard & anaerobic load spike"
+    base_transition_probs:
+      outer_range: 0.14
+      entry_battle: 0.24
+      mid_pocket: 0.32
+      clinch_reset: 0.30
+    mechanics:
+      volume_mult: 1.38
+      accuracy_mult: 1.10
+      power_shock_mult: 1.65
+      reach_advantage_weight: -0.18
+      pressure_advantage_weight: 0.40
+      counter_advantage_weight: -0.14
+      exertion_mult: 1.36
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+
+  - zone_id: "clinch_reset"
+    label: "Clinch Reset (Inside Frame & Tempo Neutralization)"
+    archetype_edge: "clinch_controller"
+    description: >
+      Inside tie-up and forearm framing extinguishing multi-punch bursts, dampening
+      shock follow-ups, and resetting back toward outer range.
+    tactical_mechanics:
+      - "Step-in forearm frame neutralizing follow-up bursts"
+      - "Crisis stabilization & low-exertion ring reset"
+    base_transition_probs:
+      outer_range: 0.60
+      entry_battle: 0.28
+      mid_pocket: 0.04
+      clinch_reset: 0.08
+    mechanics:
+      volume_mult: 0.48
+      accuracy_mult: 0.72
+      power_shock_mult: 0.24
+      reach_advantage_weight: 0.08
+      pressure_advantage_weight: -0.30
+      counter_advantage_weight: 0.24
+      exertion_mult: 0.72
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+
+# open_stance_straight_exposure: how open this style is to the other man's back hand when their stances are
+# opposite. Southpaws are open too. Theirs is a judgement of size, not a measurement: turning southpaw wins an
+# average man 1 to 2 more fights in 100. A study of 10,445 careers found an edge about that small, but career
+# records are not single fights (docs/reviews/southpaw_edge.md; a test checks it). How open each orthodox
+# guard is has no source.
+tactical_modes:
+  - mode_id: "philly_shell_classic"
+    label: "Classic Philly Shell (Shoulder Roll)"
+    applicable_matchup: "closed_stance"
+    description: "Orthodox shoulder-roll default: elite closed-stance deflection, with open-stance straight-left exposure before mode switching."
+    pocket_entry_bias: -0.04
+    outer_range_bias: 0.12
+    clinch_reset_bias: 0.08
+    open_stance_straight_exposure: 0.24
+    counter_precision_bonus: 0.08
+    pocket_power_bonus: -0.04
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Modeled prior for orthodox opponents. Against Judah (2006) he held this low front hand in about a quarter of frames; see docs/reviews/judah_2006_guard_log.md."
+
+  - mode_id: "high_guard_open_stance"
+    label: "Open-Stance High-Guard Shell + Lead Right + Check Hook"
+    applicable_matchup: "open_stance"
+    description: "Both hands high all the time: closes the open-stance straight-left corridor and raises outer control, lead-right counters, and clinch resets."
+    pocket_entry_bias: -0.18
+    outer_range_bias: 0.18
+    clinch_reset_bias: 0.22
+    open_stance_straight_exposure: 0.03
+    counter_precision_bonus: 0.15
+    pocket_power_bonus: -0.04
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Modeled prior. The Judah (2006) tape does not show Mayweather changing to this mid-fight (docs/reviews/judah_2006_guard_log.md). Still used for Mayweather 2015, which nobody has checked on tape."
+
+  # The two guards above, blended by how high his hands were against Judah (docs/reviews/judah_2006_guard_log.csv):
+  # a high frame counts one, a middle frame a half, averaged over both coders. tests/test_simulation.py recomputes it.
+  - mode_id: "mixed_guard_open_stance"
+    label: "Mixed Guard vs. Southpaws (high, middle and low hands)"
+    applicable_matchup: "open_stance"
+    description: "Neither a shoulder roll nor a high guard: his hands move between the two all night."
+    pocket_entry_bias: -0.115
+    outer_range_bias: 0.152
+    clinch_reset_bias: 0.155
+    open_stance_straight_exposure: 0.128
+    counter_precision_bonus: 0.117
+    pocket_power_bonus: -0.040
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: "https://www.youtube.com/watch?v=Hivpd15aiQ4"
+    verification_note: "The mix is counted from one fight. What each guard is worth is still our estimate."
+
+  - mode_id: "roach_two_handed_southpaw"
+    label: "Two-Handed Multi-Angle Southpaw Geometry"
+    applicable_matchup: "both"
+    description: "Split-step outside lead-foot entries, live lead right hook, and 45-degree blind-spot pivot exits."
+    pocket_entry_bias: 0.18
+    outer_range_bias: -0.10
+    clinch_reset_bias: -0.08
+    open_stance_straight_exposure: 0.04
+    counter_precision_bonus: 0.04
+    pocket_power_bonus: 0.14
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Film-derived peak southpaw geometry (Hatton 2009, Cotto 2009)."
+
+  - mode_id: "fast_southpaw"
+    label: "Speed-First Counter-Attacking Southpaw"
+    applicable_matchup: "both"
+    description: "Sharp straight-left speed darts disrupting early rounds with lighter pocket durability."
+    pocket_entry_bias: 0.10
+    outer_range_bias: 0.02
+    clinch_reset_bias: -0.04
+    open_stance_straight_exposure: 0.04
+    counter_precision_bonus: 0.06
+    pocket_power_bonus: 0.04
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Film-derived fast-southpaw archetype (Judah 2006)."
+
+  - mode_id: "pressure_orthodox"
+    label: "Forward Orthodox Boxer-Puncher"
+    applicable_matchup: "both"
+    description: "Conventional high-guard forward pressure behind stiff jab and body hooks."
+    pocket_entry_bias: 0.10
+    outer_range_bias: -0.04
+    clinch_reset_bias: -0.04
+    open_stance_straight_exposure: 0.06
+    counter_precision_bonus: 0.00
+    pocket_power_bonus: 0.08
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Standard orthodox pressure archetype (Cotto 2009, Mosley 2010)."
+
+  - mode_id: "diminished_2015_southpaw"
+    label: "Aging Southpaw"
+    applicable_matchup: "both"
+    description: "Fewer lead-hand hooks and fewer breaches of the pocket, reflecting age. No injury is assumed."
+    pocket_entry_bias: -0.16
+    outer_range_bias: -0.04
+    clinch_reset_bias: 0.12
+    open_stance_straight_exposure: 0.04
+    counter_precision_bonus: -0.08
+    pocket_power_bonus: -0.18
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Our estimate of how Pacquiao's style had aged by 2015. It has no source."

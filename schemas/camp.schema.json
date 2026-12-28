@@ -1,0 +1,244 @@
+{
+  "$defs": {
+    "CampMemberRecord": {
+      "additionalProperties": false,
+      "description": "Observable structural record of a key training camp team member.",
+      "properties": {
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "function_note": {
+          "minLength": 1,
+          "title": "Function Note",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_2_editorial_record"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "provenance_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Url"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "name",
+        "function_note",
+        "status",
+        "verification_note"
+      ],
+      "title": "CampMemberRecord",
+      "type": "object"
+    },
+    "CampModeEffect": {
+      "additionalProperties": false,
+      "description": "Bounded scenario switch effect (controls readiness ceiling, corner bandwidth, variance).",
+      "properties": {
+        "readiness_ceiling_mult": {
+          "maximum": 1.05,
+          "minimum": 0.85,
+          "title": "Readiness Ceiling Mult",
+          "type": "number"
+        },
+        "corner_adaptation_bandwidth": {
+          "maximum": 1.25,
+          "minimum": 0.6,
+          "title": "Corner Adaptation Bandwidth",
+          "type": "number"
+        },
+        "outcome_variance_sigma": {
+          "maximum": 0.2,
+          "minimum": 0.0,
+          "title": "Outcome Variance Sigma",
+          "type": "number"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "readiness_ceiling_mult",
+        "corner_adaptation_bandwidth",
+        "outcome_variance_sigma",
+        "rationale"
+      ],
+      "title": "CampModeEffect",
+      "type": "object"
+    },
+    "EditorialFrictionFact": {
+      "additionalProperties": false,
+      "description": "Observable historical friction record (Tier 2 editorial fact only).",
+      "properties": {
+        "fact_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "source_outlet": {
+          "minLength": 1,
+          "title": "Source Outlet",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "const": "tier_2_editorial_record",
+          "default": "tier_2_editorial_record",
+          "title": "Evidence Tier",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "provenance_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Url"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "summary",
+        "source_outlet",
+        "status",
+        "verification_note"
+      ],
+      "title": "EditorialFrictionFact",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Layer 4: Top-level schema for data/camps/*.yaml.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "fighter_id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Fighter Id",
+      "type": "string"
+    },
+    "camp_window_label": {
+      "minLength": 1,
+      "title": "Camp Window Label",
+      "type": "string"
+    },
+    "environment_summary": {
+      "minLength": 1,
+      "title": "Environment Summary",
+      "type": "string"
+    },
+    "camp_locations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Camp Locations",
+      "type": "array"
+    },
+    "core_team": {
+      "items": {
+        "$ref": "#/$defs/CampMemberRecord"
+      },
+      "minItems": 3,
+      "title": "Core Team",
+      "type": "array"
+    },
+    "documented_friction_factors": {
+      "items": {
+        "$ref": "#/$defs/EditorialFrictionFact"
+      },
+      "minItems": 1,
+      "title": "Documented Friction Factors",
+      "type": "array"
+    },
+    "camp_modes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CampModeEffect"
+      },
+      "propertyNames": {
+        "enum": [
+          "optimal_alignment",
+          "historical_variance"
+        ]
+      },
+      "title": "Camp Modes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fighter_id",
+    "camp_window_label",
+    "environment_summary",
+    "camp_locations",
+    "core_team",
+    "documented_friction_factors",
+    "camp_modes"
+  ],
+  "title": "CampEcosystemProfile",
+  "type": "object"
+}

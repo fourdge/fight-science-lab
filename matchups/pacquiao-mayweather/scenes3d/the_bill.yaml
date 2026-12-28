@@ -1,0 +1,138 @@
+schema_version: "0.3.0"
+scene_id: "the_bill"
+title: "The Bill"
+question: "What is it costing him?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 54.0
+audio_filename: "scene3d_the_bill.m4a"
+other_fighter_file: "fighters/cotto_2009.yaml"
+shots: ["closing_in", "body_shots", "it_wore_him_down", "round_nine"]
+
+# Scene 8 of the 3D film, from SCRIPT_3D.md. The camera work is in film3d/shots/the_bill.py and takes every time from
+# this file. Rounds seven to nine of the film's one fight. Pacquiao wins two of them, and it looks as if the body shots
+# did it. They take very little out of Mayweather (engine/story.py, `bill`), so the scene says so.
+# tests/test_story.py fails if any of that stops being true.
+beats:
+  - beat_id: "closing_in"
+    start_sec: 0.0
+    end_sec: 11.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "Mayweather had come back, and Pacquiao goes to work on his body."
+    lines:
+      - {at: 0.8, text: "Mayweather took rounds five and six to draw level."}
+      - {at: 4.2, text: "But Pacquiao wins seven, and eight."}
+      - {at: 7.2, text: "So Mayweather is two rounds behind again."}
+
+  - beat_id: "body_shots"
+    start_sec: 11.0
+    end_sec: 32.2
+    shows: "simulated"
+    note: "What a body shot takes out of a man is our estimate. Fighter stats not yet verified"
+    idea: "It looks like the reason he is losing. It isn't: the bill is real, and he can pay it."
+    lines:
+      - {at: 11.8, text: "On a normal night, Mayweather takes about {b_body_usual} body shots."}
+      - {at: 17.1, text: "Tonight he takes {b_body_here}."}
+      - {at: 20.5, text: "They're meant to slow a man down, and they do."}
+      - {at: 24.0, text: "But not by much."}
+      - {at: 26.2, text: "By the end, he throws about {b_late_drop} fewer punches a round."}
+      - {at: 30.3, text: "He can afford that."}
+
+  - beat_id: "it_wore_him_down"
+    start_sec: 32.2
+    end_sec: 43.4
+    shows: "real_fight"
+    note: "Movement is drawn, not recorded"
+    idea: "The same pressure broke one very good man, and Mayweather outlasted that man too."
+    lines:
+      - {at: 32.3, text: "Not everyone can. Miguel Cotto, 2009."}
+      - {at: 36.8, text: "Pacquiao kept throwing until Cotto slowed down."}
+      - {at: 40.3, text: "In round twelve, the referee stopped it."}
+    source:
+      source_label: "Drawn from Associated Press reports, in The Gleaner and on Fox News"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://mobile.jamaica-gleaner.com/20091116/sports/sports8.php"
+      more_refs: ["https://www.foxnews.com/sports/mayweather-wins-unanimously-over-cotto.print"]  # the 2012 fight
+
+  - beat_id: "round_nine"
+    start_sec: 43.4
+    end_sec: 54.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "A close round goes against him, and his lead is down to one."
+    lines:
+      - {at: 44.3, text: "Round nine goes to Mayweather."}
+      - {at: 48.7, text: "One round between them."}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+# The deepest punches in the film, and his breath after each one. Nobody breathes over a chart.
+sounds:
+  # Rounds seven and eight
+  - {at: 0.0, sound: "crowd_murmur", take: 2, until: 11.4, level: 0.34}
+  - {at: 0.0, sound: "footwork", take: 1, until: 7.6, level: 0.26}
+  - {at: 0.0, sound: "breath_tired", take: 1, until: 2.9, level: 0.42}
+  # He took rounds five and six, so he is the one who lands while that is said
+  - {at: 1.30, sound: "punch_head", take: 4, level: 0.80}
+  - {at: 2.70, sound: "punch_blocked", take: 1, level: 0.50}
+  - {at: 4.30, sound: "punch_body", take: 1, level: 1.0}
+  - {at: 4.37, sound: "exhale", take: 2, level: 0.80}
+  - {at: 4.55, sound: "crowd_swell", take: 1, until: 7.4, level: 0.30}
+  - {at: 4.95, sound: "breath_tired", take: 2, until: 7.1, level: 0.42}
+  - {at: 6.15, sound: "punch_blocked", take: 2, level: 0.45}
+  - {at: 7.20, sound: "punch_body", take: 2, level: 1.0}
+  - {at: 7.27, sound: "exhale", take: 1, level: 0.80}
+  - {at: 7.40, sound: "crowd_roar", take: 2, until: 10.4, level: 0.26}
+  - {at: 7.85, sound: "breath_tired", take: 1, until: 10.9, level: 0.40}
+  # The marks they leave
+  - {at: 11.0, sound: "empty_room", take: 2, until: 32.4, level: 0.16}
+  - {at: 13.40, sound: "punch_body", take: 1, level: 0.42}
+  - {at: 14.10, sound: "punch_body", take: 2, level: 0.42}
+  - {at: 14.80, sound: "punch_body", take: 3, level: 0.42}
+  - {at: 17.75, sound: "punch_body", take: 2, level: 0.60}
+  - {at: 18.25, sound: "punch_body", take: 4, level: 0.72}
+  - {at: 19.0, sound: "heartbeat", take: 1, until: 26.0, level: 0.40}
+  # One round's punches, hung up to be counted, and the few that go missing
+  - {at: 26.3, sound: "punch_miss", take: 1, level: 0.42}
+  - {at: 26.75, sound: "punch_miss", take: 2, level: 0.42}
+  - {at: 27.2, sound: "punch_miss", take: 1, level: 0.42}
+  - {at: 28.35, sound: "time_stops", take: 1, level: 0.22}
+  - {at: 30.95, sound: "punch_miss", take: 2, level: 0.45}
+  - {at: 31.0, sound: "exhale", take: 2, level: 0.38}
+  # For real
+  - {at: 32.1, sound: "projector", take: 1, until: 43.2, level: 0.34}
+  - {at: 32.3, sound: "crowd_murmur", take: 1, until: 40.8, level: 0.30}
+  - {at: 33.85, sound: "punch_head", take: 2, level: 0.42}
+  - {at: 34.45, sound: "punch_body", take: 2, level: 0.60}
+  - {at: 35.05, sound: "punch_head", take: 3, level: 0.46}
+  - {at: 37.65, sound: "punch_blocked", take: 1, level: 0.45}
+  - {at: 38.15, sound: "punch_head", take: 1, level: 0.75}
+  - {at: 38.65, sound: "punch_blocked", take: 2, level: 0.45}
+  - {at: 39.15, sound: "punch_head", take: 4, level: 0.55}
+  - {at: 40.6, sound: "crowd_roar", take: 1, until: 43.8, level: 0.36}
+  # Round nine
+  - {at: 43.3, sound: "crowd_swell", take: 2, until: 48.6, level: 0.36}
+  - {at: 43.4, sound: "footwork", take: 1, until: 47.0, level: 0.26}
+  - {at: 43.6, sound: "breath_tired", take: 2, until: 46.9, level: 0.30}
+  - {at: 45.60, sound: "punch_miss", take: 1, level: 0.40}
+  - {at: 47.10, sound: "punch_head", take: 2, level: 0.85}
+  - {at: 47.25, sound: "crowd_gasp", take: 1, until: 50.2, level: 0.40}
+  - {at: 50.35, sound: "bell", take: 1, level: 0.75}
+  - {at: 50.6, sound: "crowd_applause", take: 1, until: 53.9, level: 0.34}
+  - {at: 51.2, sound: "breath_recovers", take: 1, until: 53.8, level: 0.30}
+  - {at: 51.9, sound: "stool", take: 1, level: 0.45}
+  - {at: 52.15, sound: "stool", take: 2, level: 0.40}
+
+real_fight:
+  opponent: "Miguel Cotto"
+  date_label: "November 14, 2009"
+  round: 12
+  quote: "…until Cotto began to slow down, and then pursuing him relentlessly until the fight finally ended."
+  quoted: "Associated Press"
+  cards: ["109-99", "108-99", "108-100"]
+  cards_ref: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Miguel_Cotto"
+  verdict: "Pacquiao, by stoppage in round 12"
+  won_by: "a"
+  note: "Mayweather beat Cotto on May 5, 2012, and “seemed to wear him down in the final rounds” (Associated Press)."

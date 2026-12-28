@@ -1,0 +1,47 @@
+{
+  "name": "fight-science-lab-video",
+  "version": "0.1.0",
+  "description": "Video-as-Code Remotion telemetry documentary for Fight Science Lab",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "d3-scale": "^4.0.2",
+    "d3-shape": "^3.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.551",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.1.8",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "postinstall": "node scripts/sync-assets.mjs",
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "pretypecheck": "node scripts/sync-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "prelint": "node scripts/sync-assets.mjs",
+    "lint": "eslint src && tsc --noEmit",
+    "render:pilot": "remotion render src/index.ts PilotScenes1And2 out/pilot_scenes_1_2.mp4",
+    "render:scene": "remotion render src/index.ts",
+    "render:still": "remotion still src/index.ts PilotScenes1And2 out/pilot_frame_750.png --frame=750",
+    "upgrade": "remotion upgrade"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

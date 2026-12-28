@@ -1,0 +1,327 @@
+schema_version: "0.3.0"
+scene_id: "what_we_know"
+title: "What We Know"
+question: "So who wins?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 154.4
+audio_filename: "scene3d_what_we_know.m4a"
+other_stance: "orthodox"
+shots: ["who_wins", "first_night", "dont_bet", "two_nights", "another_night", "wrong_numbers", "the_judges", "our_opinion", "suppose", "second_night"]
+
+# Scene 10 of the 3D film, from SCRIPT_3D.md. The camera work is in film3d/shots/what_we_know.py and takes every time
+# from this file. The two imagined fights are in film3d/imagined.py, built from film3d/highlights.py.
+#
+# Rules this scene lives by (tests/test_story.py and tests/test_film3d.py):
+#   - Every move in an imagined fight names the real fight it came from. No source, no move.
+#   - Neither imagined fight ends in a knockout, and both are 22 seconds long.
+#   - Our opinion never appears without the words that say it is one, or without the first answer beside it.
+#   - The failed test comes straight after "We picked all four winners."
+beats:
+  - beat_id: "who_wins"
+    start_sec: 0.0
+    end_sec: 9.4
+    shows: "simulated"
+    note: "His guard is taken from one fight on tape. Fighter stats not yet verified"
+    idea: "The honest answer is a lean, not a pick."
+    lines:
+      - {at: 0.9, text: "So who wins?"}
+      - {at: 3.1, text: "With our best numbers, Mayweather wins {b_win_fight} in a hundred. Pacquiao, {a_win_fight}."}
+
+  # Mayweather's night. Sources: SCRIPT_3D.md, "Where each move comes from".
+  - beat_id: "first_night"
+    start_sec: 9.4
+    end_sec: 31.4
+    shows: "imagined"
+    idea: "One night it could have been, made only of things these two men have really done."
+    moves:
+      - {at: 10.90, by: "b", move: "Straight right", fight: "Judah, 2006", source_ref: "https://www.irishexaminer.com/sport/othersport/arid-30675458.html"}
+      - {at: 13.10, by: "a", move: "Double jab, then the left to the body", fight: "De La Hoya, 2008, round 2", source_ref: "https://www.philstar.com/headlines/2008/12/08/421874/mismatch-century"}
+      - {at: 16.45, by: "b", move: "Leans back from the jab, then the right", fight: "Mosley, 2010", source_ref: "https://mmasucka.com/news/the-floyd-mayweather-style-guide-part-1-offensive-variety/"}
+      - {at: 18.70, by: "a", move: "Punches on the ropes", fight: "De La Hoya, 2008, round 7", source_ref: "https://www.philstar.com/headlines/2008/12/08/421874/mismatch-century"}
+      - {at: 21.15, by: "b", move: "Holds on", fight: "Mosley, 2010, round 2", source_ref: "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"}
+      - {at: 23.70, by: "b", move: "Check hook", fight: "Hatton, 2007, round 10", source_ref: "https://www.skysports.com/boxing/news/2956082/rickys-dream-ruined"}
+      - {at: 26.90, by: "b", move: "Hard right hands", fight: "Mosley, 2010, rounds 6 and 7", source_ref: "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"}
+      - {at: 28.35, by: "a", move: "Waves him in", fight: "Cotto, 2009, round 3", source_ref: "https://www.si.com/more-sports/2009/11/15/pacquiao-cottoblog"}
+
+  - beat_id: "dont_bet"
+    start_sec: 31.4
+    end_sec: 36.0
+    shows: "illustrated"
+    note: "One night we imagined. In a hundred, he wins {b_win_fight}, and Pacquiao {a_win_fight}"
+    idea: "What we have just watched is a drawing, not a prediction."
+    lines:
+      - {at: 32.3, text: "Mayweather has a slight edge, but we wouldn't bet on it."}
+
+  - beat_id: "two_nights"
+    start_sec: 36.0
+    end_sec: 48.0
+    shows: "real_fight"
+    note: "Movement is drawn, not recorded"
+    idea: "Two men who had just met can have a very different night the next time."
+    lines:
+      - {at: 36.4, text: "Because no fighter has the same night twice."}
+      - {at: 39.6, text: "Marcos Maidana fought Mayweather twice in 2014."}
+      - {at: 43.3, text: "He landed {rematch_first} punches. Then {rematch_second}."}
+    source:
+      source_label: "Punch counts as printed by CBS Philadelphia and Fox Sports"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://www.cbsnews.com/philadelphia/news/floyd-mayweather-jr-wins-tough-fight/"
+      more_refs: ["https://www.foxsports.com/stories/boxing/mayweather-overcomes-apparent-bite-to-get-win-over-maidana"]
+
+  - beat_id: "another_night"
+    start_sec: 48.0
+    end_sec: 56.8
+    shows: "simulated"
+    note: "Set by how far {night_fights} real fights strayed from what each man usually does. Fighter stats not yet verified"
+    idea: "Who turns up on the night can change the result."
+    lines:
+      - {at: 48.6, text: "So we gave every fight a different night, and changed nothing else."}
+      - {at: 52.9, text: "{other_night} times in a hundred, the result changed."}
+
+  - beat_id: "wrong_numbers"
+    start_sec: 56.8
+    end_sec: 72.4
+    shows: "simulated"
+    note: "How far off each number could be: from the real fights where we can, our guess where we can't"
+    idea: "We can't name a winner, and neither can anyone else."
+    lines:
+      - {at: 57.3, text: "And our numbers could be wrong. So we changed them all a little, {worlds} times."}
+      - {at: 62.7, text: "Eight times in ten, Pacquiao came out between {a_win_low} and {a_win_high} in a hundred."}
+      - {at: 68.2, text: "So anyone who says they know is guessing, and that includes us."}
+
+  - beat_id: "the_judges"
+    start_sec: 72.4
+    end_sec: 77.7
+    shows: "simulated"
+    note: "Out of the same {worlds} re-runs. Fighter stats not yet verified"
+    idea: "Some things stay true however wrong we are."
+    lines:
+      - {at: 73.0, text: "But some things hardly moved. It usually goes to the judges."}
+
+  # The one run of the final test (docs/reviews/final_test.md). Its seven settings were switched off together, so
+  # never say that solving him was tested alone. All four winners is weak evidence, so the failure comes right after.
+  - beat_id: "final_test"
+    start_sec: 77.7
+    end_sec: 92.4
+    shows: "simulated"
+    note: "The pass marks were fixed before we counted any punches. Fighter stats not yet verified"
+    idea: "We tested ourselves on real fights, and we failed."
+    lines:
+      - {at: 77.9, text: "We kept {held_out} real fights back, and tested ourselves on them once."}
+      - {at: 82.0, text: "We picked all {held_out} winners."}
+      - {at: 84.2, text: "But we missed three of our six marks, so we failed."}
+      - {at: 88.3, text: "And our ideas, including how fast he reads him, didn't help us call the rounds."}
+
+  # Our opinion. His side of it stays on screen for as long as ours does, from his statement, which calls his last offer
+  # "a fair compromise": https://rapradar.com/2010/01/08/floyd-mayweather-on-fight-cancellation/
+  # Say "we think". Never say he was afraid, or that anything here is proven: nobody measured it.
+  - beat_id: "our_opinion"
+    start_sec: 92.4
+    end_sec: 107.2
+    shows: "illustrated"
+    note: "Our opinion, not a finding. Mayweather said he had offered a fair compromise"
+    idea: "We have an opinion about the drama, and it is only that."
+    lines:
+      - {at: 93.56, text: "We left the drama out on purpose."}
+      - {at: 95.9, text: "But we do have an opinion about it."}
+      - {at: 98.4, text: "A fighter who's happy with a fight doesn't keep finding problems with it."}
+      - {at: 102.4, text: "We think this one was in Mayweather's head."}
+      - {at: 105.2, text: "Nobody can measure that."}
+
+  - beat_id: "suppose"
+    start_sec: 107.2
+    end_sec: 116.8
+    shows: "simulated"
+    note: "What if. Our opinion, not a finding. Mayweather said he had offered a fair compromise. Stats not yet verified"
+    idea: "If the fight was in Mayweather's head, it is Pacquiao's fight."
+    lines:
+      - {at: 107.7, text: "So suppose it's true, and it gives him a typical bad night."}
+      - {at: 111.4, text: "Then Pacquiao wins {a_win_in_his_head} in a hundred. Mayweather, {b_win_in_his_head}."}
+
+  # Pacquiao's night.
+  - beat_id: "second_night"
+    start_sec: 116.8
+    end_sec: 138.8
+    shows: "imagined"
+    idea: "The other night it could have been."
+    moves:
+      - {at: 117.10, by: "a", move: "Taps his gloves together", fight: "Cotto, 2009, round 11", source_ref: "https://www.si.com/more-sports/2009/11/15/pacquiao-cottoblog"}
+      - {at: 118.10, by: "a", move: "In and out, quick lefts", fight: "De La Hoya, 2008, round 1", source_ref: "https://philboxing.com/story-20792"}
+      - {at: 120.70, by: "a", move: "Right hook round the guard", fight: "Hatton, 2009, round 1", source_ref: "https://www.si.com/more-sports/2009/05/04/04-0manny-pacquiao-kos-ricky-hatton"}
+      - {at: 124.25, by: "b", move: "Steps back, counter right", fight: "Mosley, 2010, round 5", source_ref: "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"}
+      - {at: 126.10, by: "a", move: "On the ropes, taking it", fight: "Cotto, 2009, round 4", source_ref: "https://www.boxinginsider.com/headlines/pacquiao-defeats-miguel-cotto-with-a-tko-in-12/"}
+      - {at: 127.85, by: "a", move: "Fires back from every side", fight: "Cotto, 2009, round 7", source_ref: "https://www.si.com/more-sports/2009/11/15/pacquiao-cottoblog"}
+      - {at: 130.90, by: "a", move: "Big left hand", fight: "Cotto, 2009, round 4", source_ref: "https://www.boxinginsider.com/headlines/pacquiao-defeats-miguel-cotto-with-a-tko-in-12/"}
+      - {at: 132.70, by: "b", move: "Holds on", fight: "Mosley, 2010, round 2", source_ref: "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"}
+      - {at: 134.00, by: "a", move: "Punch after punch in the corner", fight: "De La Hoya, 2008, round 7", source_ref: "https://philboxing.com/story-20792"}
+
+  - beat_id: "how_long"
+    start_sec: 138.8
+    end_sec: 154.4
+    shows: "simulated"
+    note: "Every simulated number in this film rests on figures we still have to check"
+    idea: "The film's whole argument, in two lines, and an invitation."
+    lines:
+      - {at: 140.9, text: "In our model, it comes down to how fast Mayweather reads him."}
+      - {at: 144.47, text: "Real fights haven't backed that up, so it's still an open question."}
+      - {at: 149.1, text: "If you can prove us wrong, please do."}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+# The two imagined fights are the loudest part of the film. Everything after the second is quiet.
+sounds:
+  # Waiting to be told
+  - {at: 0.0, sound: "crowd_murmur", take: 2, until: 9.6, level: 0.16}
+  - {at: 0.3, sound: "heartbeat", take: 1, until: 9.3, level: 0.34}
+  - {at: 8.75, sound: "time_starts", take: 1, until: 9.5, level: 0.30}
+  # The first imagined fight. One crowd all the way through, going up and down with it, and a new voice for each big blow
+  - {at: 9.4, sound: "bell", take: 1, level: 0.80}
+  - {at: 9.4, sound: "crowd_surge", take: 1, until: 24.0, level: 0.62}
+  - {at: 9.5, sound: "footwork", take: 1, until: 15.4, level: 0.36}
+  - {at: 10.35, sound: "step_heavy", take: 1, level: 0.55}
+  - {at: 10.90, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 11.05, sound: "crowd_ooh", take: 1, level: 0.55}
+  - {at: 13.10, sound: "punch_blocked", take: 1, level: 0.62}
+  - {at: 13.48, sound: "punch_blocked", take: 2, level: 0.66}
+  - {at: 14.15, sound: "punch_body", take: 1, level: 1.0}
+  - {at: 14.22, sound: "exhale", take: 2, level: 0.70}
+  - {at: 16.15, sound: "time_stops", take: 1, until: 17.3, level: 0.30}
+  - {at: 16.45, sound: "punch_miss", take: 1, level: 0.35}
+  - {at: 17.40, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 17.55, sound: "crowd_ooh", take: 2, level: 0.55}
+  - {at: 18.4, sound: "ropes", take: 1, until: 21.2, level: 0.60}
+  - {at: 19.3, sound: "crowd_swell", take: 1, until: 23.8, level: 0.50}
+  - {at: 18.70, sound: "punch_blocked", take: 1, level: 0.70}
+  - {at: 18.98, sound: "punch_blocked", take: 2, level: 0.70}
+  - {at: 19.30, sound: "punch_head", take: 3, level: 0.92}
+  - {at: 19.62, sound: "punch_blocked", take: 1, level: 0.72}
+  - {at: 19.94, sound: "punch_body", take: 3, level: 0.92}
+  - {at: 20.28, sound: "punch_head", take: 4, level: 0.95}
+  - {at: 20.60, sound: "punch_blocked", take: 2, level: 0.70}
+  - {at: 21.15, sound: "clinch", take: 1, until: 22.4, level: 0.60}
+  - {at: 22.4, sound: "footwork", take: 2, until: 23.7, level: 0.42}
+  - {at: 23.70, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 23.78, sound: "time_stops", take: 2, until: 25.0, level: 0.34}
+  - {at: 25.0, sound: "crowd_gasp", take: 1, until: 28.4, level: 0.60}
+  - {at: 25.2, sound: "crowd_surge", take: 2, until: 31.5, level: 0.66}
+  - {at: 25.62, sound: "ropes", take: 2, until: 26.5, level: 0.75}
+  - {at: 25.66, sound: "step_heavy", take: 2, level: 0.70}
+  - {at: 26.90, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 27.62, sound: "punch_head", take: 3, level: 1.0}
+  - {at: 27.75, sound: "crowd_ooh", take: 3, level: 0.60}
+  - {at: 29.6, sound: "crowd_roar", take: 2, until: 31.5, level: 0.60}
+  - {at: 28.35, sound: "exhale", take: 1, level: 0.55}
+  - {at: 29.56, sound: "punch_blocked", take: 1, level: 0.75}
+  - {at: 29.82, sound: "punch_head", take: 4, level: 0.90}
+  - {at: 30.08, sound: "punch_head", take: 1, level: 0.90}
+  - {at: 30.34, sound: "punch_blocked", take: 2, level: 0.75}
+  - {at: 30.75, sound: "punch_head", take: 3, level: 1.0}
+  - {at: 30.75, sound: "bell", take: 2, level: 0.80}
+  # It turns into a drawing
+  - {at: 31.2, sound: "pencil", take: 1, until: 34.2, level: 0.42}
+  - {at: 31.4, sound: "empty_room", take: 2, until: 36.2, level: 0.16}
+  # For real, twice
+  - {at: 35.8, sound: "projector", take: 1, until: 48.0, level: 0.32}
+  - {at: 36.0, sound: "crowd_murmur", take: 1, until: 48.2, level: 0.28}
+  - {at: 37.20, sound: "punch_blocked", take: 2, level: 0.30, pan: -0.5}
+  - {at: 37.72, sound: "punch_body", take: 3, level: 0.32, pan: -0.5}
+  - {at: 39.10, sound: "punch_blocked", take: 1, level: 0.30, pan: -0.5}
+  - {at: 40.60, sound: "punch_blocked", take: 1, level: 0.36, pan: -0.5}
+  - {at: 41.00, sound: "punch_body", take: 2, level: 0.40, pan: -0.5}
+  - {at: 41.45, sound: "punch_head", take: 3, level: 0.40, pan: -0.5}
+  - {at: 42.10, sound: "punch_miss", take: 1, level: 0.36, pan: 0.5}
+  - {at: 43.60, sound: "pencil", take: 2, until: 45.2, level: 0.34, pan: -0.4}
+  - {at: 45.60, sound: "pencil", take: 1, until: 46.6, level: 0.34, pan: 0.4}
+  - {at: 46.20, sound: "punch_miss", take: 2, level: 0.36, pan: 0.5}
+  # A hundred fights, then two hundred answers
+  - {at: 47.9, sound: "time_starts", take: 2, until: 49.4, level: 0.24}
+  - {at: 48.2, sound: "crowd_murmur", take: 2, until: 57.2, level: 0.16}
+  - {at: 53.0, sound: "tick", take: 1, until: 55.4, level: 0.40}
+  - {at: 56.9, sound: "empty_room", take: 1, until: 72.6, level: 0.16}
+  - {at: 59.9, sound: "tick", take: 2, until: 62.2, level: 0.42}
+  - {at: 62.9, sound: "time_stops", take: 1, until: 65.6, level: 0.20}
+  - {at: 67.9, sound: "time_starts", take: 1, until: 69.6, level: 0.18}
+  # The table
+  - {at: 72.4, sound: "empty_room", take: 2, until: 92.6, level: 0.14}
+  - {at: 73.40, sound: "page", take: 1, level: 0.34}
+  - {at: 74.05, sound: "page", take: 2, level: 0.36}
+  - {at: 74.75, sound: "page", take: 1, level: 0.40}
+  - {at: 79.20, sound: "pencil", take: 1, until: 81.4, level: 0.30}
+  - {at: 82.10, sound: "pencil", take: 2, until: 83.9, level: 0.40}
+  - {at: 84.45, sound: "pencil", take: 1, until: 86.2, level: 0.34}
+  # The stamp, on the word "failed"
+  - {at: 86.95, sound: "step_heavy", take: 1, level: 0.95}
+  - {at: 86.95, sound: "clapper", take: 2, until: 87.35, level: 0.16}
+  - {at: 89.4, sound: "pencil", take: 1, until: 91.4, level: 0.28}
+  # An empty press room
+  - {at: 92.4, sound: "empty_room", take: 1, until: 107.4, level: 0.22}
+  - {at: 92.7, sound: "lights", take: 2, level: 0.26}
+  - {at: 106.9, sound: "time_starts", take: 2, until: 108.2, level: 0.22}
+  - {at: 107.2, sound: "crowd_murmur", take: 1, until: 116.6, level: 0.16}
+  - {at: 112.3, sound: "tick", take: 1, until: 114.8, level: 0.42}
+  - {at: 116.15, sound: "time_starts", take: 1, until: 116.9, level: 0.32}
+  # The second imagined fight
+  - {at: 116.8, sound: "bell", take: 1, level: 0.80}
+  - {at: 116.8, sound: "crowd_surge", take: 2, until: 121.0, level: 0.62}
+  - {at: 116.9, sound: "footwork", take: 2, until: 120.4, level: 0.42}
+  - {at: 117.10, sound: "punch_jab", take: 1, level: 0.62}
+  - {at: 117.40, sound: "punch_jab", take: 2, level: 0.70}
+  - {at: 118.10, sound: "punch_head", take: 3, level: 0.95}
+  - {at: 118.90, sound: "punch_head", take: 1, level: 0.95}
+  - {at: 119.05, sound: "crowd_ooh", take: 2, level: 0.55}
+  - {at: 120.70, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 120.78, sound: "time_stops", take: 1, until: 122.0, level: 0.34}
+  - {at: 122.0, sound: "crowd_gasp", take: 2, until: 125.4, level: 0.60}
+  - {at: 122.0, sound: "crowd_surge", take: 1, until: 130.4, level: 0.64}
+  - {at: 123.90, sound: "punch_miss", take: 1, level: 0.35}
+  - {at: 124.25, sound: "punch_head", take: 4, level: 1.0}
+  - {at: 124.40, sound: "crowd_ooh", take: 1, level: 0.55}
+  - {at: 127.9, sound: "crowd_roar", take: 3, until: 130.4, level: 0.55}
+  - {at: 125.8, sound: "ropes", take: 1, until: 128.0, level: 0.60}
+  - {at: 126.10, sound: "punch_blocked", take: 1, level: 0.72}
+  - {at: 126.42, sound: "punch_head", take: 3, level: 0.88}
+  - {at: 126.78, sound: "punch_blocked", take: 2, level: 0.72}
+  - {at: 127.12, sound: "punch_head", take: 1, level: 0.92}
+  - {at: 127.85, sound: "punch_head", take: 4, level: 1.0}
+  - {at: 128.12, sound: "punch_blocked", take: 1, level: 0.75}
+  - {at: 128.40, sound: "punch_body", take: 1, level: 1.0}
+  - {at: 128.74, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 129.06, sound: "punch_head", take: 3, level: 1.0}
+  - {at: 130.2, sound: "time_stops", take: 2, until: 131.6, level: 0.32}
+  - {at: 130.90, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 131.1, sound: "crowd_gasp", take: 3, until: 134.2, level: 0.70}
+  - {at: 131.9, sound: "crowd_surge", take: 2, until: 139.2, level: 0.68}
+  - {at: 131.2, sound: "ear_ring", take: 1, until: 133.0, level: 0.34}
+  - {at: 132.70, sound: "clinch", take: 2, until: 133.8, level: 0.60}
+  - {at: 135.8, sound: "crowd_roar", take: 4, until: 139.8, level: 0.62}
+  - {at: 134.00, sound: "punch_blocked", take: 1, level: 0.75}
+  - {at: 134.28, sound: "punch_blocked", take: 2, level: 0.75}
+  - {at: 134.58, sound: "punch_body", take: 2, level: 0.95}
+  - {at: 134.90, sound: "punch_head", take: 4, level: 0.95}
+  - {at: 135.20, sound: "punch_blocked", take: 1, level: 0.75}
+  - {at: 135.48, sound: "punch_blocked", take: 2, level: 0.75}
+  - {at: 135.80, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 136.10, sound: "punch_blocked", take: 1, level: 0.75}
+  - {at: 136.38, sound: "punch_blocked", take: 2, level: 0.75}
+  - {at: 136.92, sound: "punch_head", take: 3, level: 0.92}
+  - {at: 137.20, sound: "punch_blocked", take: 1, level: 0.72}
+  - {at: 137.47, sound: "punch_head", take: 1, level: 0.92}
+  - {at: 137.74, sound: "punch_head", take: 4, level: 0.92}
+  - {at: 138.15, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 138.15, sound: "bell", take: 2, level: 0.80}
+  # And then it is quiet
+  - {at: 138.6, sound: "crowd_applause", take: 1, until: 144.6, level: 0.34}
+  - {at: 143.0, sound: "empty_room", take: 1, until: 154.3, level: 0.12}
+
+# `track` is a piece in film3d/music.yaml, and `start` is how far into it we begin.
+music:
+  # The same stretch at the same level in both imagined fights, so neither man gets the better tune. Its last hit is the
+  # final bell.
+  - {at: 9.4, until: 31.6, track: "simulacra", start: 208.44, level: 0.80}
+  - {at: 116.8, until: 139.0, track: "simulacra", start: 208.44, level: 0.80}
+  # The piece from the opening again, and this time it finishes.
+  - {at: 139.0, until: 154.4, track: "adrift", start: 377.2, level: 0.38, fade_in: 1.2, fade_out: 1.6}
+
+page_address: "toolate.fourdge.com"

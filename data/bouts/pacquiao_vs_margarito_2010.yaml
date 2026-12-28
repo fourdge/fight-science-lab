@@ -1,0 +1,85 @@
+# Official judges' cards from a BoxRec page the repo owner opened and saved in their own browser on Dec 26, 2026.
+# Margarito won round 6 on two cards and round 8 on one.
+# Checks: docs/reviews/boxrec_extract.md
+schema_version: "0.3.0"
+bout_id: "pacquiao_vs_margarito_2010"
+boxers: ["pacquiao", "margarito"]
+result:
+  winner: "pacquiao"
+  method: "decision"
+  ending_round: 12
+  source_url: "https://www.cbsnews.com/news/manny-pacquiao-beats-antonio-margarito/"
+punch_data_unavailable: "No round-by-round counts we may use: CompuBox forbids redistribution, and the sites that print them refuse automated reading. Whole-fight totals are in data/punch_totals.yaml."
+score_rounds:
+  - {round: 1, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 2, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 3, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 4, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 5, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 6, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 7, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 8, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 9, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 10, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 11, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 12, judge: "Juergen Langos", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 1, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 2, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 3, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 4, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 5, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 6, judge: "Glen Rick Crocker", points: {pacquiao: 9, margarito: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 7, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 8, judge: "Glen Rick Crocker", points: {pacquiao: 9, margarito: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 9, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 10, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 11, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 12, judge: "Glen Rick Crocker", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 1, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 2, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 3, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 4, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 5, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 6, judge: "Oren Shellenberger", points: {pacquiao: 9, margarito: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 7, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 8, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 9, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 10, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 11, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {round: 12, judge: "Oren Shellenberger", points: {pacquiao: 10, margarito: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}

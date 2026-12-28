@@ -1,0 +1,460 @@
+schema_version: "0.3.0"
+title: "Whole-fight punch counts, as printed by news and boxing sites"
+evidence_tier: "tier_2_editorial_record"
+
+# CompuBox counts for every bout in matchups/pacquiao-mayweather/validation.yaml, taken only from pages
+# we were allowed to open. Never copy from compuboxdata.com or boxingscene.com: CompuBox forbids
+# redistribution, and BoxingScene refuses automated reading. So does BoxRec, whose totals count only if a
+# person read the page and it is marked as read in data/read_by_hand.yaml.
+#
+# These are fight totals. The held-out test accepts them where there are no round-by-round rows
+# (data/bouts/), but no fighter value may be marked "verified" from this file. See what they imply with:
+# make totals
+#
+# `only_weak` holds counts we found on nothing better than a blog, a forum or Wikipedia. They are kept as
+# leads and never used. rounds_fought counts a part round as a fraction, from the official stoppage time.
+#
+# KNOCKDOWNS are held to a looser rule: Wikipedia will do. A knockdown is a referee's call in front of a
+# crowd, not one company's count. The referee's call stands, unless they took it back. Slips do not count.
+bouts:
+  - bout_id: "de_la_hoya_vs_sturm_2004"
+    date: "2004-06-05"
+    boxers: ["de_la_hoya", "sturm"]
+    rounds_fought: 12
+    punches:
+      de_la_hoya: {thrown: 792, landed: 188}
+      sturm: {thrown: 541, landed: 234}
+    sources:
+      - "https://www.vice.com/de/article/wie-seine-bitterste-niederlage-felix-sturm-weltberuehmt-machte-271/"
+    only_weak:
+      punches:
+        de_la_hoya: {power_thrown: 394, power_landed: 130}
+        sturm: {power_thrown: 235, power_landed: 122}
+      sources:
+        - "https://en.wikipedia.org/wiki/Oscar_De_La_Hoya_vs._Felix_Sturm"
+    knockdowns_scored: {de_la_hoya: 0, sturm: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Oscar_De_La_Hoya_vs._Felix_Sturm"
+    note: "Knockdowns read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "judah_vs_spinks_2005"
+    date: "2005-02-05"
+    boxers: ["judah", "spinks"]
+    rounds_fought: 8.939
+    knockdowns_scored: {judah: 1, spinks: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Cory_Spinks_vs._Zab_Judah_II"
+    note: "The fight's own page has Spinks down once, in round 9. Judah's page says twice, which would raise his fitted rate from 0.57 to 0.62. Spinks also touched down at the bell in round 7, and it was not ruled a knockdown."
+  - bout_id: "judah_vs_rivera_2005"
+    date: "2005-05-14"
+    boxers: ["judah", "rivera"]
+    rounds_fought: 2.728
+    knockdowns_scored: {judah: 3, rivera: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Zab_Judah"
+  - bout_id: "judah_vs_baldomir_2006"
+    date: "2006-01-07"
+    boxers: ["judah", "baldomir"]
+    rounds_fought: 12
+    knockdowns_scored: {judah: 0, baldomir: 0}
+    knockdowns_source: "https://www.post-gazette.com/sports/other-sports/2006/01/09/baldomir-s-win-does-not-unify-welterweight-title/stories/200601090148/"
+    note: "Read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "mayweather_vs_judah_2006"
+    date: "2006-04-08"
+    boxers: ["mayweather", "judah"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 404, landed: 188, power_landed: 145}
+      judah: {thrown: 444, landed: 82, power_landed: 59}
+    sources:
+      - "https://bigfightweekend.com/2020/04/08/the-night-mayweather-took-on-judah/"
+      - "https://www.sherdog.com/news/articles/4/Sherdogs-Top-10-Floyd-Mayweathers-Greatest-Hits-126173"
+    knockdowns_scored: {mayweather: 0, judah: 0}
+    knockdowns_source: "https://bigfightweekend.com/2020/04/08/the-night-mayweather-took-on-judah/"
+    note: "Sherdog prints 118 landed for Mayweather, below the 145 power punches it also prints. That is impossible, so it is not used. Mayweather's glove touched the canvas in round 2 and the referee ruled it a slip."
+  - bout_id: "de_la_hoya_vs_mayorga_2006"
+    date: "2006-05-06"
+    boxers: ["de_la_hoya", "mayorga"]
+    rounds_fought: 5.472
+    punches:
+      de_la_hoya: {thrown: 264, landed: 116}
+      mayorga: {thrown: 333, landed: 58}
+    sources:
+      - "https://www.tntsports.co.uk/boxing/_sto880360/story.shtml"
+    knockdowns_scored: {de_la_hoya: 2, mayorga: 0}
+    knockdowns_source: "https://boxingnewsonline.net/news/on-this-day-oscar-de-la-hoya-returns-from-20-month-hiatus-in-devastating-fashion/"
+  - bout_id: "hatton_vs_collazo_2006"
+    date: "2006-05-13"
+    boxers: ["hatton", "collazo"]
+    rounds_fought: 12
+    punches:
+      hatton: {thrown: 741, landed: 259, power_thrown: 637, power_landed: 254}
+      collazo: {thrown: 712, landed: 213, power_thrown: 471, power_landed: 167}
+    sources:
+      - "https://boxingnewsonline.net/news/when-ricky-hatton-set-out-to-conquer-america/"
+      - "https://www.saddoboxing.com/3284-ringside-boxing-report-ricky-hatton-luis-collazo.html"
+    knockdowns_scored: {hatton: 1, collazo: 0}
+    knockdowns_source: "https://www.saddoboxing.com/3284-ringside-boxing-report-ricky-hatton-luis-collazo.html"
+  - bout_id: "mayweather_vs_baldomir_2006"
+    date: "2006-11-04"
+    boxers: ["mayweather", "baldomir"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 458, landed: 199, power_thrown: 258, power_landed: 131}
+      baldomir: {thrown: 670, landed: 79, power_thrown: 562, power_landed: 67}
+    sources:
+      - "https://boxingnewsonline.net/news/on-this-day-floyd-mayweather-jnr-dominates-carlos-baldomir-in-2006/"
+      - "https://www.allthebestfights.com/the-one-mayweather-vs-canelo-alavarez-compubox-stats-punch-preview/"
+      - "https://www.gmanetwork.com/news/sports/content/19927/mayweather-jr-easily-defeats-baldomir/story/"
+    knockdowns_scored: {mayweather: 0, baldomir: 0}
+    knockdowns_source: "https://www.gmanetwork.com/news/sports/content/19927/mayweather-jr-easily-defeats-baldomir/story/"
+  - bout_id: "hatton_vs_urango_2007"
+    date: "2007-01-20"
+    boxers: ["hatton", "urango"]
+    rounds_fought: 12
+    punches:
+      hatton: {thrown: 755, landed: 258, power_thrown: 624, power_landed: 236}
+      urango: {thrown: 570, landed: 153, power_thrown: 472, power_landed: 140}
+    sources:
+      - "https://boxrec.com/wiki/index.php/Juan_Urango_vs._Ricky_Hatton"
+    knockdowns_scored: {hatton: 0, urango: 0}
+    knockdowns_source: "https://boxingnewsonline.net/features/on-this-day-ricky-hatton-edges-juan-urango-in-tougher-than-expected-las-vegas-showdown/"
+    note: "Knockdowns read from the cards: 119-109, on all three, adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "mayweather_vs_de_la_hoya_2007"
+    date: "2007-05-05"
+    boxers: ["mayweather", "de_la_hoya"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 481, landed: 207, power_thrown: 241, power_landed: 138}
+      de_la_hoya: {thrown: 587, landed: 122, power_thrown: 341, power_landed: 82}
+    sources:
+      - "https://lasvegassun.com/news/2007/may/07/bittersweet-science/"
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+    knockdowns_scored: {mayweather: 0, de_la_hoya: 0}
+    knockdowns_source: "https://boxingnewsonline.net/news/on-this-day-floyd-mayweather-retired-after-an-unfulfilling-win-against-oscar-de-la-hoya/"
+  - bout_id: "hatton_vs_castillo_2007"
+    date: "2007-06-23"
+    boxers: ["hatton", "castillo"]
+    rounds_fought: 3.756
+    punches:
+      hatton: {thrown: 220, landed: 81, power_thrown: 201, power_landed: 76}
+      castillo: {thrown: 192, landed: 58, power_thrown: 151, power_landed: 47}
+    sources:
+      - "https://boxrec.com/wiki/index.php/Ricky_Hatton_vs._Jose_Luis_Castillo"
+    knockdowns_scored: {hatton: 1, castillo: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Ricky_Hatton"
+  - bout_id: "mayweather_vs_hatton_2007"
+    date: "2007-12-08"
+    boxers: ["mayweather", "hatton"]
+    rounds_fought: 9.528
+    punches:
+      mayweather: {thrown: 329, landed: 129, power_thrown: 257, power_landed: 100}
+      hatton: {thrown: 372, landed: 63}
+    sources:
+      - "https://iowastatedaily.com/176639/sports/mayweather-knocks-out-hatton-in-the-10th-round-to-retain-title/"
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+    only_weak:
+      punches:
+        hatton: {power_thrown: 309, power_landed: 52}
+      sources:
+        - "https://forum.saddoboxing.com/t/floyd-mayweather-jr-vs-ricky-hatton-punchstats/24518"
+    knockdowns_scored: {mayweather: 2, hatton: 0}
+    knockdowns_source: "https://lasvegassun.com/news/2007/dec/10/mayweathers-brand-name-fight/"
+  - bout_id: "margarito_vs_cintron_2008"
+    date: "2008-04-12"
+    boxers: ["margarito", "cintron"]
+    rounds_fought: 5.65
+    punches:
+      margarito: {thrown: 611, landed: 257, power_thrown: 451, power_landed: 207}
+      cintron: {thrown: 451, landed: 136, power_thrown: 209, power_landed: 89}
+    sources:
+      - "https://boxrec.com/wiki/index.php/Kermit_Cintron_vs._Antonio_Margarito_(2nd_meeting)"
+      - "https://www.pound4pound.com/FightReport/2008/CottoPunishesGomez.htm"
+    only_weak:
+      punches:
+        margarito: {thrown: 611, landed: 257}
+      sources:
+        - "https://www.thegmanifesto.com/2008/04/invasion-of-body-snatchers-miguel-cotto.html"
+    knockdowns_scored: {margarito: 1, cintron: 0}
+    knockdowns_source: "https://archives-new.honoluluadvertiser.com/article/2008/Apr/12/br/hawaii80412043.html"
+  - bout_id: "cotto_vs_margarito_2008"
+    date: "2008-07-26"
+    boxers: ["cotto", "margarito"]
+    rounds_fought: 10.694
+    punches:
+      cotto: {thrown: 655, landed: 280}
+      margarito: {thrown: 987, landed: 267}
+    sources:
+      - "https://lasvegassun.com/news/2008/jul/27/margarito-defeats-cotto-takes-welterweight-crown/"
+      - "https://www.skysports.com/boxing/news/3872511/margarito-stops-cotto"
+    knockdowns_scored: {cotto: 0, margarito: 2}
+    knockdowns_source: "https://lasvegassun.com/blogs/sports/2008/jul/26/cotto-margarito-round-round/"
+    note: "The only open page with power counts is a blog that credits BoxRec and BoxingScene, so they are left out."
+  - bout_id: "clottey_vs_judah_2008"
+    date: "2008-08-02"
+    boxers: ["clottey", "judah"]
+    rounds_fought: 8.4
+    punches:
+      clottey: {thrown: 393, landed: 122, power_landed: 114}
+      judah: {thrown: 419, landed: 117, power_thrown: 139, power_landed: 72}
+    sources:
+      - "https://lasvegassun.com/news/2008/aug/03/clottey-claims-vacant-ibf-welterweight-title/"
+      - "https://lasvegassun.com/news/2008/aug/04/judahs-ibf-title-shot-cut-short/"
+      - "https://www.foxsports.com/stories/boxing/by-the-numbers-pacquiao-vs-clottey"
+    knockdowns_scored: {clottey: 0, judah: 0}
+    knockdowns_source: "https://lasvegassun.com/blogs/sports/2008/aug/02/judah-clottey-round-round/"
+    technical_decision: true
+    note: "Technical decision after a cut in round 9."
+  - bout_id: "mosley_vs_mayorga_2008"
+    date: "2008-09-27"
+    boxers: ["mosley", "mayorga"]
+    rounds_fought: 11.994
+    punches:
+      mosley: {thrown: 397, landed: 144, power_thrown: 214, power_landed: 99}
+      mayorga: {thrown: 588, landed: 73, power_thrown: 429, power_landed: 68}
+    sources:
+      - "https://boxrec.com/wiki/index.php/Shane_Mosley_vs._Ricardo_Mayorga"
+    knockdowns_scored: {mosley: 2, mayorga: 0}
+    knockdowns_source: "https://www.boxingnews24.com/2008/09/mosley-defeats-mayorga-in-last-second-tko/"
+  - bout_id: "pacquiao_vs_de_la_hoya_2008"
+    date: "2008-12-06"
+    boxers: ["pacquiao", "de_la_hoya"]
+    rounds_fought: 8.0
+    punches:
+      pacquiao: {thrown: 585, landed: 224, power_thrown: 333, power_landed: 195}
+      de_la_hoya: {thrown: 402, landed: 83, power_thrown: 164, power_landed: 51}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+      - "https://www.foxsports.com/stories/boxing/by-the-numbers-pacquiao-vs-clottey"
+      - "https://www.philstar.com/sports/2008/12/08/421912/pacman-unloads-585-blows-rival"
+    knockdowns_scored: {pacquiao: 0, de_la_hoya: 0}
+    knockdowns_source: "https://archives-new.honoluluadvertiser.com/article/2008/Dec/06/br/hawaii81206066.html"
+    note: "The AP says De La Hoya 'remained upright' in his worst round, the seventh."
+  - bout_id: "mosley_vs_margarito_2009"
+    date: "2009-01-24"
+    boxers: ["mosley", "margarito"]
+    rounds_fought: 8.239
+    punches:
+      mosley: {thrown: 507, landed: 178, power_thrown: 240, power_landed: 118}
+      margarito: {thrown: 485, landed: 108, power_thrown: 303, power_landed: 78}
+    sources:
+      - "https://boxrec.com/wiki/index.php/Antonio_Margarito_vs._Shane_Mosley"
+    knockdowns_scored: {mosley: 1, margarito: 0}
+    knockdowns_source: "https://www.boxingnews24.com/2009/01/mosley-stops-margarito-in-9th-round/"
+  - bout_id: "cotto_vs_jennings_2009"
+    date: "2009-02-21"
+    boxers: ["cotto", "jennings"]
+    rounds_fought: 4.878
+    punches:
+      cotto: {thrown: 237, landed: 118, power_thrown: 135, power_landed: 72}
+      jennings: {thrown: 197, landed: 30, power_thrown: 44, power_landed: 17}
+    sources:
+      - "https://boxrec.com/wiki/index.php/Miguel_Angel_Cotto_vs._Michael_Jennings"
+    knockdowns_scored: {cotto: 3, jennings: 0}
+    knockdowns_source: "https://www.boxingnews24.com/2009/02/cotto-annihilates-jennings/"
+  - bout_id: "pacquiao_vs_hatton_2009"
+    date: "2009-05-02"
+    boxers: ["pacquiao", "hatton"]
+    rounds_fought: 1.994
+    punches:
+      pacquiao: {thrown: 127, landed: 73, power_thrown: 105, power_landed: 65}
+      hatton: {thrown: 78, landed: 18, power_thrown: 56, power_landed: 16}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+      - "https://www.foxsports.com/stories/boxing/by-the-numbers-pacquiao-vs-clottey"
+      - "https://www.gmanetwork.com/news/sports/content/159964/packing-a-punch-stats-show-how-pacquiao-pummeled-hatton/story/"
+      - "https://www.si.com/more-sports/2009/05/04/04-0manny-pacquiao-kos-ricky-hatton"
+    knockdowns_scored: {pacquiao: 3, hatton: 0}
+    knockdowns_source: "https://www.philstar.com/headlines/2009/05/03/463466/pacquiao-destroys-hatton"
+    note: "Sports Illustrated prints 72 landed for Pacquiao. Three other pages print 73."
+  - bout_id: "cotto_vs_clottey_2009"
+    date: "2009-06-13"
+    boxers: ["cotto", "clottey"]
+    rounds_fought: 12
+    punches:
+      cotto: {thrown: 723, landed: 179, power_thrown: 404, power_landed: 124}
+      clottey: {thrown: 622, landed: 222, power_thrown: 413, power_landed: 168}
+    sources:
+      - "https://www.foxsports.com/stories/boxing/by-the-numbers-pacquiao-vs-clottey"
+      - "https://www.si.com/more-sports/2009/06/14/cotto-clottey"
+    knockdowns_scored: {cotto: 1, clottey: 0}
+    knockdowns_source: "https://www.boxinginsider.com/headlines/narrow-margin-miguel-cotto-w12-joshua-clottey/"
+  - bout_id: "mayweather_vs_marquez_2009"
+    date: "2009-09-19"
+    boxers: ["mayweather", "marquez"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 493, landed: 290}
+      marquez: {thrown: 583, landed: 69}
+    sources:
+      - "https://www.boxinginsider.com/headlines/welcome-to-sucker-town-floyd-mayweather-w12-juan-manuel-marquez/"
+      - "https://www.inquirer.com/philly/sports/boxing/20090920_Mayweather_comes_back_with_a_bang.html"
+    only_weak:
+      punches:
+        mayweather: {power_thrown: 177, power_landed: 105}
+        marquez: {power_thrown: 295, power_landed: 48}
+      sources:
+        - "https://pacejmiller.wordpress.com/2009/09/20/mayweather-dominates-marquez-whos-next/"
+    knockdowns_scored: {mayweather: 1, marquez: 0}
+    knockdowns_source: "https://pacejmiller.wordpress.com/2009/09/20/mayweather-dominates-marquez-whos-next/"
+  - bout_id: "pacquiao_vs_cotto_2009"
+    date: "2009-11-14"
+    boxers: ["pacquiao", "cotto"]
+    rounds_fought: 11.306
+    punches:
+      pacquiao: {thrown: 780, landed: 336, power_thrown: 560, power_landed: 276}
+      cotto: {thrown: 597, landed: 172, power_thrown: 300, power_landed: 93}
+    sources:
+      - "https://www.foxsports.com/stories/boxing/by-the-numbers-pacquiao-vs-clottey"
+      - "https://www.philstar.com/sports/2009/11/16/523548/pacquiao-lands-336-blows-cottos-172"
+    knockdowns_scored: {pacquiao: 2, cotto: 0}
+    knockdowns_source: "https://www.gmanetwork.com/news/sports/boxing/177021/using-speed-power-and-wit-pacquiao-beats-bigger-cotto/story/"
+  - bout_id: "pacquiao_vs_clottey_2010"
+    date: "2010-03-13"
+    boxers: ["pacquiao", "clottey"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 1231, landed: 246, power_thrown: 682, power_landed: 232}
+      clottey: {thrown: 399, landed: 108, power_thrown: 237, power_landed: 82}
+    sources:
+      - "https://www.philstar.com/sports/2010/03/15/557899/punchstats-pacman-relentless-attack"
+      - "https://www.philstar.com/sports/2010/03/17/558394/clottey-inactive-fight-his-life"
+      - "https://www.si.com/more-sports/2010/03/14/five-things"
+    knockdowns_scored: {pacquiao: 0, clottey: 0}
+    knockdowns_source: "https://philboxing.com/story-35969"
+    note: "Clottey hardly threw: 399 punches in twelve rounds. Pacquiao's 1,231 is far above his other fights."
+  - bout_id: "mayweather_vs_mosley_2010"
+    date: "2010-05-01"
+    boxers: ["mayweather", "mosley"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 477, landed: 208, power_thrown: 267, power_landed: 123}
+      mosley: {thrown: 452, landed: 92, power_thrown: 169, power_landed: 46}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+      - "https://www.allthebestfights.com/the-one-mayweather-vs-canelo-alavarez-compubox-stats-punch-preview/"
+      - "https://www.irish-boxing.com/floyd-mayweather-v-conor-mcgregor-compubox-punch-stats/"
+    knockdowns_scored: {mayweather: 0, mosley: 0}
+    knockdowns_source: "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"
+  - bout_id: "pacquiao_vs_margarito_2010"
+    date: "2010-11-13"
+    boxers: ["pacquiao", "margarito"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 1069, landed: 474, power_thrown: 713, power_landed: 411}
+      margarito: {thrown: 817, landed: 229, power_thrown: 312, power_landed: 135}
+    sources:
+      - "https://philboxing.com/news/story-158212.html"
+      - "https://www.cbsnews.com/news/manny-pacquiao-beats-antonio-margarito/"
+      - "https://www.cbsnews.com/texas/news/pacquiao-whips-margarito-wins-wbc-super-welterweight-title/"
+    knockdowns_scored: {pacquiao: 0, margarito: 0}
+    knockdowns_source: "https://www.foxsports.com/stories/boxing/pacquiao-wins-by-unanimous-decision"
+    note: "Read from the cards: all three add up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "mayweather_vs_ortiz_2011"
+    date: "2011-09-17"
+    boxers: ["mayweather", "ortiz"]
+    rounds_fought: 3.994
+    punches:
+      mayweather: {thrown: 208, landed: 73, power_landed: 61}
+      ortiz: {thrown: 148, landed: 26, power_landed: 26}
+    sources:
+      - "https://www.boxinginsider.com/columns/review-for-%E2%80%9Cstar-power%E2%80%9D-and-its-so-called-%E2%80%9Ccontroversial%E2%80%9D-ending/"
+      - "https://www.gmanetwork.com/news/sports/boxing/232729/mayweather-stops-ortiz-via-controversial-4th-round-ko/story/"
+      - "https://www.si.com/more-sports/2011/09/18/floyd-mayweathervictorortiz-0"
+    knockdowns_scored: {mayweather: 1, ortiz: 0}
+    knockdowns_source: "https://www.netnewsledger.com/2011/09/18/floyd-mayweather-shows-his-skills-with-sucker-punch-win-over-ortiz-while-ref-wasnt-looking-and-bad-mouthing-of-fans-and-announcers/"
+  - bout_id: "mayweather_vs_cotto_2012"
+    date: "2012-05-05"
+    boxers: ["mayweather", "cotto"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 687, landed: 179, power_thrown: 382, power_landed: 128}
+      cotto: {thrown: 506, landed: 105}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+      - "https://www.cbsnews.com/news/mayweather-wins-unanimous-decision-over-cotto-06-05-2012/"
+    only_weak:
+      punches:
+        cotto: {power_thrown: 329, power_landed: 75}
+      sources:
+        - "https://en.wikipedia.org/wiki/Floyd_Mayweather_Jr."
+    knockdowns_scored: {mayweather: 0, cotto: 0}
+    knockdowns_source: "https://www.cbsnews.com/news/mayweather-wins-unanimous-decision-over-cotto-06-05-2012/"
+  - bout_id: "mayweather_vs_guerrero_2013"
+    date: "2013-05-04"
+    boxers: ["mayweather", "guerrero"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 476, landed: 195, power_thrown: 254, power_landed: 153}
+      guerrero: {thrown: 581, landed: 113}
+    sources:
+      - "https://www.allthebestfights.com/the-one-mayweather-vs-canelo-alavarez-compubox-stats-punch-preview/"
+      - "https://www.cbsnews.com/losangeles/news/keidel-how-can-andre-berto-beat-floyd-mayweather-jr/"
+      - "https://www.irish-boxing.com/floyd-mayweather-v-conor-mcgregor-compubox-punch-stats/"
+    knockdowns_scored: {mayweather: 0, guerrero: 0}
+    knockdowns_source: "https://www.boxinginsider.com/headlines/showtime-ppv-round-by-round-results-mayweather-cruises-to-easy-decision-victory/"
+  - bout_id: "mayweather_vs_alvarez_2013"
+    date: "2013-09-14"
+    boxers: ["mayweather", "alvarez"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 505, landed: 232, power_thrown: 175, power_landed: 93}
+      alvarez: {thrown: 526, landed: 117, power_thrown: 232, power_landed: 73}
+    sources:
+      - "https://lasvegassun.com/blogs/kats-report/2013/sep/14/live-color-mgm-grand-garden-arena-mayweather-canel/"
+      - "https://thehudsucker.com/2013/09/30/mayweather-vs-canelo-money-simply-unstoppable/"
+      - "https://www.allthebestfights.com/the-one-mayweather-vs-canelo-alavarez-compubox-stats-punch-preview/"
+    knockdowns_scored: {mayweather: 0, alvarez: 0}
+    knockdowns_source: "https://www.boxinginsider.com/headlines/mayweather-vs-canelo-round-by-round-results-mayweather-proves-hes-simply-the-best/"
+  - bout_id: "pacquiao_vs_bradley_2014"
+    date: "2014-04-12"
+    boxers: ["pacquiao", "bradley"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 563, landed: 198, power_thrown: 344, power_landed: 148}
+      bradley: {thrown: 627, landed: 141, power_thrown: 340, power_landed: 109}
+    sources:
+      - "https://www.cbsnews.com/news/pacquiao-vs-bradley-manny-pacquiao-gets-his-revenge/"
+      - "https://www.philstar.com/sports/2014/04/14/1312478/outgunned-pacquiao-hits-more-accurate-blows"
+      - "https://www.philstar.com/sports/2014/04/16/1313232/sweet-revenge"
+      - "https://www.si.com/boxing/2014/04/13/manny-pacquiao-tim-bradley-juan-manuel-marquez"
+    knockdowns_scored: {pacquiao: 0, bradley: 0}
+    knockdowns_source: "https://www.foxsports.com/stories/boxing/pacquiao-avenges-loss-takes-belt-from-bradley"
+    note: "The report says Pacquiao couldn't knock Bradley down, and all three cards add up to 228."
+  - bout_id: "mayweather_vs_maidana_1_2014"
+    date: "2014-05-03"
+    boxers: ["mayweather", "maidana"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 426, landed: 230, power_thrown: 274, power_landed: 178}
+      maidana: {thrown: 858, landed: 221, power_thrown: 540, power_landed: 185}
+    sources:
+      - "https://www.boxingnews24.com/2014/05/floyd-mayweather-v-marcos-maidana-fight-result-dirty-not-controversial/"
+      - "https://www.cbsnews.com/philadelphia/news/floyd-mayweather-jr-wins-tough-fight/"
+      - "https://www.philstar.com/sports/2015/01/05/1409579/floyd-slowing-down"
+    knockdowns_scored: {mayweather: 0, maidana: 0}
+    knockdowns_source: "https://www.cbsnews.com/philadelphia/news/floyd-mayweather-jr-wins-tough-fight/"
+    note: "CBS prints 275 power punches thrown by Mayweather. Two other pages print 274, which adds up with his jabs. No knockdowns, read from the cards: all three add up to 228, twelve 10-9 rounds."
+  - bout_id: "mayweather_vs_maidana_2_2014"
+    date: "2014-09-13"
+    boxers: ["mayweather", "maidana"]
+    rounds_fought: 12
+    punches:
+      mayweather: {thrown: 326, landed: 166, power_thrown: 177, power_landed: 102}
+      maidana: {thrown: 572, landed: 128}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+      - "https://www.foxsports.com/stories/boxing/mayweather-overcomes-apparent-bite-to-get-win-over-maidana"
+      - "https://www.gmanetwork.com/news/sports/boxing/379119/floyd-mayweather-dominates-marcos-maidana-in-bite-marred-rematch/story/"
+      - "https://www.philstar.com/sports/2015/01/05/1409579/floyd-slowing-down"
+    knockdowns_scored: {mayweather: 0, maidana: 0}
+    knockdowns_source: "https://www.gmanetwork.com/news/sports/boxing/379119/floyd-mayweather-dominates-marcos-maidana-in-bite-marred-rematch/story/"
+    note: "The AP's 82 power punches landed by Maidana is doubtful and has no thrown count, so it is not used. No knockdowns, read from the cards: all three add up to 227, one short of 228, and Maidana lost one point for a foul."
+  - bout_id: "pacquiao_vs_algieri_2014"
+    date: "2014-11-23"
+    boxers: ["pacquiao", "algieri"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 669, landed: 229, power_thrown: 410, power_landed: 187}
+      algieri: {thrown: 469, landed: 108, power_thrown: 212, power_landed: 80}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+      - "https://www.gmanetwork.com/news/sports/boxing/389441/by-the-numbers-pacquiao-s-dominance-against-chris-algieri/story/"
+    knockdowns_scored: {pacquiao: 6, algieri: 0}
+    knockdowns_source: "https://www.foxsports.com/stories/boxing/pacquiao-knocks-algieri-down-6-times-in-dominant-decision-win"

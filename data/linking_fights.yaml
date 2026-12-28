@@ -1,0 +1,196 @@
+schema_version: "0.3.0"
+title: "Linking fights: how good were the men our fighters' numbers were earned against?"
+evidence_tier: "tier_2_editorial_record"
+
+# Fights outside every window in matchups/pacquiao-mayweather/validation.yaml. They are here only so that
+# engine/adjusted_rates.py can compare opponents: Maidana's two Mayweather fights say little until we know
+# what Maidana did to everyone else. They never enter a fighter's own published average (make totals).
+#
+# Rules for this file: at least one of the men is also in data/punch_totals.yaml. The fight happened before
+# the last one we test against (May 2, 2015). Counts come only from pages open to automated reading. The list
+# was fixed before any forecast was run. Adding or dropping a fight to move a result is tuning.
+#
+# The last four fights carry knockdowns and no punches, so they touch only the knockdown rates. They went in
+# after the first knockdown fit and before any simulation: without them Pacquiao looked as if he never goes
+# down. Now both headline men have every fight they had from 2008 (Pacquiao) or 2006 (Mayweather) to 2014.
+#
+# MOST OF THESE ARE WIKIPEDIA'S COPIES OF COMPUBOX COUNTS. data/punch_totals.yaml keeps such counts as
+# leads and never uses them; here they are used, which is one more reason no fighter value is "verified".
+bouts:
+  - bout_id: "pacquiao_vs_marquez_2008"
+    date: "2008-03-15"
+    boxers: ["pacquiao", "marquez"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 619, landed: 157}
+      marquez: {thrown: 511, landed: 172}
+    sources:
+      - "https://en.wikipedia.org/wiki/Juan_Manuel_M%C3%A1rquez_vs._Manny_Pacquiao_II"
+    knockdowns_scored: {pacquiao: 1, marquez: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Juan_Manuel_M%C3%A1rquez_vs._Manny_Pacquiao_II"
+  - bout_id: "maidana_vs_kotelnik_2009"
+    date: "2009-02-07"
+    boxers: ["maidana", "kotelnik"]
+    rounds_fought: 12
+    punches:
+      maidana: {thrown: 1241, landed: 342}
+      kotelnik: {thrown: 655, landed: 229}
+    sources:
+      - "https://en.wikipedia.org/wiki/Marcos_Maidana"
+    knockdowns_scored: {maidana: 0, kotelnik: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Marcos_Maidana"
+    note: "Knockdowns read from the cards: 113-115 and 115-113 add up to 228, twelve 10-9 rounds. The third, 115-114, has one even round."
+  - bout_id: "mosley_vs_mora_2010"
+    date: "2010-09-18"
+    boxers: ["mosley", "mora"]
+    rounds_fought: 12
+    punches:
+      mosley: {thrown: 522, landed: 161}
+      mora: {thrown: 508, landed: 93}
+    sources:
+      - "https://en.wikipedia.org/wiki/Shane_Mosley"
+    knockdowns_scored: {mosley: 0, mora: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Shane_Mosley"
+    note: "Knockdowns read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "khan_vs_maidana_2010"
+    date: "2010-12-11"
+    boxers: ["khan", "maidana"]
+    rounds_fought: 12
+    punches:
+      khan: {thrown: 603, landed: 273}
+      maidana: {thrown: 767, landed: 156}
+    sources:
+      - "https://en.wikipedia.org/wiki/Marcos_Maidana"
+    knockdowns_scored: {khan: 1, maidana: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Amir_Khan_vs._Marcos_Maidana"
+  - bout_id: "pacquiao_vs_mosley_2011"
+    date: "2011-05-07"
+    boxers: ["pacquiao", "mosley"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 727, landed: 224}
+    sources:
+      - "https://www.allthebestfights.com/mayweather-vs-pacquiao-compubox-stats-comparison-5-common-opponents/"
+    knockdowns_scored: {pacquiao: 1, mosley: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Shane_Mosley"
+    note: "Mosley was credited with one in round 10. It was a push, and the referee apologised for calling it, so it is not counted."
+  - bout_id: "alvarez_vs_mosley_2012"
+    date: "2012-05-05"
+    boxers: ["alvarez", "mosley"]
+    rounds_fought: 12
+    punches:
+      alvarez: {thrown: 673, landed: 348}
+      mosley: {thrown: 745, landed: 183}
+    sources:
+      - "https://en.wikipedia.org/wiki/Shane_Mosley"
+    knockdowns_scored: {alvarez: 0, mosley: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Shane_Mosley"
+    note: "Knockdowns read from the cards: 119-109 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "pacquiao_vs_bradley_2012"
+    date: "2012-06-09"
+    boxers: ["pacquiao", "bradley"]
+    rounds_fought: 12
+    punches:
+      pacquiao: {thrown: 751, landed: 253}
+      bradley: {thrown: 839, landed: 159}
+    sources:
+      - "https://newsinfo.inquirer.net/211593/of-commotion-and-connection-pacquiao-vs-timothy-bradley"
+    knockdowns_scored: {pacquiao: 0, bradley: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Timothy_Bradley"
+    note: "Knockdowns read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "trout_vs_cotto_2012"
+    date: "2012-12-01"
+    boxers: ["trout", "cotto"]
+    rounds_fought: 12
+    punches:
+      trout: {thrown: 779, landed: 238}
+      cotto: {thrown: 628, landed: 183}
+    sources:
+      - "https://en.wikipedia.org/wiki/Austin_Trout"
+      - "https://en.wikipedia.org/wiki/Miguel_Cotto"
+    knockdowns_scored: {trout: 0, cotto: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Miguel_Cotto_vs._Austin_Trout"
+    note: "Knockdowns read from the cards: 117-111 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "alvarez_vs_trout_2013"
+    date: "2013-04-20"
+    boxers: ["alvarez", "trout"]
+    rounds_fought: 12
+    punches:
+      alvarez: {thrown: 431, landed: 124}
+      trout: {thrown: 769, landed: 154}
+    sources:
+      - "https://en.wikipedia.org/wiki/Austin_Trout"
+    knockdowns_scored: {alvarez: 1, trout: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Canelo_%C3%81lvarez_vs._Austin_Trout"
+  - bout_id: "bradley_vs_marquez_2013"
+    date: "2013-10-12"
+    boxers: ["bradley", "marquez"]
+    rounds_fought: 12
+    punches:
+      bradley: {thrown: 562, landed: 168}
+      marquez: {thrown: 455, landed: 153}
+    sources:
+      - "https://en.wikipedia.org/wiki/Juan_Manuel_M%C3%A1rquez"
+    knockdowns_scored: {bradley: 0, marquez: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Timothy_Bradley_vs._Juan_Manuel_M%C3%A1rquez"
+    note: "Knockdowns read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "maidana_vs_broner_2013"
+    date: "2013-12-14"
+    boxers: ["maidana", "broner"]
+    rounds_fought: 12
+    punches:
+      maidana: {thrown: 964, landed: 269}
+      broner: {thrown: 400, landed: 149}
+    sources:
+      - "https://en.wikipedia.org/wiki/Marcos_Maidana"
+    knockdowns_scored: {maidana: 2, broner: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Adrien_Broner_vs._Marcos_Maidana"
+  - bout_id: "algieri_vs_provodnikov_2014"
+    date: "2014-06-14"
+    boxers: ["algieri", "provodnikov"]
+    rounds_fought: 12
+    punches:
+      algieri: {thrown: 993, landed: 288}
+      provodnikov: {thrown: 776, landed: 205}
+    sources:
+      - "https://en.wikipedia.org/wiki/Chris_Algieri"
+    knockdowns_scored: {algieri: 0, provodnikov: 2}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Chris_Algieri"
+  - bout_id: "bradley_vs_chaves_2014"
+    date: "2014-12-13"
+    boxers: ["bradley", "chaves"]
+    rounds_fought: 12
+    punches:
+      bradley: {thrown: 572, landed: 225}
+      chaves: {thrown: 570, landed: 152}
+    sources:
+      - "https://en.wikipedia.org/wiki/Timothy_Bradley"
+    knockdowns_scored: {bradley: 0, chaves: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Timothy_Bradley"
+    note: "Knockdowns read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "pacquiao_vs_diaz_2008"
+    date: "2008-06-28"
+    boxers: ["pacquiao", "diaz"]
+    rounds_fought: 8.8
+    knockdowns_scored: {pacquiao: 1, diaz: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._David_D%C3%ADaz"
+  - bout_id: "pacquiao_vs_marquez_2011"
+    date: "2011-11-12"
+    boxers: ["pacquiao", "marquez"]
+    rounds_fought: 12
+    knockdowns_scored: {pacquiao: 0, marquez: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Juan_Manuel_M%C3%A1rquez_III"
+    note: "Knockdowns read from the cards: 115-113 adds up to 228, twelve 10-9 rounds, so no knockdown round."
+  - bout_id: "pacquiao_vs_marquez_2012"
+    date: "2012-12-08"
+    boxers: ["pacquiao", "marquez"]
+    rounds_fought: 5.994
+    knockdowns_scored: {pacquiao: 1, marquez: 2}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Juan_Manuel_M%C3%A1rquez_IV"
+  - bout_id: "pacquiao_vs_rios_2013"
+    date: "2013-11-24"
+    boxers: ["pacquiao", "rios"]
+    rounds_fought: 12
+    knockdowns_scored: {pacquiao: 0, rios: 0}
+    knockdowns_source: "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Brandon_R%C3%ADos"
+    note: "Knockdowns read from the cards: 119-109 adds up to 228, twelve 10-9 rounds, so no knockdown round."

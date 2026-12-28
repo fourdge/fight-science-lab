@@ -1,0 +1,296 @@
+{
+  "$defs": {
+    "BacktestExpectation": {
+      "additionalProperties": false,
+      "description": "Quantitative & structural assertions an override-free backtest must satisfy.",
+      "properties": {
+        "expected_winner": {
+          "enum": [
+            "fighter_a",
+            "fighter_b"
+          ],
+          "title": "Expected Winner",
+          "type": "string"
+        },
+        "min_winner_prob": {
+          "maximum": 1.0,
+          "minimum": 0.5,
+          "title": "Min Winner Prob",
+          "type": "number"
+        },
+        "min_decision_share_of_wins": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Decision Share Of Wins"
+        },
+        "min_stoppage_prob": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Stoppage Prob"
+        },
+        "max_stoppage_prob": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Stoppage Prob"
+        },
+        "require_early_to_late_flip_for_slot_b": {
+          "default": false,
+          "title": "Require Early To Late Flip For Slot B",
+          "type": "boolean"
+        },
+        "require_round_2_crisis_survival_for_slot_b": {
+          "default": false,
+          "title": "Require Round 2 Crisis Survival For Slot B",
+          "type": "boolean"
+        },
+        "min_mid_pocket_share_r1_r4": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Mid Pocket Share R1 R4"
+        },
+        "max_mid_pocket_share_overall": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Mid Pocket Share Overall"
+        }
+      },
+      "required": [
+        "expected_winner",
+        "min_winner_prob"
+      ],
+      "title": "BacktestExpectation",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "HistoricalBacktestBout": {
+      "additionalProperties": false,
+      "description": "Override-free historical validation bout referencing ordinary fighter YAML files.",
+      "properties": {
+        "backtest_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Backtest Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "year": {
+          "maximum": 2030,
+          "minimum": 1950,
+          "title": "Year",
+          "type": "integer"
+        },
+        "test_type": {
+          "default": "historical_backtest",
+          "enum": [
+            "historical_backtest",
+            "scenario_backtest"
+          ],
+          "title": "Test Type",
+          "type": "string"
+        },
+        "fighter_a_file": {
+          "minLength": 1,
+          "title": "Fighter A File",
+          "type": "string"
+        },
+        "fighter_b_file": {
+          "minLength": 1,
+          "title": "Fighter B File",
+          "type": "string"
+        },
+        "camp_mode": {
+          "default": "optimal_alignment",
+          "enum": [
+            "optimal_alignment",
+            "historical_variance"
+          ],
+          "title": "Camp Mode",
+          "type": "string"
+        },
+        "forced_shock_round_on_b": {
+          "anyOf": [
+            {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forced Shock Round On B"
+        },
+        "historical_benchmark_note": {
+          "minLength": 1,
+          "title": "Historical Benchmark Note",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_1_empirical"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "provenance_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Url"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        },
+        "expectations": {
+          "$ref": "#/$defs/BacktestExpectation"
+        },
+        "known_miss": {
+          "anyOf": [
+            {
+              "minLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Miss"
+        },
+        "missed_marks": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "winner",
+              "wins_on_the_cards",
+              "early_to_late_rise",
+              "too_few_early_endings"
+            ]
+          },
+          "title": "Missed Marks",
+          "type": "object"
+        }
+      },
+      "required": [
+        "backtest_id",
+        "title",
+        "year",
+        "fighter_a_file",
+        "fighter_b_file",
+        "historical_benchmark_note",
+        "status",
+        "verification_note",
+        "expectations"
+      ],
+      "title": "HistoricalBacktestBout",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level schema for matchups/<slug>/backtests.yaml.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "bouts": {
+      "items": {
+        "$ref": "#/$defs/HistoricalBacktestBout"
+      },
+      "minItems": 4,
+      "title": "Bouts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "bouts"
+  ],
+  "title": "HistoricalBacktestsDataset",
+  "type": "object"
+}

@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Remotion
+video/node_modules/
+video/out/
+video/.remotion/
+video/.agents/
+video/src/data/assets.json
+npm-debug.log*
+
+# Heavy binary media (tracked by SHA-256 in video/public/media-manifest.json; distributed via Releases)
+video/public/assets/*.png
+video/public/assets/*.jpg
+video/public/assets/*.jpeg
+video/public/assets/*.webp
+video/public/assets/*.mp4
+video/public/assets/*.webm
+video/public/assets/*.mov
+video/public/audio/*.mp3
+video/public/audio/*.wav
+video/public/audio/*.m4a
+
+# The narrator's model, about 350 MB (make voice-setup)
+.voice/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Firebase tool leftovers
+.firebase/
+*-debug.log
+
+# ElevenLabs sound files. Their terms do not let anyone share them on their own (film3d/sounds.yaml lists how each was made)
+film3d/sounds/
+
+# The music. It is free to use inside a film, not to hand out on its own (film3d/music.yaml says where to get it)
+film3d/music/
+
+# Narrator recordings from ElevenLabs. They belong inside the finished film, not on their own
+film3d/voice/
+
+# The 3D film's shots. film3d/film.py makes them again from the scene files
+video/public/clips/

@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "BoutResult": {
+      "additionalProperties": false,
+      "description": "Official result. winner is null for a draw.",
+      "properties": {
+        "winner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Winner"
+        },
+        "method": {
+          "enum": [
+            "decision",
+            "stoppage"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "ending_round": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Ending Round",
+          "type": "integer"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "winner",
+        "method",
+        "ending_round",
+        "source_url"
+      ],
+      "title": "BoutResult",
+      "type": "object"
+    },
+    "PunchRound": {
+      "additionalProperties": false,
+      "description": "One boxer's punch counts for one round, with the source they came from.",
+      "properties": {
+        "round": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Round",
+          "type": "integer"
+        },
+        "boxer": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Boxer",
+          "type": "string"
+        },
+        "thrown": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Thrown",
+          "type": "integer"
+        },
+        "landed": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Landed",
+          "type": "integer"
+        },
+        "power_thrown": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Power Thrown",
+          "type": "integer"
+        },
+        "power_landed": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Power Landed",
+          "type": "integer"
+        },
+        "body_landed": {
+          "anyOf": [
+            {
+              "maximum": 300,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Landed"
+        },
+        "knockdowns_scored": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Knockdowns Scored",
+          "type": "integer"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "round",
+        "boxer",
+        "thrown",
+        "landed",
+        "power_thrown",
+        "power_landed",
+        "source_url"
+      ],
+      "title": "PunchRound",
+      "type": "object"
+    },
+    "ScoreRound": {
+      "additionalProperties": false,
+      "description": "One official judge's card for one round.",
+      "properties": {
+        "round": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Round",
+          "type": "integer"
+        },
+        "judge": {
+          "minLength": 1,
+          "title": "Judge",
+          "type": "string"
+        },
+        "points": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Points",
+          "type": "object"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "round",
+        "judge",
+        "points",
+        "source_url"
+      ],
+      "title": "ScoreRound",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full observed record of one real bout. Tables are all-or-nothing: no picked rounds.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "bout_id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Bout Id",
+      "type": "string"
+    },
+    "boxers": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Boxers",
+      "type": "array"
+    },
+    "result": {
+      "$ref": "#/$defs/BoutResult"
+    },
+    "punch_rounds": {
+      "items": {
+        "$ref": "#/$defs/PunchRound"
+      },
+      "title": "Punch Rounds",
+      "type": "array"
+    },
+    "punch_data_unavailable": {
+      "anyOf": [
+        {
+          "minLength": 20,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Punch Data Unavailable"
+    },
+    "score_rounds": {
+      "items": {
+        "$ref": "#/$defs/ScoreRound"
+      },
+      "title": "Score Rounds",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "bout_id",
+    "boxers",
+    "result"
+  ],
+  "title": "BoutObservation",
+  "type": "object"
+}

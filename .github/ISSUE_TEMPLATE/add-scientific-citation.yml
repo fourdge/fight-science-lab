@@ -1,0 +1,43 @@
+name: Add or Audit Scientific Citation (3-Tier Evidence Standard)
+description: Add a verified DOI or observable Tier 2 editorial citation to data/psychology/mechanisms.yaml or data/camps/
+title: "[Citation]: "
+labels: ["scientific-citation", "3-tier-evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zero fabricated DOIs are permitted. Confirm that every DOI resolves before submitting.
+        Tier 2 editorial citations may record **observable structural facts only** (never subjective praise turned into flat stat buffs).
+  - type: input
+    id: target_file_and_id
+    attributes:
+      label: Target File & Mechanism / Camp ID
+      description: e.g. data/psychology/mechanisms.yaml -> coach_athlete_synergy, or data/camps/pacquiao_camp_2008_2010.yaml
+      placeholder: data/psychology/mechanisms.yaml -> cognitive_overload
+    validations:
+      required: true
+  - type: input
+    id: citation_doi
+    attributes:
+      label: Verified DOI or Canonical Primary URL
+      description: Direct https://doi.org/... link or primary archival journalism URL
+      placeholder: https://doi.org/10.1080/17470215208416600
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_tier
+    attributes:
+      label: 3-Tier Evidence Standard
+      options:
+        - tier_1_empirical
+        - tier_2_editorial_record
+        - tier_3_modeled_prior
+    validations:
+      required: true
+  - type: textarea
+    id: citation_summary
+    attributes:
+      label: Full Reference & Mapping to Engine Layer
+      description: Author(s), year, title, outlet/journal, and which spatial zone, psychological construct, or camp toggle this evidence informs.
+    validations:
+      required: true

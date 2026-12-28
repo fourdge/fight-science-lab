@@ -1,0 +1,187 @@
+schema_version: "0.3.0"
+scene_id: "too_late"
+title: "Too Late"
+question: "Didn't they already fight?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 53.0
+audio_filename: "scene3d_too_late.m4a"
+other_stance: "orthodox"
+shots: ["they_met", "the_years_between", "the_one_they_missed"]
+flat: ["the_first_date"]
+
+# Scene 2 of the 3D film, from SCRIPT_3D.md. The camera work is in film3d/shots/too_late.py and takes every time from
+# this file. The newspaper pages are ours, drawn in video/src/film/Newspaper.tsx: no real paper's name or words, except
+# the line quoted from the Associated Press.
+#
+# Real history until the last beat, so nothing here comes from the simulator. The argument over 2010 is left out on
+# purpose: name it once, say so, and move on. What we think of it is in scene 10, marked as opinion.
+# A rematch was announced for September 19, 2026 and postponed on June 25, 2026
+# (https://en.wikipedia.org/wiki/Floyd_Mayweather_Jr._vs._Manny_Pacquiao_II). Check again before release.
+beats:
+  - beat_id: "they_met"
+    start_sec: 0.0
+    end_sec: 9.7
+    shows: "real_fight"
+    note: "Movement is drawn, and so is the page"
+    idea: "They fought once, and it settled nothing."
+    lines:
+      - {at: 0.9, text: "They did fight. In 2015."}
+      - {at: 3.9, text: "Mayweather won clearly."}
+      - {at: 6.7, text: "But it was five years late."}
+    source:
+      source_label: "Drawn from the Associated Press report, on CBS News"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://www.cbsnews.com/sacramento/news/mayweather-wins-bout-with-pacquiao-in-unanimous-decision/"
+      # The shoulder, and what the commission's chairman said about it.
+      more_refs: ["https://foxnews.com/sports/floyd-mayweather-jr-defeats-manny-pacquiao-by-unanimous-decision-remains-unbeaten.amp"]
+
+  - beat_id: "the_first_date"
+    start_sec: 9.7
+    end_sec: 20.9
+    shows: "real_fight"
+    # Sourced, and the only word about the tests. The rest of that argument is left out on purpose.
+    note: "Pacquiao denied using banned drugs, and had never failed a test"
+    idea: "The argument that stopped it is not what this film is about."
+    lines:
+      - {at: 10.6, text: "The first date was March 13th, 2010."}
+      - {at: 14.0, text: "It fell apart in an argument over blood tests."}
+      - {at: 17.4, text: "We're leaving that argument out, on purpose, until the very end."}
+    source:
+      source_label: "From ESPN"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://www.espn.com/sports/boxing/news/story?id=4803490"
+
+  - beat_id: "the_years_between"
+    start_sec: 20.9
+    end_sec: 36.4
+    shows: "real_fight"
+    note: "Movement is drawn, not recorded"
+    idea: "Same two names in 2015. Not the same two fighters."
+    lines:
+      - {at: 22.0, text: "In the two years before it, Pacquiao had stopped four men in a row."}
+      - {at: 26.8, text: "In the five years after it, he stopped nobody."}
+      - {at: 30.3, text: "And once, he was knocked out himself."}
+      - {at: 33.5, text: "Mayweather just kept winning."}
+    source:
+      source_label: "Both fight records from ESPN"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://www.espn.in/boxing/story/_/id/45619360/manny-pacquiao-biography-record-fights-more"
+
+  - beat_id: "the_one_they_missed"
+    start_sec: 36.4
+    end_sec: 53.0
+    shows: "illustrated"
+    idea: "This is the fight the film is about, with both men at their best and the argument gone."
+    lines:
+      - {at: 36.9, text: "Fans are still arguing about these two."}
+      - {at: 40.2, text: "What they want to know is who'd have won in 2010."}
+      - {at: 43.9, text: "So here, both men turn up."}
+      - {at: 46.7, text: "At their best, with their best teams, under the same rules."}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+sounds:
+  # The front page starts to move
+  - {at: 0.0, sound: "press", take: 2, until: 3.4, level: 0.60}
+  - {at: 1.3, sound: "projector", take: 1, until: 9.0, level: 0.22}
+  - {at: 1.3, sound: "crowd_murmur", take: 2, until: 9.2, level: 0.26}
+  - {at: 3.45, sound: "punch_jab", take: 1, level: 0.40}
+  - {at: 4.75, sound: "punch_miss", take: 1, level: 0.35}
+  - {at: 5.90, sound: "punch_head", take: 2, level: 0.55}
+  - {at: 6.00, sound: "crowd_swell", take: 1, until: 9.2, level: 0.28}
+  - {at: 8.05, sound: "punch_miss", take: 2, level: 0.30}
+  # Back through five years of papers
+  - {at: 8.95, sound: "press", take: 1, until: 10.6, level: 0.85}
+  - {at: 9.05, sound: "page", take: 1, level: 0.35}
+  - {at: 9.45, sound: "page", take: 2, level: 0.40}
+  - {at: 10.0, sound: "page", take: 1, level: 0.45}
+  - {at: 10.6, sound: "empty_room", take: 2, until: 21.2, level: 0.16}
+  - {at: 17.6, sound: "pencil", take: 1, until: 19.8, level: 0.50}
+  # Two careers, a line of small fights each
+  - {at: 21.0, sound: "projector", take: 2, until: 36.0, level: 0.22}
+  - {at: 23.45, sound: "punch_head", take: 1, level: 0.42}
+  - {at: 24.15, sound: "punch_head", take: 2, level: 0.44}
+  - {at: 24.85, sound: "punch_head", take: 3, level: 0.46}
+  - {at: 25.55, sound: "punch_head", take: 4, level: 0.50}
+  - {at: 25.65, sound: "crowd_roar", take: 1, until: 28.2, level: 0.30}
+  - {at: 28.2, sound: "crowd_murmur", take: 1, until: 33.0, level: 0.20}
+  - {at: 31.95, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 32.05, sound: "crowd_gasp", take: 2, until: 34.4, level: 0.28}
+  - {at: 33.7, sound: "crowd_applause", take: 1, until: 36.6, level: 0.26}
+  # The page turns into a ring, and the arena wakes up
+  - {at: 37.3, sound: "page", take: 2, level: 0.30}
+  - {at: 40.55, sound: "ropes", take: 1, until: 42.6, level: 0.50}
+  - {at: 41.6, sound: "crowd_murmur", take: 2, until: 47.0, level: 0.34}
+  - {at: 42.75, sound: "lights", take: 1, level: 0.60}
+  - {at: 43.3, sound: "lights", take: 2, level: 0.50}
+  - {at: 44.0, sound: "footwork", take: 1, until: 48.0, level: 0.22}
+  - {at: 45.8, sound: "crowd_swell", take: 2, until: 52.9, level: 0.40}
+  - {at: 50.7, sound: "clapper", take: 1, level: 0.24}
+
+real_fight:
+  opponent: "Mayweather vs. Pacquiao"
+  date_label: "May 2, 2015"
+  round: 12
+  moment: "Twelve rounds"
+  quote: "…five years ago, when both men were in their undisputed prime."
+  quoted: "Associated Press"
+  cards: ["118-110", "116-112", "116-112"]
+  verdict: "Mayweather, by unanimous decision"
+  won_by: "b"
+  note: "Pacquiao's camp said he had hurt his shoulder in training. The commission's chairman said he had seen no proof."
+
+# Every fight from 2008 to the night they met. ESPN's two tables agree with Wikipedia's on every row.
+timeline:
+  from_year: 2008
+  planned: "2010-03-13"
+  fought: "2015-05-02"
+  a:
+    source_ref: "https://www.espn.in/boxing/story/_/id/45619360/manny-pacquiao-biography-record-fights-more"
+    bouts:
+      - {date: "2008-03-15", opponent: "Juan Manuel Márquez", result: "win", how: "decision"}
+      - date: "2008-06-28"
+        opponent: "David Díaz"
+        result: "win"
+        how: "stoppage"
+        ended: {left_him: "face_down", source_ref: "https://archives-new.honoluluadvertiser.com/article/2008/Jun/28/br/hawaii80628051.html"}
+      - date: "2008-12-06"
+        opponent: "Oscar De La Hoya"
+        result: "win"
+        how: "stoppage"
+        ended: {left_him: "on_his_stool", source_ref: "https://www.taipeitimes.com/News/sport/archives/2008/12/08/2003430617"}
+      - date: "2009-05-02"
+        opponent: "Ricky Hatton"
+        result: "win"
+        how: "stoppage"
+        ended: {left_him: "flat_out", source_ref: "https://africa.espn.com/sports/boxing/news/story?id=4129461"}
+      - date: "2009-11-14"
+        opponent: "Miguel Cotto"
+        result: "win"
+        how: "stoppage"
+        ended: {left_him: "under_fire", source_ref: "https://mobile.jamaica-gleaner.com/20091116/sports/sports8.php"}
+      - {date: "2010-03-13", opponent: "Joshua Clottey", result: "win", how: "decision"}
+      - {date: "2010-11-13", opponent: "Antonio Margarito", result: "win", how: "decision"}
+      - {date: "2011-05-07", opponent: "Shane Mosley", result: "win", how: "decision"}
+      - {date: "2011-11-12", opponent: "Juan Manuel Márquez", result: "win", how: "decision"}
+      - {date: "2012-06-09", opponent: "Timothy Bradley", result: "loss", how: "decision"}
+      - {date: "2012-12-08", opponent: "Juan Manuel Márquez", result: "loss", how: "stoppage"}
+      - {date: "2013-11-24", opponent: "Brandon Ríos", result: "win", how: "decision"}
+      - {date: "2014-04-12", opponent: "Timothy Bradley", result: "win", how: "decision"}
+      - {date: "2014-11-23", opponent: "Chris Algieri", result: "win", how: "decision"}
+      - {date: "2015-05-02", opponent: "Floyd Mayweather Jr.", result: "loss", how: "decision"}
+  b:
+    source_ref: "https://africa.espn.com/boxing/story/_/id/48045642/floyd-mayweather-jr-biography-record-fights-more"
+    bouts:
+      - {date: "2009-09-19", opponent: "Juan Manuel Márquez", result: "win", how: "decision"}
+      - {date: "2010-05-01", opponent: "Shane Mosley", result: "win", how: "decision"}
+      - {date: "2011-09-17", opponent: "Victor Ortiz", result: "win", how: "stoppage"}
+      - {date: "2012-05-05", opponent: "Miguel Cotto", result: "win", how: "decision"}
+      - {date: "2013-05-04", opponent: "Robert Guerrero", result: "win", how: "decision"}
+      - {date: "2013-09-14", opponent: "Saúl Álvarez", result: "win", how: "decision"}
+      - {date: "2014-05-03", opponent: "Marcos Maidana", result: "win", how: "decision"}
+      - {date: "2014-09-13", opponent: "Marcos Maidana", result: "win", how: "decision"}
+      - {date: "2015-05-02", opponent: "Manny Pacquiao", result: "win", how: "decision"}

@@ -1,0 +1,63 @@
+schema_version: "0.3.0"
+fighter_id: "league_average_welterweight"
+full_name: "League-Average Welterweight"
+short_name: "AVERAGE"
+era_label: "Reference opponent (not a real boxer)"
+era_start_year: 2005
+era_end_year: 2015
+stance: "orthodox"
+default_tactical_mode: "pressure_orthodox"
+open_stance_switch_mode: null
+tactical_archetype: "The opponent every measured rate is assumed to have been earned against"
+
+# Every fighter is calibrated so that, against this opponent, the engine gives back that
+# fighter's own rates. The five punch rates and the knockdown rate are fitted to real counts
+# (engine/adjusted_rates.py). Everything else is the mean of the seven fighter files that
+# existed first, themselves unverified. The four held-out opponents came later and must never feed it.
+biometrics:
+  height_cm:
+    {value: 171.4, unit: "cm", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Mean of the seven fighter files. Supply a sourced divisional mean."}
+  reach_cm:
+    {value: 178.1, unit: "cm", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Mean of the seven fighter files. Supply a sourced divisional mean."}
+  matchup_weight_lb:
+    {value: 147.0, unit: "lb", evidence_tier: "tier_3_modeled_prior", status: "modeled_prior",
+     provenance_url: null, verification_note: "Welterweight limit."}
+
+empirical_baselines:
+  punches_thrown_per_round:
+    {value: 54.2, unit: "punches_per_round", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "The average man in the counted fights. Fitted by engine/adjusted_rates.py."}
+  total_connect_pct:
+    {value: 29.7, unit: "percent", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "The average man in the counted fights. Must equal opponent_connect_pct. Fitted by engine/adjusted_rates.py."}
+  power_connect_pct:
+    {value: 37.2, unit: "percent", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Average connect rate times the pooled power/total ratio of the counted fights. Fitted by engine/adjusted_rates.py."}
+  opponent_connect_pct:
+    {value: 29.7, unit: "percent", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Across a whole division, punches landed equal punches absorbed. Fitted by engine/adjusted_rates.py."}
+  opponent_punches_thrown_per_round:
+    {value: 54.2, unit: "punches_per_round", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Across a whole division, what men throw is what they face. Fitted by engine/adjusted_rates.py."}
+  body_shot_share_of_landed:
+    {value: 0.21, unit: "fraction", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Mean of the seven fighter files."}
+  late_round_output_retention_ratio:
+    {value: 0.86, unit: "ratio_r9_12_over_r1_4", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "Mean of the seven fighter files."}
+  knockdown_rate_per_12_rounds:
+    {value: 0.45, unit: "knockdowns_per_12_rounds", evidence_tier: "tier_1_empirical", status: "placeholder_needs_citation",
+     provenance_url: null, verification_note: "The average man in the counted fights. Fitted by engine/adjusted_rates.py."}
+
+tactical_traits:
+  feint_branch_complexity: 3.5
+  perceptual_download_skill: 0.54
+  guard_entropy_filter: 0.53
+  crisis_composure: 0.71
+  durability_index: 1.02
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Mean of the seven fighter files."

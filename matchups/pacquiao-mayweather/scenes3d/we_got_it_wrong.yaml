@@ -1,0 +1,153 @@
+schema_version: "0.3.0"
+scene_id: "we_got_it_wrong"
+title: "We Got It Wrong"
+question: "Did he really do that?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 73.0
+audio_filename: "scene3d_we_got_it_wrong.m4a"
+other_fighter_file: "fighters/judah_2006.yaml"
+shots: ["answer_three", "best_answer", "we_were_sure", "the_count", "we_took_it_out"]
+
+# Scene 7 of the 3D film, from SCRIPT_3D.md. The camera work is in film3d/shots/we_got_it_wrong.py and takes every
+# time from this file.
+#
+# It opens on the answer scene 6 held back, then tells the truth about it: we believed he really did this against
+# southpaws, counted one tape, and did not find it (docs/reviews). Never say he does not change guard against any
+# southpaw: one fight is checked. The count is ours, made by AI, and the screen says so.
+#
+# There is a card in the air for every frame in the log, in the round it came from. Nothing about them is typed.
+#
+# {names} in braces are filled in from artifacts/story.json. Never type a simulated number here.
+beats:
+  - beat_id: "answer_three"
+    start_sec: 0.0
+    end_sec: 8.4
+    shows: "illustrated"
+    note: "This is the advice, not our fight. Movement is drawn"
+    idea: "The advice works on the punch that hurt him."
+    lines:
+      - {at: 0.6, text: "Answer three was both hands up."}
+      - {at: 3.7, text: "It's the same left hand, but this time it hits a glove."}
+
+  - beat_id: "best_answer"
+    start_sec: 8.4
+    end_sec: 14.6
+    shows: "simulated"
+    note: "How open his guard is to this punch is our estimate. Fighter stats not yet verified"
+    idea: "The advice is good enough to win with. So did he ever really do it?"
+    lines:
+      - {at: 8.9, text: "If he does that from here on, he wins {b_win_hands_high} in a hundred. The best of the three."}
+
+  - beat_id: "we_were_sure"
+    start_sec: 14.6
+    end_sec: 28.6
+    shows: "illustrated"
+    note: "Our theory, before we checked it"
+    idea: "The viewer sees exactly what we expected, so they can judge the count."
+    lines:
+      - {at: 15.1, text: "And we were sure he'd really done this, against southpaws."}
+      - {at: 19.4, text: "Hands low for four rounds. Then up they go."}
+      - {at: 23.3, text: "It was built into every fight we ran. Then we checked."}
+
+  - beat_id: "the_count"
+    start_sec: 28.6
+    end_sec: 50.4
+    shows: "real_fight"
+    note: "Every frame was read by AI, not by a person"
+    idea: "The tape is allowed to say no."
+    lines:
+      - {at: 29.1, text: "So we went back to the Judah fight, this time on tape."}
+      - {at: 32.9, text: "We froze it {tape_frames} times, at random."}
+      - {at: 36.9, text: "An AI read his hands. In {tape_unread} of them, it couldn't tell."}
+      - {at: 42.4, text: "His hands were high {tape_high_early} times in a hundred early, and {tape_high_late} late."}
+      - {at: 47.4, text: "It isn't there. We were wrong to build it in."}
+    source:
+      source_label: "Our own count, from Top Rank's video of the fight"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      # Every frame and its time in the video: docs/reviews/judah_2006_guard_log.csv
+      citation_ref: "https://www.youtube.com/watch?v=Hivpd15aiQ4"
+
+  - beat_id: "we_took_it_out"
+    start_sec: 50.4
+    end_sec: 64.6
+    shows: "simulated"
+    note: "What each guard is worth is our estimate. Fighter stats not yet verified"
+    idea: "Being wrong moved the answer, so it matters that we checked."
+    lines:
+      - {at: 50.9, text: "So we took it out. And it matters."}
+      - {at: 54.1, text: "Hands high from the first bell, and Pacquiao wins {a_win_hands_high}."}
+      - {at: 58.7, text: "Hands low, {a_win_hands_low}. The way we counted them, {a_win_fight}."}
+
+  - beat_id: "same_hands"
+    start_sec: 64.6
+    end_sec: 73.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "It was never the guard. It is the reading."
+    lines:
+      - {at: 65.0, text: "So it isn't his guard that turns our fight around."}
+      - {at: 68.0, text: "He's just seen that left before."}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+# A camera shutter for each time we stop the tape, then a lot of them at once.
+sounds:
+  - {at: 0.0, sound: "crowd_swell", take: 1, until: 8.6, level: 0.28}
+  - {at: 1.15, sound: "punch_blocked", take: 1, level: 0.40}
+  - {at: 1.75, sound: "punch_blocked", take: 2, level: 0.35}
+  - {at: 5.6, sound: "step_heavy", take: 1, level: 0.35}
+  - {at: 6.25, sound: "punch_blocked", take: 1, level: 0.80}
+  - {at: 6.3, sound: "time_stops", take: 1, level: 0.30}
+  - {at: 8.4, sound: "empty_room", take: 2, until: 14.6, level: 0.18}
+  # What we expected
+  - {at: 14.6, sound: "pencil", take: 1, until: 18.9, level: 0.38}
+  - {at: 14.6, sound: "crowd_murmur", take: 1, until: 28.6, level: 0.10}
+  - {at: 21.4, sound: "breath_calm", take: 1, until: 23.2, level: 0.30}
+  - {at: 25.9, sound: "crack", take: 1, level: 0.62}
+  - {at: 27.0, sound: "crack", take: 2, until: 28.6, level: 0.35}
+  # The tape
+  - {at: 28.6, sound: "projector", take: 1, until: 33.3, level: 0.34}
+  - {at: 28.6, sound: "crowd_murmur", take: 2, until: 33.3, level: 0.26}
+  - {at: 30.2, sound: "shutter", take: 1, level: 0.75}
+  - {at: 31.3, sound: "shutter", take: 1, level: 0.75}
+  - {at: 32.4, sound: "shutter", take: 1, level: 0.75}
+  - {at: 33.3, sound: "shutter", take: 1, level: 0.80}
+  - {at: 33.75, sound: "shutter", take: 2, level: 0.50}
+  - {at: 34.10, sound: "shutter", take: 1, level: 0.46}
+  - {at: 34.36, sound: "shutter", take: 2, level: 0.44, pan: -0.4}
+  - {at: 34.56, sound: "shutter", take: 1, level: 0.42, pan: 0.5}
+  - {at: 34.72, sound: "shutter", take: 2, level: 0.40, pan: -0.6}
+  - {at: 34.85, sound: "shutter", take: 1, level: 0.40, pan: 0.3}
+  - {at: 34.96, sound: "shutter", take: 2, level: 0.38, pan: 0.7}
+  - {at: 35.06, sound: "shutter", take: 1, level: 0.36, pan: -0.7}
+  - {at: 35.16, sound: "shutter", take: 2, level: 0.34}
+  - {at: 35.26, sound: "shutter", take: 1, level: 0.32, pan: 0.6}
+  - {at: 33.3, sound: "empty_room", take: 1, until: 50.4, level: 0.16}
+  - {at: 36.9, sound: "page", take: 1, level: 0.42}
+  - {at: 37.6, sound: "page", take: 2, level: 0.30}
+  - {at: 41.0, sound: "page", take: 1, level: 0.45}
+  - {at: 42.3, sound: "page", take: 2, level: 0.34}
+  - {at: 48.9, sound: "page", take: 1, level: 0.50}
+  # Taking it out
+  - {at: 50.5, sound: "tear", take: 1, level: 0.75}
+  - {at: 52.0, sound: "crowd_murmur", take: 1, until: 66.0, level: 0.18}
+  - {at: 64.6, sound: "crowd_swell", take: 1, until: 73.0, level: 0.26}
+  - {at: 66.9, sound: "punch_miss", take: 1, level: 0.35}
+  - {at: 69.35, sound: "step_heavy", take: 1, level: 0.35}
+  - {at: 70.0, sound: "punch_miss", take: 2, level: 0.70}
+  - {at: 71.0, sound: "time_starts", take: 1, level: 0.22}
+  - {at: 71.1, sound: "crowd_gasp", take: 1, level: 0.26}
+
+# `track` is a piece in film3d/music.yaml, and `start` is how far into it we begin.
+music:
+  # It takes a breath after "Then we checked", comes back with the tape, and swells as we stop the tape again and again.
+  # There is none under "It isn't there. We were wrong to build it in."
+  - {at: 14.6, until: 47.3, track: "intervention", start: 5.0, level: 0.32, fade_in: 2.0, fade_out: 1.6}
+  - {at: 50.5, until: 65.0, track: "intervention", start: 40.9, level: 0.32, fade_in: 1.2, fade_out: 3.0}
+
+tape:
+  log: "docs/reviews/judah_2006_guard_log.csv"
+  expected_from_round: 5
+  coders: "Both counts were made by AI, not by boxing historians."  # the second read few of the unclear frames

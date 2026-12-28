@@ -1,0 +1,663 @@
+1
+00:00:03,600 --> 00:00:06,214
+Nine rounds gone.
+
+2
+00:00:06,600 --> 00:00:09,643
+One round between them.
+
+3
+00:00:10,000 --> 00:00:14,257
+And still, nobody can tell you who wins.
+
+4
+00:00:15,600 --> 00:00:18,857
+This fight never happened.
+
+5
+00:00:18,900 --> 00:00:24,371
+So we simulated it 40 million times. This is one of them.
+
+6
+00:00:24,700 --> 00:00:31,200
+Pacquiao could win because he throws 63 punches a round, to Mayweather's 43.
+
+7
+00:00:31,200 --> 00:00:37,700
+He could lose because the longer it goes, the better Mayweather reads him.
+
+8
+00:00:37,700 --> 00:00:45,000
+Mayweather could win because he's so hard to hit. Only 18 punches in a hundred land.
+
+9
+00:00:45,000 --> 00:00:48,200
+And he could lose if he's slow to read him.
+
+10
+00:00:48,200 --> 00:00:53,500
+For every extra round he takes, Pacquiao wins two or three more in a hundred.
+
+11
+00:00:53,500 --> 00:00:58,257
+To see why it's this close, we have to go back.
+
+12
+00:01:00,900 --> 00:01:03,900
+They did fight. In 2015.
+
+13
+00:01:03,900 --> 00:01:06,700
+Mayweather won clearly.
+
+14
+00:01:06,700 --> 00:01:10,029
+But it was five years late.
+
+15
+00:01:10,600 --> 00:01:14,000
+The first date was March 13th, 2010.
+
+16
+00:01:14,000 --> 00:01:17,400
+It fell apart in an argument over blood tests.
+
+17
+00:01:17,400 --> 00:01:22,000
+We're leaving that argument out, on purpose, until the very end.
+
+18
+00:01:22,000 --> 00:01:26,800
+In the two years before it, Pacquiao had stopped four men in a row.
+
+19
+00:01:26,800 --> 00:01:30,300
+In the five years after it, he stopped nobody.
+
+20
+00:01:30,300 --> 00:01:33,500
+And once, he was knocked out himself.
+
+21
+00:01:33,500 --> 00:01:36,900
+Mayweather just kept winning.
+
+22
+00:01:36,900 --> 00:01:40,200
+Fans are still arguing about these two.
+
+23
+00:01:40,200 --> 00:01:43,900
+What they want to know is who'd have won in 2010.
+
+24
+00:01:43,900 --> 00:01:46,700
+So here, both men turn up.
+
+25
+00:01:46,700 --> 00:01:52,314
+At their best, with their best teams, under the same rules.
+
+26
+00:01:54,000 --> 00:01:58,614
+Round one. Watch their feet, not their hands.
+
+27
+00:01:58,700 --> 00:02:02,100
+Most boxers stand with their left foot in front.
+
+28
+00:02:02,100 --> 00:02:05,900
+Pacquiao stands the other way round. A southpaw.
+
+29
+00:02:05,900 --> 00:02:09,500
+So both men want the same patch of floor.
+
+30
+00:02:09,500 --> 00:02:15,500
+Get your front foot outside his, and your back hand usually has a clear shot.
+
+31
+00:02:15,500 --> 00:02:20,100
+If he gets there first, the clear shot is his.
+
+32
+00:02:20,100 --> 00:02:24,900
+Mayweather had met this before. Zab Judah, 2006.
+
+33
+00:02:24,900 --> 00:02:29,900
+In round two, his glove touched the canvas. It was called a slip.
+
+34
+00:02:29,900 --> 00:02:34,700
+From round five, Mayweather took over, and won clearly.
+
+35
+00:02:34,700 --> 00:02:38,000
+So does standing that way win fights?
+
+36
+00:02:38,000 --> 00:02:41,900
+Researchers compared more than ten thousand boxers.
+
+37
+00:02:41,900 --> 00:02:47,800
+Pick one of each, and the southpaw has the better record 52 times in a hundred.
+
+38
+00:02:47,800 --> 00:02:50,900
+Barely more than a coin toss.
+
+39
+00:02:50,900 --> 00:02:53,000
+A small edge, then.
+
+40
+00:02:53,000 --> 00:02:57,000
+What matters more is how fast Mayweather reads him.
+
+41
+00:02:57,900 --> 00:03:00,300
+This is what Mayweather sees.
+
+42
+00:03:00,300 --> 00:03:04,200
+He steps in, and throws the left hand.
+
+43
+00:03:04,200 --> 00:03:08,300
+He takes the same step, and throws the right.
+
+44
+00:03:08,300 --> 00:03:12,057
+Your turn. Which punch is coming?
+
+45
+00:03:15,300 --> 00:03:19,700
+You had three seconds. He gets a fraction of one.
+
+46
+00:03:19,700 --> 00:03:22,500
+Look again, but not at his gloves.
+
+47
+00:03:22,500 --> 00:03:26,543
+Watch his shoulders. They move first.
+
+48
+00:03:27,600 --> 00:03:30,643
+Once more. Which punch?
+
+49
+00:03:33,600 --> 00:03:37,000
+You're starting to read him. So is Mayweather.
+
+50
+00:03:37,000 --> 00:03:41,400
+It can be done. Juan Manuel Márquez, 2004.
+
+51
+00:03:41,400 --> 00:03:45,600
+Pacquiao put him down three times in round one.
+
+52
+00:03:45,600 --> 00:03:50,700
+Then Márquez worked him out. After twelve rounds, a draw.
+
+53
+00:03:50,700 --> 00:03:55,700
+So watch Pacquiao's rounds. He wins the first 49 times in a hundred.
+
+54
+00:03:55,700 --> 00:03:59,950
+He wins the second 46 times, and the third 44.
+
+55
+00:03:59,950 --> 00:04:03,100
+Now imagine a Mayweather who never learns.
+
+56
+00:04:03,100 --> 00:04:07,820
+Then Pacquiao is the favourite. He wins 63 fights in a hundred.
+
+57
+00:04:07,820 --> 00:04:11,500
+But he does learn. So how long has Pacquiao got?
+
+58
+00:04:12,200 --> 00:04:16,957
+Round four. Mayweather is starting to read him.
+
+59
+00:04:24,000 --> 00:04:26,500
+From above, it's simple.
+
+60
+00:04:26,500 --> 00:04:29,300
+Pacquiao steps outside the front foot.
+
+61
+00:04:29,300 --> 00:04:34,557
+Now nothing stands between his left hand and the chin.
+
+62
+00:04:34,600 --> 00:04:38,050
+His legs are gone. But look what he does next.
+
+63
+00:04:38,050 --> 00:04:41,900
+He doesn't swing back. He grabs on, and holds.
+
+64
+00:04:41,900 --> 00:04:45,900
+90 times in a hundred, he makes it to the bell.
+
+65
+00:04:45,900 --> 00:04:48,000
+It has happened for real.
+
+66
+00:04:48,000 --> 00:04:51,400
+Shane Mosley, 2010, round two.
+
+67
+00:04:51,400 --> 00:04:56,400
+Mayweather held on, changed his approach, and won easily.
+
+68
+00:04:56,400 --> 00:05:01,900
+But this is Pacquiao. Without that punch, he wins 43 fights in a hundred.
+
+69
+00:05:01,900 --> 00:05:04,600
+Land it, and he wins 52.
+
+70
+00:05:04,600 --> 00:05:09,700
+The extra wins are all stoppages. With the judges, he does no better than before.
+
+71
+00:05:09,700 --> 00:05:15,671
+So if Mayweather makes it to the bell, it's still a close fight.
+
+72
+00:05:16,900 --> 00:05:20,900
+Eight rounds left. Sixty seconds to fix it.
+
+73
+00:05:22,600 --> 00:05:27,286
+This clock is real. One minute is all he gets.
+
+74
+00:05:27,300 --> 00:05:33,271
+His legs aren't back. And Pacquiao will come straight out again.
+
+75
+00:05:33,500 --> 00:05:38,300
+A minute can turn a fight. Sugar Ray Leonard, 1981.
+
+76
+00:05:38,300 --> 00:05:42,300
+He was losing. His trainer told him he was blowing it.
+
+77
+00:05:42,300 --> 00:05:48,986
+He hurt Thomas Hearns in the next round, and stopped him in the one after.
+
+78
+00:05:49,600 --> 00:05:53,429
+So what would you tell Mayweather?
+
+79
+00:05:53,700 --> 00:05:57,814
+One. Keep holding, and get through it.
+
+80
+00:05:58,200 --> 00:06:02,386
+Two. Fight back, and make Pacquiao pay.
+
+81
+00:06:02,900 --> 00:06:07,371
+Three. Both hands up, and leave them there.
+
+82
+00:06:08,400 --> 00:06:10,443
+Pick one.
+
+83
+00:06:22,100 --> 00:06:25,800
+If he holds on all night, he wins 50 in a hundred.
+
+84
+00:06:25,800 --> 00:06:28,400
+If he fights back, 48.
+
+85
+00:06:28,400 --> 00:06:32,100
+Either way, he's still open to that left hand.
+
+86
+00:06:32,100 --> 00:06:34,100
+That leaves one.
+
+87
+00:06:34,700 --> 00:06:37,800
+Answer three was both hands up.
+
+88
+00:06:37,800 --> 00:06:43,000
+It's the same left hand, but this time it hits a glove.
+
+89
+00:06:43,000 --> 00:06:49,200
+If he does that from here on, he wins 55 in a hundred. The best of the three.
+
+90
+00:06:49,200 --> 00:06:53,500
+And we were sure he'd really done this, against southpaws.
+
+91
+00:06:53,500 --> 00:06:57,400
+Hands low for four rounds. Then up they go.
+
+92
+00:06:57,400 --> 00:07:02,657
+It was built into every fight we ran. Then we checked.
+
+93
+00:07:03,200 --> 00:07:07,000
+So we went back to the Judah fight, this time on tape.
+
+94
+00:07:07,000 --> 00:07:10,757
+We froze it 240 times, at random.
+
+95
+00:07:11,000 --> 00:07:16,329
+An AI read his hands. In 116 of them, it couldn't tell.
+
+96
+00:07:16,500 --> 00:07:21,500
+His hands were high 28 times in a hundred early, and 30 late.
+
+97
+00:07:21,500 --> 00:07:25,000
+It isn't there. We were wrong to build it in.
+
+98
+00:07:25,000 --> 00:07:28,200
+So we took it out. And it matters.
+
+99
+00:07:28,200 --> 00:07:32,800
+Hands high from the first bell, and Pacquiao wins 36.
+
+100
+00:07:32,800 --> 00:07:37,271
+Hands low, 53. The way we counted them, 44.
+
+101
+00:07:39,100 --> 00:07:42,100
+So it isn't his guard that turns our fight around.
+
+102
+00:07:42,100 --> 00:07:45,786
+He's just seen that left before.
+
+103
+00:07:47,900 --> 00:07:51,300
+Mayweather took rounds five and six to draw level.
+
+104
+00:07:51,300 --> 00:07:54,300
+But Pacquiao wins seven, and eight.
+
+105
+00:07:54,300 --> 00:07:58,629
+So Mayweather is two rounds behind again.
+
+106
+00:07:58,900 --> 00:08:04,200
+On a normal night, Mayweather takes about 21 body shots.
+
+107
+00:08:04,200 --> 00:08:07,029
+Tonight he takes 36.
+
+108
+00:08:07,600 --> 00:08:11,100
+They're meant to slow a man down, and they do.
+
+109
+00:08:11,100 --> 00:08:13,300
+But not by much.
+
+110
+00:08:13,300 --> 00:08:17,400
+By the end, he throws about three fewer punches a round.
+
+111
+00:08:17,400 --> 00:08:19,400
+He can afford that.
+
+112
+00:08:19,400 --> 00:08:23,443
+Not everyone can. Miguel Cotto, 2009.
+
+113
+00:08:23,900 --> 00:08:27,400
+Pacquiao kept throwing until Cotto slowed down.
+
+114
+00:08:27,400 --> 00:08:31,400
+In round twelve, the referee stopped it.
+
+115
+00:08:31,400 --> 00:08:34,943
+Round nine goes to Mayweather.
+
+116
+00:08:35,800 --> 00:08:38,843
+One round between them.
+
+117
+00:08:42,000 --> 00:08:46,800
+This is where we came in. Pacquiao leads, five rounds to four.
+
+118
+00:08:46,800 --> 00:08:50,500
+To win, Mayweather needs all three.
+
+119
+00:08:50,500 --> 00:08:53,100
+Now watch the same fight twice.
+
+120
+00:08:53,100 --> 00:08:58,300
+It's the same men, with the same luck. We changed one thing, rounds ago.
+
+121
+00:08:58,300 --> 00:09:02,000
+Mayweather wins round ten, both times.
+
+122
+00:09:02,000 --> 00:09:05,000
+He wins eleven, both times.
+
+123
+00:09:05,000 --> 00:09:08,614
+And he wins twelve, both times.
+
+124
+00:09:08,700 --> 00:09:11,100
+It goes to the judges.
+
+125
+00:09:11,100 --> 00:09:13,900
+On the left, they give it to Mayweather.
+
+126
+00:09:13,900 --> 00:09:17,600
+On the right, they give it to Pacquiao.
+
+127
+00:09:17,600 --> 00:09:21,643
+So let's go back to where they split.
+
+128
+00:09:22,300 --> 00:09:25,600
+Only these two rounds are different.
+
+129
+00:09:25,600 --> 00:09:30,700
+Round five. On the left, Mayweather has had four rounds to read him.
+
+130
+00:09:30,700 --> 00:09:35,100
+Pacquiao throws the left hand, and misses.
+
+131
+00:09:35,100 --> 00:09:40,400
+On the right, he started reading him late. The same left hand lands.
+
+132
+00:09:40,400 --> 00:09:44,500
+He reads him no better than he did in round one.
+
+133
+00:09:44,500 --> 00:09:49,300
+We chose a fight where being late decides it. It doesn't always.
+
+134
+00:09:49,300 --> 00:09:56,129
+Most of the fights Mayweather wins, he still wins starting four rounds late.
+
+135
+00:09:56,500 --> 00:09:59,300
+So how long does Pacquiao need?
+
+136
+00:09:59,300 --> 00:10:05,100
+Every round Mayweather is late, Pacquiao wins two or three more in a hundred.
+
+137
+00:10:05,100 --> 00:10:07,400
+On time, Mayweather is ahead.
+
+138
+00:10:07,400 --> 00:10:11,600
+Two rounds late, it's level. Three, and it's Pacquiao.
+
+139
+00:10:11,600 --> 00:10:14,200
+He works Pacquiao out both times.
+
+140
+00:10:14,200 --> 00:10:17,100
+On the right, it just takes him too long.
+
+141
+00:10:18,000 --> 00:10:20,200
+So who wins?
+
+142
+00:10:20,200 --> 00:10:26,529
+With our best numbers, Mayweather wins 54 in a hundred. Pacquiao, 44.
+
+143
+00:10:49,400 --> 00:10:53,500
+Mayweather has a slight edge, but we wouldn't bet on it.
+
+144
+00:10:53,500 --> 00:10:56,700
+Because no fighter has the same night twice.
+
+145
+00:10:56,700 --> 00:11:00,400
+Marcos Maidana fought Mayweather twice in 2014.
+
+146
+00:11:00,400 --> 00:11:04,086
+He landed 221 punches. Then 128.
+
+147
+00:11:05,700 --> 00:11:10,000
+So we gave every fight a different night, and changed nothing else.
+
+148
+00:11:10,000 --> 00:11:14,400
+44 times in a hundred, the result changed.
+
+149
+00:11:14,400 --> 00:11:19,800
+And our numbers could be wrong. So we changed them all a little, 200 times.
+
+150
+00:11:19,800 --> 00:11:25,300
+Eight times in ten, Pacquiao came out between 25 and 64 in a hundred.
+
+151
+00:11:25,300 --> 00:11:30,100
+So anyone who says they know is guessing, and that includes us.
+
+152
+00:11:30,100 --> 00:11:35,000
+But some things hardly moved. It usually goes to the judges.
+
+153
+00:11:35,000 --> 00:11:39,100
+We kept four real fights back, and tested ourselves on them once.
+
+154
+00:11:39,100 --> 00:11:41,300
+We picked all four winners.
+
+155
+00:11:41,300 --> 00:11:45,400
+But we missed three of our six marks, so we failed.
+
+156
+00:11:45,400 --> 00:11:50,660
+And our ideas, including how fast he reads him, didn't help us call the rounds.
+
+157
+00:11:50,660 --> 00:11:53,000
+We left the drama out on purpose.
+
+158
+00:11:53,000 --> 00:11:55,500
+But we do have an opinion about it.
+
+159
+00:11:55,500 --> 00:11:59,500
+A fighter who's happy with a fight doesn't keep finding problems with it.
+
+160
+00:11:59,500 --> 00:12:02,300
+We think this one was in Mayweather's head.
+
+161
+00:12:02,300 --> 00:12:04,800
+Nobody can measure that.
+
+162
+00:12:04,800 --> 00:12:08,500
+So suppose it's true, and it gives him a typical bad night.
+
+163
+00:12:08,500 --> 00:12:13,543
+Then Pacquiao wins 65 in a hundred. Mayweather, 33.
+
+164
+00:12:38,000 --> 00:12:41,570
+In our model, it comes down to how fast Mayweather reads him.
+
+165
+00:12:41,570 --> 00:12:46,200
+Real fights haven't backed that up, so it's still an open question.
+
+166
+00:12:46,200 --> 00:12:50,243
+If you can prove us wrong, please do.

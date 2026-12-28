@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "ModelEffectSpec": {
+      "additionalProperties": false,
+      "description": "Documents how a psychological mechanism maps to one of the <=7 shared engine levers.",
+      "properties": {
+        "target_parameter_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Target Parameter Ids",
+          "type": "array"
+        },
+        "affected_zones": {
+          "items": {
+            "enum": [
+              "outer_range",
+              "entry_battle",
+              "mid_pocket",
+              "clinch_reset"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Affected Zones",
+          "type": "array"
+        },
+        "mathematical_form": {
+          "minLength": 1,
+          "title": "Mathematical Form",
+          "type": "string"
+        },
+        "pressure_fighter_edge": {
+          "minLength": 1,
+          "title": "Pressure Fighter Edge",
+          "type": "string"
+        },
+        "adaptive_boxer_edge": {
+          "minLength": 1,
+          "title": "Adaptive Boxer Edge",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_parameter_ids",
+        "affected_zones",
+        "mathematical_form",
+        "pressure_fighter_edge",
+        "adaptive_boxer_edge"
+      ],
+      "title": "ModelEffectSpec",
+      "type": "object"
+    },
+    "PsychologicalMechanism": {
+      "additionalProperties": false,
+      "description": "One of the 7 core behavioral-neuroscience / support-system constructs.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "construct_family": {
+          "minLength": 1,
+          "title": "Construct Family",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier"
+        },
+        "citation_label": {
+          "minLength": 1,
+          "title": "Citation Label",
+          "type": "string"
+        },
+        "citation_doi_or_url": {
+          "minLength": 1,
+          "title": "Citation Doi Or Url",
+          "type": "string"
+        },
+        "citation_status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "paper_supports": {
+          "description": "A real paper about the idea is not evidence for our formula, or for its size.",
+          "enum": [
+            "the_idea_only",
+            "the_formula"
+          ],
+          "title": "Paper Supports",
+          "type": "string"
+        },
+        "secondary_citations": {
+          "items": {
+            "$ref": "#/$defs/SupportingCitation"
+          },
+          "title": "Secondary Citations",
+          "type": "array"
+        },
+        "public_record_proxy": {
+          "$ref": "#/$defs/PublicRecordProxy"
+        },
+        "model_effect": {
+          "$ref": "#/$defs/ModelEffectSpec"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "construct_family",
+        "summary",
+        "evidence_tier",
+        "citation_label",
+        "citation_doi_or_url",
+        "citation_status",
+        "paper_supports",
+        "public_record_proxy",
+        "model_effect"
+      ],
+      "title": "PsychologicalMechanism",
+      "type": "object"
+    },
+    "PublicRecordProxy": {
+      "additionalProperties": false,
+      "description": "Observable boxing proxy linking a cognitive mechanism to public fight telemetry.",
+      "properties": {
+        "proxy_metric": {
+          "minLength": 1,
+          "title": "Proxy Metric",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_1_empirical"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "provenance_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Url"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proxy_metric",
+        "description",
+        "status",
+        "verification_note"
+      ],
+      "title": "PublicRecordProxy",
+      "type": "object"
+    },
+    "SupportingCitation": {
+      "additionalProperties": false,
+      "description": "Additional verified academic citation for a psychological construct.",
+      "properties": {
+        "citation_label": {
+          "minLength": 1,
+          "title": "Citation Label",
+          "type": "string"
+        },
+        "citation_doi_or_url": {
+          "minLength": 1,
+          "title": "Citation Doi Or Url",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_1_empirical"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        }
+      },
+      "required": [
+        "citation_label",
+        "citation_doi_or_url",
+        "status"
+      ],
+      "title": "SupportingCitation",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level schema for data/psychology/mechanisms.yaml.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "mechanisms": {
+      "items": {
+        "$ref": "#/$defs/PsychologicalMechanism"
+      },
+      "minItems": 7,
+      "title": "Mechanisms",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "mechanisms"
+  ],
+  "title": "MechanismsDataset",
+  "type": "object"
+}

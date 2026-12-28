@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "de_la_hoya_2007"
+full_name: "Oscar De La Hoya"
+short_name: "DE LA HOYA"
+era_label: "De La Hoya (2007)"
+era_start_year: 2007
+era_end_year: 2007
+stance: "orthodox"
+default_tactical_mode: "pressure_orthodox"
+open_stance_switch_mode: null
+tactical_archetype: "Held-out opponent of Mayweather. Style and traits are the same neutral values for all four, frozen in validation.yaml"
+
+biometrics:
+  height_cm:
+    value: 179.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://philboxing.com/story-18495"
+    verification_note: "5-10 1/2 (179.1 cm) in the tale of the tape for his December 2008 fight. Sports Illustrated and the Las Vegas Sun print the same. HBO had 5-11 in 2002, according to Wikipedia."
+  reach_cm:
+    value: 185.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://philboxing.com/story-18495"
+    verification_note: "73 in (185.4 cm) in the same table, and on HBO in 2002, according to Wikipedia. Pages disagree: the Las Vegas Sun printed 72 in December 2008. We could not open a table for the 2007 fight."
+  matchup_weight_lb:
+    value: 154.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"
+    verification_note: "Weight on the Nevada commission's score sheet for the May 2007 fight."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 56.6
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  total_connect_pct:
+    value: 29.6
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  power_connect_pct:
+    value: 37.2
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  opponent_connect_pct:
+    value: 30.8
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  opponent_punches_thrown_per_round:
+    value: 53.6
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  body_shot_share_of_landed:
+    value: 0.21
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "The average man's value, used for all four held-out opponents. Placeholder: we found no body-shot count for his earlier fights."
+  late_round_output_retention_ratio:
+    value: 0.86
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "The average man's value, used for all four held-out opponents. Placeholder: it needs round-by-round counts."
+  knockdown_rate_per_12_rounds:
+    value: 0.51
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight. Raw average of his earlier window: 2 in 17.5 rounds, 1.37. Likely range 0.25 to 1.02."
+
+tactical_traits:
+  feint_branch_complexity: 3.5
+  perceptual_download_skill: 0.54
+  guard_entropy_filter: 0.53
+  crisis_composure: 0.71
+  durability_index: 1.02
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Frozen by holdout_opponent_policy in validation.yaml: the mean of the seven earlier fighter files. Do not tune."

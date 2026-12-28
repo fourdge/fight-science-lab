@@ -1,0 +1,206 @@
+{
+  "$defs": {
+    "SharedShelfLever": {
+      "additionalProperties": false,
+      "description": "SHELF P10/P50/P90 distribution for one of the <=7 shared independent engine levers.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "p10": {
+          "title": "P10",
+          "type": "number"
+        },
+        "p50": {
+          "title": "P50",
+          "type": "number"
+        },
+        "p90": {
+          "title": "P90",
+          "type": "number"
+        },
+        "domain_min": {
+          "title": "Domain Min",
+          "type": "number"
+        },
+        "domain_max": {
+          "title": "Domain Max",
+          "type": "number"
+        },
+        "ablation_neutral_value": {
+          "title": "Ablation Neutral Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "const": "tier_3_modeled_prior",
+          "default": "tier_3_modeled_prior",
+          "title": "Evidence Tier",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "modeled_prior"
+        },
+        "mechanism_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Mechanism Id",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "provenance_url": {
+          "minLength": 1,
+          "title": "Provenance Url",
+          "type": "string"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "p10",
+        "p50",
+        "p90",
+        "domain_min",
+        "domain_max",
+        "ablation_neutral_value",
+        "unit",
+        "mechanism_id",
+        "rationale",
+        "provenance_url",
+        "verification_note"
+      ],
+      "title": "SharedShelfLever",
+      "type": "object"
+    },
+    "SimulationConfig": {
+      "additionalProperties": false,
+      "description": "Execution parameters for the deterministic 4-Zone Monte Carlo engine.",
+      "properties": {
+        "num_bouts": {
+          "maximum": 200000,
+          "minimum": 100,
+          "title": "Num Bouts",
+          "type": "integer"
+        },
+        "rounds": {
+          "maximum": 15,
+          "minimum": 4,
+          "title": "Rounds",
+          "type": "integer"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "judges": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Judges",
+          "type": "integer"
+        },
+        "camp_mode": {
+          "default": "optimal_alignment",
+          "enum": [
+            "optimal_alignment",
+            "historical_variance"
+          ],
+          "title": "Camp Mode",
+          "type": "string"
+        },
+        "credible_band_draws": {
+          "default": 200,
+          "maximum": 2000,
+          "minimum": 40,
+          "title": "Credible Band Draws",
+          "type": "integer"
+        },
+        "credible_band_bouts_per_draw": {
+          "default": 600,
+          "maximum": 5000,
+          "minimum": 200,
+          "title": "Credible Band Bouts Per Draw",
+          "type": "integer"
+        },
+        "prior_correlation_rho": {
+          "default": 0.25,
+          "maximum": 0.85,
+          "minimum": 0.0,
+          "title": "Prior Correlation Rho",
+          "type": "number"
+        }
+      },
+      "required": [
+        "num_bouts",
+        "rounds",
+        "seed",
+        "judges"
+      ],
+      "title": "SimulationConfig",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level schema for matchups/<slug>/parameters.yaml (capped at 5-7 shared levers).",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "simulation_config": {
+      "$ref": "#/$defs/SimulationConfig"
+    },
+    "shared_levers": {
+      "items": {
+        "$ref": "#/$defs/SharedShelfLever"
+      },
+      "maxItems": 7,
+      "minItems": 5,
+      "title": "Shared Levers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "simulation_config",
+    "shared_levers"
+  ],
+  "title": "ModelParametersDataset",
+  "type": "object"
+}

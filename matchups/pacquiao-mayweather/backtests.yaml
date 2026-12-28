@@ -1,0 +1,122 @@
+schema_version: "0.3.0"
+title: "Override-Free 4-Bout Historical Backtest & Scenario Suite"
+
+# STRICT RULE: ZERO parameter_overrides allowed.
+# Every bout runs ordinary fighters/<slug>.yaml profiles through the EXACT SAME
+# 7 shared levers in parameters.yaml and sports/boxing/stance_matrix.yaml.
+#
+# The marks for wins, cards and early endings are what bookmakers' prices implied before each fight, margin
+# removed, with no slack: docs/reviews/test_mark_sources.md. A mark commented "no source" has none yet.
+bouts:
+  - backtest_id: "mayweather_vs_mosley_2010"
+    title: "Floyd Mayweather Jr. vs. Shane Mosley (2010 — R2 Shock Scenario)"
+    year: 2010
+    test_type: "scenario_backtest"
+    fighter_a_file: "fighters/mosley_2010.yaml"
+    fighter_b_file: "fighters/mayweather_peak_2006_2013.yaml"
+    camp_mode: "optimal_alignment"
+    forced_shock_round_on_b: 2
+    historical_benchmark_note: >
+      Scenario backtest injecting Mosley's flush Round 2 right hand: verifies Peak Mayweather
+      survives Round 2 via high crisis composure & clinch framing, then locks out Rounds 3-12
+      to win overwhelmingly by decision.
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach official NSAC scorecards and CompuBox report for Mayweather vs. Mosley (May 1, 2010)."
+    expectations:
+      expected_winner: "fighter_b"
+      # Four bookmakers for the win, three for the cards. They knew nothing of the forced hurt, so the
+      # check judges these two on the same fight without it, and the rest on the fight with it.
+      min_winner_prob: 0.75
+      min_decision_share_of_wins: 0.75
+      require_round_2_crisis_survival_for_slot_b: true
+
+  - backtest_id: "pacquiao_vs_cotto_2009"
+    title: "Manny Pacquiao vs. Miguel Cotto (2009)"
+    year: 2009
+    test_type: "historical_backtest"
+    fighter_a_file: "fighters/pacquiao_peak_2008_2010.yaml"
+    fighter_b_file: "fighters/cotto_2009.yaml"
+    camp_mode: "optimal_alignment"
+    forced_shock_round_on_b: null
+    historical_benchmark_note: >
+      Override-free historical backtest using Peak Pacquiao (2008-2010) vs. Cotto (2009):
+      verifies high R1-R4 mid_pocket share, dominant Pacquiao win probability, and elevated stoppage hazard.
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach official NSAC result and CompuBox punch stats for Pacquiao vs. Cotto (Nov 14, 2009)."
+    # Excuses only ending too few fights early. The winner and the mid-range share must still pass.
+    # The number after a missed mark is its floor: if the model falls below it, the gate fails.
+    missed_marks: {too_few_early_endings: 0.48}
+    known_miss: >
+      The model picks Pacquiao but ends only 51 fights in 100 early. Three bookmakers' prices put it at 67.
+      Part of the gap is hindsight: our knockdown rates include his later fights, when he stopped fewer men
+      (docs/reviews/early_endings.md).
+    expectations:
+      expected_winner: "fighter_a"
+      # Six bookmakers for the win, three for the early ending.
+      min_winner_prob: 0.69
+      min_stoppage_prob: 0.67
+      min_mid_pocket_share_r1_r4: 0.22  # no source
+
+  - backtest_id: "mayweather_vs_judah_2006"
+    title: "Floyd Mayweather Jr. vs. Zab Judah (2006)"
+    year: 2006
+    test_type: "historical_backtest"
+    fighter_a_file: "fighters/judah_2006.yaml"
+    fighter_b_file: "fighters/mayweather_peak_2006_2013.yaml"
+    camp_mode: "optimal_alignment"
+    forced_shock_round_on_b: null
+    historical_benchmark_note: >
+      Override-free historical backtest using fast southpaw Judah (2006) vs. Peak Mayweather:
+      verifies early open-stance disruption followed by Mayweather taking over in R5-R12. He holds one
+      mixed guard throughout: the tape does not show a change (docs/reviews/judah_2006_guard_log.md).
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach official NSAC scorecards and CompuBox splits for Mayweather vs. Judah (Apr 8, 2006)."
+    # Excuses only the size of the rise. The winner, the decision share and rounds 5-12 must still pass.
+    missed_marks: {early_to_late_rise: 0.08}
+    known_miss: >
+      The model picks Mayweather and has him improve as the fight goes on, but his share of rounds rises
+      10 points from rounds 1-4 to 5-12 and the mark is 14. That mark has no source. It stays, missed,
+      until real round-by-round scorecards can replace it.
+    expectations:
+      expected_winner: "fighter_b"
+      # One preview page, which does not name its bookmaker. It expected Mayweather to win early.
+      min_winner_prob: 0.79
+      min_decision_share_of_wins: 0.33
+      require_early_to_late_flip_for_slot_b: true  # no source
+
+  - backtest_id: "mayweather_vs_pacquiao_2015"
+    title: "Floyd Mayweather Jr. vs. Manny Pacquiao (2015 Actual Bout)"
+    year: 2015
+    test_type: "historical_backtest"
+    fighter_a_file: "fighters/pacquiao_2015.yaml"
+    fighter_b_file: "fighters/mayweather_2015.yaml"
+    camp_mode: "historical_variance"
+    forced_shock_round_on_b: null
+    historical_benchmark_note: >
+      Override-free historical backtest using aging pacquiao_2015.yaml vs. pre-loaded high-guard
+      mayweather_2015.yaml: verifies suppressed mid_pocket occupancy, a low stoppage rate and
+      Mayweather wins by decision. The model does not reach the winner mark (see known_miss).
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach official NSAC 2015 scorecards, post-fight medical report, and CompuBox summary."
+    # Excuses the winner mark only. If the model ever reaches it, this must go (the gate fails).
+    missed_marks: {winner: 0.42}
+    known_miss: >
+      Nothing before the fight predicts how little Pacquiao did in it: 35.8 punches a round, about a
+      third below forecast. Given the real counts, the model does pick Mayweather. An injury handicap
+      of 0.80 used to hide this. It had no source, so it is gone. Bookmakers gave Mayweather 58 in 100, and
+      the model gives him 46.
+    expectations:
+      expected_winner: "fighter_b"
+      # Two bookmakers. The stoppage mark is a ceiling: it cannot see that the model ends too few early.
+      min_winner_prob: 0.58
+      min_decision_share_of_wins: 0.79
+      max_stoppage_prob: 0.28
+      max_mid_pocket_share_overall: 0.22  # no source

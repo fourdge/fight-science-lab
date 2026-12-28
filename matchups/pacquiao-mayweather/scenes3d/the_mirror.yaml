@@ -1,0 +1,141 @@
+schema_version: "0.3.0"
+scene_id: "the_mirror"
+title: "The Mirror"
+question: "Does his stance win fights?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 64.0
+audio_filename: "scene3d_the_mirror.m4a"
+other_fighter_file: "fighters/judah_2006.yaml"
+shots: ["first_bell", "met_before", "southpaw_records", "reading_him"]
+
+# Scene 3 of the 3D film, from SCRIPT_3D.md. The camera work is in film3d/shots/the_mirror.py and takes every time
+# from this file, so a foot is seen to land when it is heard.
+#
+# Never call Pacquiao left-handed: he boxes southpaw, but is reported to write and eat with his right hand.
+beats:
+  - beat_id: "first_bell"
+    start_sec: 0.0
+    end_sec: 5.2
+    shows: "illustrated"
+    idea: "Something is odd about their feet."
+    lines:
+      - {at: 1.0, text: "Round one. Watch their feet, not their hands."}
+
+  - beat_id: "the_mirror"
+    start_sec: 5.2
+    end_sec: 16.0
+    shows: "illustrated"
+    idea: "A mirror image wants the same patch of floor."
+    lines:
+      - {at: 5.7, text: "Most boxers stand with their left foot in front."}
+      - {at: 9.1, text: "Pacquiao stands the other way round. A southpaw."}
+      - {at: 12.9, text: "So both men want the same patch of floor."}
+
+  - beat_id: "the_prize"
+    start_sec: 16.0
+    end_sec: 26.6
+    shows: "illustrated"
+    idea: "The patch is worth having because of what it opens, for either man."
+    lines:
+      - {at: 16.5, text: "Get your front foot outside his, and your back hand usually has a clear shot."}
+      - {at: 22.5, text: "If he gets there first, the clear shot is his."}
+
+  - beat_id: "met_before"
+    start_sec: 26.6
+    end_sec: 41.2
+    shows: "real_fight"
+    note: "Movement is drawn, not recorded"
+    idea: "A fast southpaw has troubled him before, for a while."
+    lines:
+      - {at: 27.1, text: "Mayweather had met this before. Zab Judah, 2006."}
+      - {at: 31.9, text: "In round two, his glove touched the canvas. It was called a slip."}
+      - {at: 36.9, text: "From round five, Mayweather took over, and won clearly."}
+    source:
+      source_label: "Drawn from PA Media's account"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://sports.yahoo.com/day-2006-floyd-mayweather-zab-050000001.html"
+
+  - beat_id: "southpaw_records"
+    start_sec: 41.2
+    end_sec: 57.4
+    shows: "real_study"
+    idea: "Everyone says southpaws have an edge. Counted, it is tiny."
+    lines:
+      - {at: 41.7, text: "So does standing that way win fights?"}
+      - {at: 45.0, text: "Researchers compared more than ten thousand boxers."}
+      - {at: 48.9, text: "Pick one of each, and the southpaw has the better record 52 times in a hundred."}
+      - {at: 54.8, text: "Barely more than a coin toss."}
+    source:
+      source_label: "Richardson and Gilman, Scientific Reports, 2019"
+      evidence_tier: "tier_1_empirical"
+      status: "verified"
+      citation_ref: "https://doi.org/10.1038/s41598-019-51975-3"
+
+  - beat_id: "reading_him"
+    start_sec: 57.4
+    end_sec: 64.0
+    shows: "simulated"
+    note: "What matters more is our model's answer. Fighter stats not yet verified"
+    idea: "The stance is not the story. Being read is."
+    lines:
+      - {at: 57.9, text: "A small edge, then."}
+      - {at: 60.0, text: "What matters more is how fast Mayweather reads him."}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+sounds:
+  # Down from the lights
+  - {at: 0.0, sound: "crowd_roar", take: 2, until: 2.6, level: 0.40}
+  - {at: 0.35, sound: "bell", take: 2, level: 0.40}
+  - {at: 1.6, sound: "crowd_murmur", take: 2, until: 26.8, level: 0.26}
+  - {at: 2.6, sound: "footwork", take: 1, until: 8.4, level: 0.55}
+  # Their front feet meet
+  - {at: 4.62, sound: "step_heavy", take: 1, level: 0.34}
+  - {at: 8.55, sound: "step_heavy", take: 2, level: 0.30}
+  - {at: 8.7, sound: "footwork", take: 2, until: 14.6, level: 0.50}
+  - {at: 12.45, sound: "step_heavy", take: 1, level: 0.32}
+  - {at: 15.75, sound: "step_heavy", take: 2, level: 0.34}
+  # One gets outside, and then the other
+  - {at: 17.75, sound: "step_heavy", take: 1, level: 0.42}
+  - {at: 20.75, sound: "punch_head", take: 4, level: 0.50}
+  - {at: 20.85, sound: "crowd_swell", take: 1, until: 23.4, level: 0.28}
+  - {at: 23.25, sound: "step_heavy", take: 2, level: 0.42}
+  - {at: 25.05, sound: "punch_head", take: 2, level: 0.75}
+  # For real
+  - {at: 26.6, sound: "projector", take: 1, until: 39.6, level: 0.35}
+  - {at: 29.65, sound: "punch_miss", take: 1, level: 0.20}
+  - {at: 33.20, sound: "punch_miss", take: 2, level: 0.25}
+  - {at: 33.75, sound: "step_heavy", take: 1, level: 0.35}
+  - {at: 33.85, sound: "crowd_gasp", take: 1, until: 36.8, level: 0.35}
+  - {at: 39.05, sound: "punch_head", take: 3, level: 0.70}
+  # The scale
+  - {at: 41.2, sound: "page", take: 1, level: 0.22}
+  - {at: 41.3, sound: "empty_room", take: 1, until: 57.6, level: 0.18}
+  - {at: 48.6, sound: "footwork", take: 1, until: 53.6, level: 0.28}
+  - {at: 53.7, sound: "ropes", take: 1, until: 56.6, level: 0.24}
+  # Back to round one
+  - {at: 57.4, sound: "crowd_murmur", take: 1, until: 63.9, level: 0.32}
+  - {at: 58.0, sound: "footwork", take: 2, until: 61.5, level: 0.35}
+  - {at: 60.3, sound: "breath_calm", take: 2, until: 63.9, level: 0.40}
+
+real_fight:
+  opponent: "Zab Judah"
+  date_label: "April 8, 2006"
+  round: 2
+  later: "Round 5 on"
+  quote: "…more than matching Mayweather for pace in the opening two rounds…"
+  quoted: "Mark Staniforth, PA Media"
+  cards: ["116-112", "117-111", "119-109"]
+  cards_ref: "https://www.dawn.com/news/187154"
+  verdict: "Mayweather, by unanimous decision"
+  won_by: "b"
+
+# Active male professionals with five fights or more, January 2019. "Better record" is a higher share of fights won.
+# The paper gives 8,666 who stand the usual way and 1,779 southpaws. Every one of them is in the picture.
+study:
+  boxers: 10445
+  southpaws: 1779
+  who: "male professionals, compared by stance"
+  southpaw_better_pct: 52.4

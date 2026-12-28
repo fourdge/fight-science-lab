@@ -1,0 +1,28 @@
+# The 3D film's narrator, and how to ask for him again. Chosen December 27, 2026, from five read over The Scare.
+# The recordings are in film3d/voice/<scene>_david.mp3 and never go in Git: they belong inside the finished film.
+name: "David"
+service: "ElevenLabs"
+library_name: "David - Deep, Cinematic, Documentary"
+voice_id: "rSLmFOTRq9g87aTxSUr6"
+model: "eleven_v4"
+
+# One read per scene, with every line in order and "[long pause]" between them, so that it can be cut into lines.
+between_lines: "[long pause]"
+# Written the way he should say it. Captions keep the normal spelling.
+say:
+  Pacquiao: "/ˈpækiˌaʊ/"
+  Márquez: "/ˈmɑːrkɛs/"
+  Maidana: "/maɪˈdɑːnə/"
+  Cotto: "/ˈkoʊtoʊ/"
+# Directions used so far. Ask for less than you think: he is a storyteller, not an announcer.
+# Never "[softly]" or "[quietly]": he turned those into a whisper that sounded like another microphone, 5 to 12 dB down.
+directions: ["[tense]", "[matter of fact]", "[plainly]", "[warmly]", "[wryly]"]
+# Recordings made after each scene's own, oldest first. film3d/mix.py takes a line from the newest one that has it, and in
+# <recording>_david.json each line says which `scene` it is for. The lines beside a new one were read again with it, so
+# that they match. All were read "[matter of fact]", in one go.
+again:
+  - "again_1"  # December 28, 2026: the eleven lines he had whispered
+  - "again_3"  # December 28, 2026: the lines rewritten after docs/reviews/gemini_writing_review.md. Scenes 1 to 4
+  - "again_4"  # scenes 5 to 8
+  - "again_5"  # scenes 9 and 10
+  - "again_6"  # one whispered line and one that sounded like an advert, with their neighbours. Scenes 4, 5 and 8

@@ -1,0 +1,56 @@
+# Every sound effect in the 3D film: what we asked for, and when. Made with ElevenLabs (eleven_text_to_sound_v3).
+# The files are in film3d/sounds/<id>_<take>.mp3 and never go in Git: their terms allow a sound inside a film,
+# and do not allow sharing it on its own.
+#
+# Rules. Voices in a corner are never understandable: we don't put words in real trainers' mouths. No real
+# person's voice, and nothing that names a fighter, a venue or a broadcaster.
+model: "eleven_text_to_sound_v3"
+made: "2026-12-27"
+sounds:
+  # In the ring
+  - {id: "bell", prompt: "Boxing ring bell struck once, bright brass, long clear ring in a large arena"}
+  - {id: "clapper", prompt: "Two wooden blocks clapped together three times, sharp dry cracks, in a large arena"}
+  - {id: "punch_head", prompt: "Single heavy boxing glove punch landing on a jaw, thick leather smack with a deep thud, close-mic"}
+  - {id: "punch_body", prompt: "Single boxing glove punch to the ribs, deep dull thump, no slap, close-mic"}
+  - {id: "punch_blocked", prompt: "Single boxing punch blocked by another glove, dry leather slap, close-mic"}
+  - {id: "punch_jab", prompt: "Single quick light boxing jab landing, crisp leather tap, close-mic"}
+  - {id: "punch_miss", prompt: "Single fast fist swinging past, short tight air whoosh, no impact"}
+  - {id: "step_heavy", prompt: "Single heavy boot step on a boxing ring canvas, hollow wooden thump underneath"}
+  - {id: "footwork", prompt: "Boxing boots shuffling and pivoting on canvas, soft scuffs and small squeaks, close-mic", seconds: 6}
+  - {id: "ropes", prompt: "Boxing ring ropes creaking and straining as a heavy body leans back on them", seconds: 3}
+  - {id: "clinch", prompt: "Leather boxing gloves rubbing and gripping against bare arms, close-mic, slow", seconds: 5}
+  - {id: "exhale", prompt: "Single sharp exhale through the teeth from a boxer throwing a punch, short hiss, close-mic"}
+  - {id: "breath_tired", prompt: "Exhausted athlete breathing hard through the mouth, steady, close-mic, no voice", seconds: 10}
+  - {id: "breath_calm", prompt: "Slow controlled breathing in through the nose and out through the mouth, close-mic, no voice", seconds: 10}
+  - {id: "breath_recovers", prompt: "Boxer sitting on a stool catching his breath through the mouth, uneven and natural, slowly calming down over time, close-mic, no voice, no words", seconds: 28, made: "2026-12-28"}
+  - {id: "heartbeat", prompt: "Slow deep heartbeat heard from inside the chest, muffled, steady", seconds: 10}
+  - {id: "ear_ring", prompt: "High thin ringing in the ears after a blow, slowly fading, muffled low rumble behind", seconds: 6}
+  # The crowd
+  - {id: "crowd_murmur", prompt: "Large indoor arena crowd murmuring before an event, distant, steady, no clear words", seconds: 20, loop: true}
+  - {id: "crowd_swell", prompt: "Large indoor arena crowd rising from a murmur to an excited roar, no clear words", seconds: 8}
+  - {id: "crowd_roar", prompt: "Huge indoor arena crowd erupting in a sudden roar, no clear words", seconds: 8}
+  - {id: "crowd_gasp", prompt: "Large indoor arena crowd gasping together in shock, then a worried murmur", seconds: 5}
+  - {id: "crowd_ooh", prompt: "Large indoor arena crowd reacting to a hard punch with one low impressed \"ooooh\", then settling, no clear words", seconds: 4, made: "2026-12-28"}
+  - {id: "crowd_surge", prompt: "Huge indoor arena crowd during a fierce exchange, one continuous roar that swells and dips, whistles and stamping feet, no clear words, no gasps", seconds: 22, made: "2026-12-28"}
+  - {id: "crowd_applause", prompt: "Large indoor arena crowd in steady applause with a few whistles, no clear words", seconds: 10}
+  # Under charts, papers and empty rooms. It replaces "crowd_hush", whose coughs sounded like one man wheezing.
+  - {id: "empty_room", prompt: "Empty conference room at night, very quiet steady air conditioning, faint electrical hum of ceiling lights, nobody there, no breathing, no footsteps", seconds: 20, loop: true, made: "2026-12-28"}
+  # The corners
+  - {id: "corner_voices", prompt: "Two men talking low, fast and urgently behind a thick wall, muffled, words impossible to understand", seconds: 12}
+  - {id: "stool", prompt: "Metal stool set down hard on a canvas floor, short hollow clank"}
+  - {id: "water", prompt: "Plastic sports bottle squeezed, short squirt of water, one swallow, close-mic"}
+  - {id: "ice", prompt: "Bag of ice pressed and crunching softly, close-mic", seconds: 4}
+  - {id: "towel", prompt: "Wet towel wrung out over a bucket, water dripping, close-mic", seconds: 4}
+  # The storytelling
+  - {id: "time_stops", prompt: "Deep airy whoosh slowing down until it stops dead, low sub drop at the end", seconds: 3}
+  - {id: "time_starts", prompt: "Low rumble speeding up into a fast airy whoosh, ends suddenly", seconds: 2}
+  - {id: "rewind", prompt: "Reel-to-reel tape rewinding fast, soft mechanical whirr, stops short", seconds: 2}
+  - {id: "pencil", prompt: "Pencil sketching quickly on rough paper, close-mic", seconds: 6}
+  - {id: "page", prompt: "Single large newspaper page turned, crisp dry paper, close-mic"}
+  - {id: "projector", prompt: "Old film projector running, steady soft clicking, close-mic", seconds: 8}
+  - {id: "shutter", prompt: "Single mechanical film camera shutter click, crisp metal snap, close-mic, dry room"}
+  - {id: "crack", prompt: "Single long crack running through a sheet of plaster, sharp start then small splintering ticks, close-mic"}
+  - {id: "tear", prompt: "Large sheet of thick drawing paper torn in two, one slow ripping tear, close-mic, dry room", seconds: 4}
+  - {id: "tick", prompt: "Old mechanical stopwatch ticking steadily, one clear tick every second, close-mic, dry, no music", seconds: 12}
+  - {id: "press", prompt: "Old newspaper printing press running at a steady pace, heavy rhythmic clatter of rollers and paper, medium distance, no voices, no music", seconds: 8}
+  - {id: "lights", prompt: "Single bank of big arena lights switched on, one heavy electrical clunk echoing in a huge empty hall, then a faint hum"}

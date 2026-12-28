@@ -1,0 +1,129 @@
+schema_version: "0.3.0"
+title: "7 Shared Independent Engine Levers (SHELF P10 / P50 / P90 Distributions)"
+
+simulation_config:
+  num_bouts: 10000
+  rounds: 12
+  seed: 42
+  judges: 3
+  camp_mode: "optimal_alignment"
+  credible_band_draws: 200
+  credible_band_bouts_per_draw: 600
+  prior_correlation_rho: 0.25
+
+# Strictly capped at 7 symmetric shared levers mapped 1-to-1 to data/psychology/mechanisms.yaml.
+# All fighter-specific stats live in fighters/<slug>.yaml; backtests share these EXACT 7 levers
+# with ZERO parameter_overrides.
+# p10 and p90 are true 10th / 90th quantiles of a two-piece split-normal distribution clipped to [domain_min, domain_max].
+shared_levers:
+  - id: "adaptation_learning_slope"
+    label: "Perceptual Adaptation Slope (Downloading)"
+    p10: 0.18
+    p50: 0.34
+    p90: 0.52
+    domain_min: 0.0
+    domain_max: 0.90
+    ablation_neutral_value: 0.0
+    unit: "per_round_slope"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "perceptual_adaptation"
+    rationale: "Scales how fast each fighter's perceptual_download_skill compounds across rounds to steer outer_range/clinch_reset transitions."
+    provenance_url: "https://doi.org/10.1038/nature02169"
+    verification_note: "SHELF P10/P50/P90 prior grounded in Bayesian sensorimotor updating (Körding & Wolpert, 2004)."
+
+  - id: "hick_overload_breach_gain"
+    label: "Hick's Law Feint-Entropy Pocket Breach Gain"
+    p10: 0.18
+    p50: 0.38
+    p90: 0.62
+    domain_min: 0.0
+    domain_max: 1.00
+    ablation_neutral_value: 0.0
+    unit: "transition_logit_per_bit"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "cognitive_overload"
+    rationale: "Steers entry_battle -> mid_pocket transition probabilities strictly as a function of unresolved Hick's Law information bits log2(1 + n_eff) — never via additive scoring bypasses."
+    provenance_url: "https://doi.org/10.1080/17470215208416600"
+    verification_note: "SHELF P10/P50/P90 prior anchored to Hick (1952)."
+
+  - id: "crisis_composure_clinch_gain"
+    label: "Crisis Composure Survival & Clinch Reflex Gain"
+    p10: 0.30
+    p50: 0.62
+    p90: 0.95
+    domain_min: 0.0
+    domain_max: 1.40
+    ablation_neutral_value: 0.0
+    unit: "clinch_reflex_weight"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "crisis_composure"
+    rationale: "Scales how monotonically a struck fighter's crisis_composure drives clinch_reset survival transitions (shock_event * composure) and dampens multi-round knockdown carryover."
+    provenance_url: "https://doi.org/10.1016/S0065-2601(08)60235-X"
+    verification_note: "SHELF P10/P50/P90 prior grounded in Blascovich & Tomaka (1996) & Yerkes & Dodson (1908)."
+
+  - id: "prospect_scorecard_risk_gain"
+    label: "Prospect-Theory Scorecard Risk Asymmetry"
+    p10: 0.14
+    p50: 0.34
+    p90: 0.58
+    domain_min: 0.0
+    domain_max: 0.95
+    ablation_neutral_value: 0.0
+    unit: "zone_shift_per_round_deficit"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "risk_discipline_vs_killer_instinct"
+    rationale: "Symmetric for both fighters: trailing fighter pushes risk-seeking pocket entries & volume; leading fighter tightens outer_range and clinch_reset clock management."
+    provenance_url: "https://doi.org/10.2307/1914185"
+    verification_note: "SHELF P10/P50/P90 prior grounded in Kahneman & Tversky (1979)."
+
+  - id: "central_governor_fatigue_gain"
+    label: "Central Governor Fatigue & Body-Shot Throttle"
+    p10: 0.14
+    p50: 0.28
+    p90: 0.46
+    domain_min: 0.0
+    domain_max: 0.80
+    ablation_neutral_value: 0.0
+    unit: "exponential_throttle_slope"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "late_round_output_regulation"
+    rationale: "Throttles late-round punch velocity and zone-entry crispness as cumulative output load and absorbed body shots accumulate relative to each fighter's retention ratio."
+    provenance_url: "https://doi.org/10.1136/bjsm.2003.010330"
+    verification_note: "SHELF P10/P50/P90 prior grounded in Noakes, St Clair Gibson & Lambert (2005)."
+
+  - id: "corner_synergy_adaptation_gain"
+    label: "Coach–Athlete Corner Adaptation Bandwidth (3+1Cs)"
+    p10: 0.78
+    p50: 1.00
+    p90: 1.22
+    domain_min: 0.50
+    domain_max: 1.50
+    ablation_neutral_value: 0.50
+    unit: "bandwidth_multiplier"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "coach_athlete_synergy"
+    rationale: "Modulates between-round adaptation uptake from camp corner bandwidth."
+    provenance_url: "https://doi.org/10.1016/j.copsyc.2017.05.006"
+    verification_note: "SHELF P10/P50/P90 prior grounded in Jowett (2017) 3+1Cs model."
+
+  - id: "camp_stress_buffer_gain"
+    label: "Human Support Stress-Buffer Variance Damping"
+    p10: 0.75
+    p50: 1.00
+    p90: 1.30
+    domain_min: 0.50
+    domain_max: 1.60
+    ablation_neutral_value: 0.50
+    unit: "variance_damping_ratio"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    mechanism_id: "human_support_and_friction"
+    rationale: "Damps bout-level readiness spread across both optimal_alignment and historical_variance camp modes (higher buffering = tighter fight-night variance)."
+    provenance_url: "https://doi.org/10.1037/0033-2909.98.2.310"
+    verification_note: "SHELF P10/P50/P90 prior grounded in Cohen & Wills (1985) Stress-Buffering Hypothesis."

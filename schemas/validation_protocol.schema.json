@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "BaselineWindow": {
+      "additionalProperties": false,
+      "description": "Which real bouts feed one fighter profile's measured baselines.",
+      "properties": {
+        "boxer": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Boxer",
+          "type": "string"
+        },
+        "bouts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Bouts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "boxer",
+        "bouts"
+      ],
+      "title": "BaselineWindow",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "HoldoutBout": {
+      "additionalProperties": false,
+      "description": "A bout the model must predict and may never be tuned against.",
+      "properties": {
+        "bout_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Bout Id",
+          "type": "string"
+        },
+        "fighter_a_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Fighter A Id",
+          "type": "string"
+        },
+        "fighter_b_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Fighter B Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bout_id",
+        "fighter_a_id",
+        "fighter_b_id"
+      ],
+      "title": "HoldoutBout",
+      "type": "object"
+    },
+    "HoldoutThresholds": {
+      "additionalProperties": false,
+      "description": "Pass marks, fixed before any observation is collected.",
+      "properties": {
+        "max_mean_round_brier": {
+          "exclusiveMaximum": 0.5,
+          "exclusiveMinimum": 0.0,
+          "title": "Max Mean Round Brier",
+          "type": "number"
+        },
+        "max_bout_round_brier": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 2.0,
+          "title": "Max Bout Round Brier",
+          "type": "number"
+        },
+        "max_median_thrown_rel_error": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Max Median Thrown Rel Error",
+          "type": "number"
+        },
+        "max_median_connect_rel_error": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Max Median Connect Rel Error",
+          "type": "number"
+        },
+        "min_winner_calls": {
+          "minimum": 1,
+          "title": "Min Winner Calls",
+          "type": "integer"
+        },
+        "require_beating_levers_off": {
+          "default": true,
+          "title": "Require Beating Levers Off",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "max_mean_round_brier",
+        "max_bout_round_brier",
+        "max_median_thrown_rel_error",
+        "max_median_connect_rel_error",
+        "min_winner_calls"
+      ],
+      "title": "HoldoutThresholds",
+      "type": "object"
+    },
+    "OpponentPolicy": {
+      "additionalProperties": false,
+      "description": "Fixed modeled values for held-out opponents, so their traits cannot be tuned.",
+      "properties": {
+        "fighter_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fighter Ids",
+          "type": "array"
+        },
+        "default_tactical_mode": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Default Tactical Mode",
+          "type": "string"
+        },
+        "open_stance_switch_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Open Stance Switch Mode"
+        },
+        "feint_branch_complexity": {
+          "title": "Feint Branch Complexity",
+          "type": "number"
+        },
+        "perceptual_download_skill": {
+          "title": "Perceptual Download Skill",
+          "type": "number"
+        },
+        "guard_entropy_filter": {
+          "title": "Guard Entropy Filter",
+          "type": "number"
+        },
+        "crisis_composure": {
+          "title": "Crisis Composure",
+          "type": "number"
+        },
+        "durability_index": {
+          "title": "Durability Index",
+          "type": "number"
+        },
+        "injury_output_multiplier": {
+          "title": "Injury Output Multiplier",
+          "type": "number"
+        }
+      },
+      "required": [
+        "fighter_ids",
+        "default_tactical_mode",
+        "feint_branch_complexity",
+        "perceptual_download_skill",
+        "guard_entropy_filter",
+        "crisis_composure",
+        "durability_index",
+        "injury_output_multiplier"
+      ],
+      "title": "OpponentPolicy",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Pre-registered bout roster, baseline windows and pass marks.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "evidence_tier": {
+      "$ref": "#/$defs/EvidenceTier",
+      "default": "tier_2_editorial_record"
+    },
+    "status": {
+      "$ref": "#/$defs/VerificationStatus"
+    },
+    "provenance_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance Url"
+    },
+    "verification_note": {
+      "minLength": 1,
+      "title": "Verification Note",
+      "type": "string"
+    },
+    "min_window_bouts": {
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Min Window Bouts",
+      "type": "integer"
+    },
+    "baseline_windows": {
+      "additionalProperties": {
+        "$ref": "#/$defs/BaselineWindow"
+      },
+      "title": "Baseline Windows",
+      "type": "object"
+    },
+    "holdout_bouts": {
+      "items": {
+        "$ref": "#/$defs/HoldoutBout"
+      },
+      "minItems": 4,
+      "title": "Holdout Bouts",
+      "type": "array"
+    },
+    "holdout_opponent_policy": {
+      "$ref": "#/$defs/OpponentPolicy"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/HoldoutThresholds"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "status",
+    "verification_note",
+    "min_window_bouts",
+    "baseline_windows",
+    "holdout_bouts",
+    "holdout_opponent_policy",
+    "thresholds"
+  ],
+  "title": "ValidationProtocol",
+  "type": "object"
+}

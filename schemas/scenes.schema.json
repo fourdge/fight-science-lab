@@ -1,0 +1,331 @@
+{
+  "$defs": {
+    "DocumentaryScene": {
+      "additionalProperties": false,
+      "description": "Single scene entry in matchups/<slug>/storyboard.yaml.",
+      "properties": {
+        "scene_id": {
+          "pattern": "^scene_\\d{2}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "scene_number": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Scene Number",
+          "type": "integer"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail_level": {
+          "enum": [
+            "full_pilot",
+            "outline"
+          ],
+          "title": "Detail Level",
+          "type": "string"
+        },
+        "start_sec": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Sec"
+        },
+        "end_sec": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Sec"
+        },
+        "estimated_duration_sec": {
+          "exclusiveMinimum": 0.0,
+          "title": "Estimated Duration Sec",
+          "type": "number"
+        },
+        "thesis": {
+          "minLength": 1,
+          "title": "Thesis",
+          "type": "string"
+        },
+        "linked_mechanism_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Linked Mechanism Ids",
+          "type": "array"
+        },
+        "telemetry_bindings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Telemetry Bindings",
+          "type": "array"
+        },
+        "visual_motif": {
+          "minLength": 1,
+          "title": "Visual Motif",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/StoryboardBeat"
+          },
+          "title": "Beats",
+          "type": "array"
+        },
+        "outline_points": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outline Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "scene_number",
+        "title",
+        "detail_level",
+        "estimated_duration_sec",
+        "thesis",
+        "visual_motif"
+      ],
+      "title": "DocumentaryScene",
+      "type": "object"
+    },
+    "EvidenceBadgeSpec": {
+      "additionalProperties": false,
+      "description": "Provenance tag rendered on screen by the Remotion EvidenceBadge component.",
+      "properties": {
+        "source_label": {
+          "minLength": 1,
+          "title": "Source Label",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "citation_ref": {
+          "minLength": 1,
+          "title": "Citation Ref",
+          "type": "string"
+        },
+        "more_refs": {
+          "description": "Every other page that something said or shown here rests on. Never only in a comment.",
+          "items": {
+            "type": "string"
+          },
+          "title": "More Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_label",
+        "evidence_tier",
+        "status",
+        "citation_ref"
+      ],
+      "title": "EvidenceBadgeSpec",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "StoryboardBeat": {
+      "additionalProperties": false,
+      "description": "Timed narrative and visual beat inside a pilot scene.",
+      "properties": {
+        "beat_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Beat Id",
+          "type": "string"
+        },
+        "start_sec": {
+          "minimum": 0.0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0.0,
+          "title": "End Sec",
+          "type": "number"
+        },
+        "narration": {
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "visual_cue": {
+          "minLength": 1,
+          "title": "Visual Cue",
+          "type": "string"
+        },
+        "asset_filename": {
+          "minLength": 1,
+          "title": "Asset Filename",
+          "type": "string"
+        },
+        "fallback_schematic_id": {
+          "enum": [
+            "title_blueprint",
+            "peak_window_timeline",
+            "probability_trajectory",
+            "hicks_law_vectors",
+            "philly_shell_geometry",
+            "tornado_preview",
+            "contributor_slate"
+          ],
+          "title": "Fallback Schematic Id",
+          "type": "string"
+        },
+        "overlay_component": {
+          "enum": [
+            "none",
+            "win_probability_curve",
+            "cognitive_vector_overlay",
+            "sensitivity_preview"
+          ],
+          "title": "Overlay Component",
+          "type": "string"
+        },
+        "telemetry_bindings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Telemetry Bindings",
+          "type": "array"
+        },
+        "evidence_badge": {
+          "$ref": "#/$defs/EvidenceBadgeSpec"
+        }
+      },
+      "required": [
+        "beat_id",
+        "start_sec",
+        "end_sec",
+        "narration",
+        "visual_cue",
+        "asset_filename",
+        "fallback_schematic_id",
+        "overlay_component",
+        "evidence_badge"
+      ],
+      "title": "StoryboardBeat",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level schema for matchups/<slug>/storyboard.yaml.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_title": {
+      "minLength": 1,
+      "title": "Project Title",
+      "type": "string"
+    },
+    "subtitle": {
+      "minLength": 1,
+      "title": "Subtitle",
+      "type": "string"
+    },
+    "fps": {
+      "maximum": 60,
+      "minimum": 24,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "width": {
+      "minimum": 1280,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "minimum": 720,
+      "title": "Height",
+      "type": "integer"
+    },
+    "pilot_scene_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Pilot Scene Ids",
+      "type": "array"
+    },
+    "pilot_duration_seconds": {
+      "maximum": 90.0,
+      "minimum": 60.0,
+      "title": "Pilot Duration Seconds",
+      "type": "number"
+    },
+    "narration_audio_filename": {
+      "minLength": 1,
+      "title": "Narration Audio Filename",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/DocumentaryScene"
+      },
+      "maxItems": 7,
+      "minItems": 7,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_title",
+    "subtitle",
+    "fps",
+    "width",
+    "height",
+    "pilot_scene_ids",
+    "pilot_duration_seconds",
+    "narration_audio_filename",
+    "scenes"
+  ],
+  "title": "StoryboardDataset",
+  "type": "object"
+}

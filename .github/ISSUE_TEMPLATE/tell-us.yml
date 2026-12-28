@@ -1,0 +1,45 @@
+name: Suggest, challenge or correct
+description: For everyone. Tell us what's wrong, what you don't accept, or what would make this better. No code needed.
+labels: ["from-readers"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. You don't need to know any code or fill in every box: one clear point is enough.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - A suggestion to make it better
+        - A challenge to a number or an assumption
+        - A correction to a fact, a fight or a source
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see it?
+      options:
+        - The film
+        - The web page
+        - The model or its data
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you change, and why?
+      description: If it's in the film, the time on the clock helps.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: A link to your source, if you have one
+      description: A fight record, an article, a study or a video. You can leave this empty.
+      placeholder: https://...
+    validations:
+      required: false

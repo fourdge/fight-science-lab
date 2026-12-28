@@ -1,0 +1,230 @@
+schema_version: "0.3.0"
+# `citation_status: verified` means the paper is real and is about the idea named here. No paper below measured
+# boxers in a way that gives our formula or its size: `paper_supports` says so for each one.
+title: "7 ideas borrowed from psychology and sport science. The formulas and their sizes are ours"
+
+mechanisms:
+  - id: "perceptual_adaptation"
+    name: "Ring IQ & 'Downloading' (Bayesian Updating + Quiet Eye)"
+    construct_family: "Sensorimotor Learning & Visual Anticipation"
+    summary: >
+      Elite interceptive athletes combine prior statistical expectations with incoming
+      kinematic cues via Bayesian sensorimotor updating while stabilizing final visual
+      fixation ('Quiet Eye') on predictive torso/shoulder landmarks. Across rounds,
+      prediction error decays exponentially, steering outer_range/clinch_reset
+      control.
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Körding & Wolpert (2004), Nature"
+    citation_doi_or_url: "https://doi.org/10.1038/nature02169"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations:
+      - citation_label: "Vickers (1996), J. Exp. Psychol. Hum. Percept. Perform. (Quiet Eye)"
+        citation_doi_or_url: "https://doi.org/10.1037/0096-1523.22.2.342"
+        evidence_tier: "tier_1_empirical"
+        status: "verified"
+    public_record_proxy:
+      proxy_metric: "Opponent connect % drop from Rounds 1-3 vs. Rounds 4-8 across peak bouts"
+      description: "Measured by mid-fight suppression of opponent connect % and counter-accuracy rise."
+      evidence_tier: "tier_1_empirical"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires round-by-round CompuBox split dataset from Deep Research pass."
+    model_effect:
+      target_parameter_ids:
+        - "adaptation_learning_slope"
+      affected_zones:
+        - "outer_range"
+        - "entry_battle"
+        - "clinch_reset"
+      mathematical_form: "A_i(r) = 1 - exp(-adaptation_learning_slope * download_skill_i * corner_bw_i * (r - 1))"
+      pressure_fighter_edge: "Slow opponent downloading preserves early entry_battle -> mid_pocket breaches."
+      adaptive_boxer_edge: "High download_skill steers exchanges to outer_range/clinch_reset."
+
+  - id: "cognitive_overload"
+    name: "Multi-Angle Overload (Hick's Law Choice Reaction Entropy)"
+    construct_family: "Information Theory & Choice Reaction Time"
+    summary: >
+      Hick's Law establishes that choice reaction time grows logarithmically with
+      equiprobable alternatives: RT = a + b * log2(n + 1). Multi-angle feint complexity
+      steers entry_battle -> mid_pocket zone transition probabilities strictly through
+      the 4-zone state machine (no additive bypass).
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Hick (1952), Quarterly Journal of Experimental Psychology"
+    citation_doi_or_url: "https://doi.org/10.1080/17470215208416600"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations: []
+    public_record_proxy:
+      proxy_metric: "Feint cadence, outside lead-foot wins, and 3+ punch cluster rate per minute (R1-R3)"
+      description: "Proxied by early-round combination depth and clean pocket entries before opponent download."
+      evidence_tier: "tier_1_empirical"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires film-coded feint-branch counts and R1-R4 CompuBox combination telemetry."
+    model_effect:
+      target_parameter_ids:
+        - "hick_overload_breach_gain"
+      affected_zones:
+        - "entry_battle"
+        - "mid_pocket"
+      mathematical_form: "hick_bits_i(r) = log2(1 + n_eff_i(r)); pocket_drive += hick_overload_breach_gain * max(0, hick_bits_i - 1.65)"
+      pressure_fighter_edge: "High feint_branch_complexity inflates hick_bits and drives entry_battle -> mid_pocket breaches."
+      adaptive_boxer_edge: "High guard_entropy_filter * A_opp(r) prunes n_eff and neutralizes pocket breaches."
+
+  - id: "crisis_composure"
+    name: "Crisis Composure (Yerkes-Dodson + Challenge-vs-Threat Appraisal)"
+    construct_family: "Stress Psychophysiology & Arousal Regulation"
+    summary: >
+      Yerkes & Dodson studied arousal and learning in mice; Blascovich & Tomaka studied how people
+      appraise a stressful task. Neither studied a hurt boxer. From the idea that composure helps under
+      stress, we assume a composed man holds sooner after a hard shot and carries less of it with him.
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Blascovich & Tomaka (1996), Adv. Exp. Soc. Psychol."
+    citation_doi_or_url: "https://doi.org/10.1016/S0065-2601(08)60235-X"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations:
+      - citation_label: "Yerkes & Dodson (1908), J. Comp. Neurol. Psychol."
+        citation_doi_or_url: "https://doi.org/10.1002/cne.920180503"
+        evidence_tier: "tier_1_empirical"
+        status: "verified"
+    public_record_proxy:
+      proxy_metric: "Defensive efficiency & recovery latency in the 60s after absorbing a flush power shot"
+      description: "Observed in clinch framing and subsequent-round control after clean impact (Mosley R2 scenario)."
+      evidence_tier: "tier_1_empirical"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires timestamped fight-film audit of 60-second post-shock recovery windows."
+    model_effect:
+      target_parameter_ids:
+        - "crisis_composure_clinch_gain"
+      affected_zones:
+        - "mid_pocket"
+        - "clinch_reset"
+      mathematical_form: "clinch_drive += crisis_composure_clinch_gain * prev_shock_flag_i * composure_i; severity ~ (1 - composure_i)"
+      pressure_fighter_edge: "Low opponent composure leaves them trapped in mid_pocket with multi-round impairment carryover."
+      adaptive_boxer_edge: "High composure monotonically drives immediate clinch_reset survival and rapid recovery."
+
+  - id: "risk_discipline_vs_killer_instinct"
+    name: "Scorecard Risk Discipline (Prospect Theory & Loss Aversion)"
+    construct_family: "Behavioral Economics & Decision-Making Under Risk"
+    summary: >
+      Kahneman & Tversky found that people choosing between gambles take more risk when they face a
+      loss. We assume the same of a scorecard: the man ahead keeps his distance or holds, and the man
+      behind comes forward. The model lets both men know the judges' cards, which real boxers do not.
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Kahneman & Tversky (1979), Econometrica"
+    citation_doi_or_url: "https://doi.org/10.2307/1914185"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations: []
+    public_record_proxy:
+      proxy_metric: "Output vs. defensive exposure when ahead or trailing in Rounds 7-12"
+      description: "Proxied by changes in punches thrown and clean counters absorbed conditioned on live scorecards."
+      evidence_tier: "tier_1_empirical"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires scorecard-conditioned R7-R12 punch telemetry from historical title bouts."
+    model_effect:
+      target_parameter_ids:
+        - "prospect_scorecard_risk_gain"
+      affected_zones:
+        - "outer_range"
+        - "entry_battle"
+        - "mid_pocket"
+        - "clinch_reset"
+      mathematical_form: "Symmetric: trailing fighter shifts pocket drive +gain*|diff|; leading fighter shifts outer/clinch +gain*|diff|"
+      pressure_fighter_edge: "Trailing risk escalation creates late knockdown/rally pathways when behind on cards."
+      adaptive_boxer_edge: "Gain-domain risk discipline locks down championship rounds via outer_range & clinch_reset."
+
+  - id: "late_round_output_regulation"
+    name: "Conditioning Throttle (Central Governor + Body-Shot Tax)"
+    construct_family: "Exercise Neuroscience & Pacing Regulation"
+    summary: >
+      The Central Governor Model proposes that the CNS throttles late-round muscle
+      recruitment as cumulative workload AND absorbed body shots accumulate, scaling
+      output velocity and transition crispness relative to each fighter's late-round
+      retention baseline.
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Noakes, St Clair Gibson & Lambert (2005), Br. J. Sports Med."
+    citation_doi_or_url: "https://doi.org/10.1136/bjsm.2003.010330"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations: []
+    public_record_proxy:
+      proxy_metric: "Late-round volume retention ratio & absorbed body-shot impact across R9-R12"
+      description: "Measured by R9-R12 output relative to R1-R4 and body punches landed by opponent."
+      evidence_tier: "tier_1_empirical"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires verified round-by-round CompuBox output & body-punch curves across 12-round bouts."
+    model_effect:
+      target_parameter_ids:
+        - "central_governor_fatigue_gain"
+      affected_zones:
+        - "mid_pocket"
+        - "outer_range"
+      mathematical_form: "throttle_i(r) = exp(-fatigue_gain * (own_load_i + body_tax * opp_body_landed) / retention_i)"
+      pressure_fighter_edge: "High late_round_output_retention_ratio sustains mid_pocket pace through R12."
+      adaptive_boxer_edge: "Low-exertion outer_range/clinch_reset economy plus body jabs sap opponent late burst."
+
+  - id: "coach_athlete_synergy"
+    name: "Coach–Athlete Synergy (Jowett's 3+1Cs Model)"
+    construct_family: "Interpersonal Sport Psychology & Corner Adaptation"
+    summary: >
+      Jowett's 3+1Cs model describes a good coach–athlete relationship. We assume that a better one
+      makes a man learn faster between rounds.
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Jowett (2017), Current Opinion in Psychology"
+    citation_doi_or_url: "https://doi.org/10.1016/j.copsyc.2017.05.006"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations: []
+    public_record_proxy:
+      proxy_metric: "Documented trainer tenure, corner audio alignment, and mid-fight tactical uptake"
+      description: "Operationalized via camp corner_adaptation_bandwidth scaled by corner_synergy_adaptation_gain."
+      evidence_tier: "tier_2_editorial_record"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires verified corner-audio transcripts and trainer-tenure public records."
+    model_effect:
+      target_parameter_ids:
+        - "corner_synergy_adaptation_gain"
+      affected_zones:
+        - "entry_battle"
+        - "clinch_reset"
+      mathematical_form: "effective_corner_bw_i = clip(corner_synergy_adaptation_gain * camp_bw_i, 0.5, 1.5). It only scales how fast he learns"
+      pressure_fighter_edge: "Aligned corner accelerates mid-fight angle counter-adjustments."
+      adaptive_boxer_edge: "Aligned defensive corner speeds open-stance guard lock-in."
+
+  - id: "human_support_and_friction"
+    name: "Human Support & Friction (Social Support Stress-Buffering)"
+    construct_family: "Psychosocial Stress-Buffering & Performance Variance"
+    summary: >
+      Cohen & Wills reviewed evidence that support from others softens the effect of stress on
+      well-being. We assume a settled camp makes a man's form less variable, and adds no skill.
+    evidence_tier: "tier_1_empirical"
+    citation_label: "Cohen & Wills (1985), Psychological Bulletin"
+    citation_doi_or_url: "https://doi.org/10.1037/0033-2909.98.2.310"
+    citation_status: "verified"
+    paper_supports: "the_idea_only"
+    secondary_citations: []
+    public_record_proxy:
+      proxy_metric: "Documented camp cohesion vs. entourage distraction and staff conflict"
+      description: "Scales bout-level readiness variance across optimal_alignment and historical_variance camp modes."
+      evidence_tier: "tier_2_editorial_record"
+      status: "placeholder_needs_citation"
+      provenance_url: null
+      verification_note: "Requires verified primary TIME / Sports Illustrated / ESPN camp cohesion dispatches."
+    model_effect:
+      target_parameter_ids:
+        - "camp_stress_buffer_gain"
+      affected_zones:
+        - "outer_range"
+        - "entry_battle"
+        - "mid_pocket"
+        - "clinch_reset"
+      mathematical_form: "readiness_sigma_i = (base_bout_sigma + camp_sigma_i) / camp_stress_buffer_gain"
+      pressure_fighter_edge: "Cohesive camp compresses fight-night variance so peak output shows up consistently."
+      adaptive_boxer_edge: "Closed-loop home camp minimizes negative readiness tail events."

@@ -1,0 +1,87 @@
+# Official judges' cards, copied from a photo of the Nevada State Athletic Commission's own sheet.
+# The photo cuts off the left half of Jerry Roth's round-score column for De La Hoya. Those 12 scores are
+# read from the running totals the sheet writes beside them, which are whole.
+# The sheet has the two corner colours swapped. The names and scores are right (the commission's finding).
+# Checks and the other three held-out fights: docs/reviews/held_out_scorecards.md
+schema_version: "0.3.0"
+bout_id: "mayweather_vs_de_la_hoya_2007"
+boxers: ["mayweather", "de_la_hoya"]
+result:
+  winner: "mayweather"
+  method: "decision"
+  ending_round: 12
+  source_url: "https://lasvegassun.com/news/2007/may/07/bittersweet-science/"
+punch_data_unavailable: "No round-by-round counts we may use: CompuBox forbids redistribution, and BoxingScene, ESPN, Bad Left Hook, Rappler and cleveland.com refuse automated reading. Whole-fight totals are in data/punch_totals.yaml."
+score_rounds:
+  - {round: 1, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 2, judge: "Jerry Roth", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 3, judge: "Jerry Roth", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 4, judge: "Jerry Roth", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 5, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 6, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 7, judge: "Jerry Roth", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 8, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 9, judge: "Jerry Roth", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 10, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 11, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 12, judge: "Jerry Roth", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 1, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 2, judge: "Chuck Giampa", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 3, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 4, judge: "Chuck Giampa", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 5, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 6, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 7, judge: "Chuck Giampa", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 8, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 9, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 10, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 11, judge: "Chuck Giampa", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 12, judge: "Chuck Giampa", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 1, judge: "Tom Kaczmarek", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 2, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 3, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 4, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 5, judge: "Tom Kaczmarek", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 6, judge: "Tom Kaczmarek", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 7, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 8, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 9, judge: "Tom Kaczmarek", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 10, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 11, judge: "Tom Kaczmarek", points: {mayweather: 10, de_la_hoya: 9},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}
+  - {round: 12, judge: "Tom Kaczmarek", points: {mayweather: 9, de_la_hoya: 10},
+     source_url: "https://www.pound4pound.com/Photos/Other/2007/DeLaHoyaMayweatherScorecard1000.jpg"}

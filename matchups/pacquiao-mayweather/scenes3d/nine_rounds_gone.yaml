@@ -1,0 +1,114 @@
+schema_version: "0.3.0"
+scene_id: "nine_rounds_gone"
+title: "Nine Rounds Gone"
+question: "Why can't anyone call it?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 60.0
+audio_filename: "scene3d_nine_rounds_gone.m4a"
+shots: ["the_stools", "the_sky", "four_reasons", "go_back"]
+
+# Scene 1 of the 3D film, from SCRIPT_3D.md. One take without a cut: from the two stools, up through the roof, past
+# four of the fights we ran, and back down. It is filmed in four pieces that meet exactly.
+# The camera work is in film3d/shots/nine_rounds_gone.py and takes every time from this file.
+#
+# {names} in braces are filled in from artifacts/story.json. Never type a simulated number here.
+beats:
+  - beat_id: "the_stools"
+    start_sec: 0.0
+    end_sec: 14.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "Two exhausted men, and almost nothing between them."
+    lines:
+      - {at: 3.6, text: "Nine rounds gone."}
+      - {at: 6.6, text: "One round between them."}
+      - {at: 10.0, text: "And still, nobody can tell you who wins."}
+
+  - beat_id: "the_sky"
+    start_sec: 14.0
+    end_sec: 24.0
+    shows: "simulated"
+    note: "Each light is a fight. Movement drawn. Fighter stats not yet verified"
+    idea: "This is a fight nobody has ever seen, and there are millions of it."
+    lines:
+      - {at: 15.6, text: "This fight never happened."}
+      - {at: 18.9, text: "So we simulated it {fights} times. This is one of them."}
+
+  - beat_id: "four_reasons"
+    start_sec: 24.0
+    end_sec: 53.0
+    shows: "simulated"
+    note: "Punch counts and model results, movement drawn. Fighter stats not yet verified"
+    idea: "Each man has a way to win, and a way to lose."
+    lines:
+      - {at: 24.7, text: "Pacquiao could win because he throws {a_pace} punches a round, to Mayweather's {b_pace}."}
+      - {at: 31.2, text: "He could lose because the longer it goes, the better Mayweather reads him."}
+      - {at: 37.7, text: "Mayweather could win because he's so hard to hit. Only {b_hit} punches in a hundred land."}
+      - {at: 45.0, text: "And he could lose if he's slow to read him."}
+      - {at: 48.2, text: "For every extra round he takes, Pacquiao wins {each_round_late} more in a hundred."}
+
+  - beat_id: "go_back"
+    start_sec: 53.0
+    end_sec: 60.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "The answer is in the rounds we have not seen yet."
+    lines:
+      - {at: 53.5, text: "To see why it's this close, we have to go back."}
+
+# Each id is a sound in film3d/sounds.yaml. The blows below are where the men land them.
+sounds:
+  # The stools
+  - {at: 0.0, sound: "breath_tired", take: 1, until: 9.5, level: 0.40}
+  - {at: 1.2, sound: "breath_tired", take: 2, until: 13.6, level: 0.22}
+  - {at: 2.4, sound: "crowd_murmur", take: 1, until: 14.6, level: 0.35}
+  - {at: 5.6, sound: "water", take: 1, level: 0.12}
+  # Up, and out
+  - {at: 13.0, sound: "crowd_swell", take: 1, until: 16.0, level: 0.40}
+  - {at: 13.2, sound: "time_starts", take: 1, level: 0.35}
+  # Almost nothing, but never dead silence
+  - {at: 15.4, sound: "empty_room", take: 1, until: 53.0, level: 0.16}
+  # 1. He throws more: six punches, and most of them are caught
+  - {at: 23.5, sound: "time_starts", take: 2, level: 0.22}
+  - {at: 25.70, sound: "punch_blocked", take: 1, level: 0.35}
+  - {at: 26.15, sound: "punch_blocked", take: 2, level: 0.45}
+  - {at: 26.75, sound: "punch_blocked", take: 1, level: 0.40}
+  - {at: 27.40, sound: "punch_head", take: 2, level: 0.80}
+  - {at: 28.08, sound: "punch_miss", take: 2, level: 0.18}  # neither of his two jabs back lands
+  - {at: 28.55, sound: "punch_blocked", take: 2, level: 0.40}
+  - {at: 29.00, sound: "punch_blocked", take: 1, level: 0.45}
+  - {at: 29.62, sound: "punch_miss", take: 1, level: 0.18}
+  # 2. The same left hand three times: it lands, it misses, it costs him
+  - {at: 30.0, sound: "time_starts", take: 1, level: 0.22}
+  - {at: 32.00, sound: "punch_head", take: 3, level: 0.50}
+  - {at: 33.70, sound: "punch_miss", take: 1, level: 0.30}
+  - {at: 35.30, sound: "punch_miss", take: 2, level: 0.30}
+  - {at: 35.62, sound: "punch_head", take: 1, level: 0.75}
+  # 3. Five punches, and nothing lands
+  - {at: 36.5, sound: "time_starts", take: 2, level: 0.22}
+  - {at: 38.70, sound: "punch_miss", take: 1, level: 0.30}
+  - {at: 39.80, sound: "punch_blocked", take: 1, level: 0.35}
+  - {at: 40.70, sound: "punch_miss", take: 2, level: 0.30}
+  - {at: 41.60, sound: "punch_miss", take: 1, level: 0.30}
+  - {at: 42.60, sound: "punch_blocked", take: 2, level: 0.35}
+  # 4. The left hand he should have read by now
+  - {at: 43.6, sound: "time_starts", take: 1, level: 0.22}
+  - {at: 47.60, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 47.65, sound: "punch_body", take: 2, level: 0.70}
+  - {at: 47.90, sound: "time_stops", take: 2, level: 0.35}
+  - {at: 48.40, sound: "heartbeat", take: 2, until: 52.6, level: 0.40}
+  # Back down
+  - {at: 52.2, sound: "rewind", take: 1, level: 0.35}
+  - {at: 53.9, sound: "crowd_murmur", take: 1, until: 60.0, level: 0.45}
+  - {at: 54.2, sound: "rewind", take: 2, level: 0.30}
+  - {at: 57.2, sound: "bell", take: 4, level: 0.40}
+
+# `track` is a piece in film3d/music.yaml, and `start` is how far into it we begin.
+music:
+  # It comes in as we leave the roof. Its first full chord falls just after "This fight never happened", and it opens up
+  # at 53.0, when the camera turns for home.
+  - {at: 14.0, until: 60.0, track: "adrift", start: 11.4, level: 0.38, fade_in: 2.0, fade_out: 3.2}
+
+title_card: "The Unsolved Fight"

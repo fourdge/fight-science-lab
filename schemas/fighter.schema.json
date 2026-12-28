@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "AuditableMetric": {
+      "additionalProperties": false,
+      "description": "Single measured quantity with strict URL check & 3-tier status enforcement.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_1_empirical"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "provenance_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Url"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "status",
+        "verification_note"
+      ],
+      "title": "AuditableMetric",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "FighterBiometrics": {
+      "additionalProperties": false,
+      "description": "Physical measurements. Height and reach drive the engine; weight is a record only.",
+      "properties": {
+        "height_cm": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "reach_cm": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "matchup_weight_lb": {
+          "$ref": "#/$defs/AuditableMetric",
+          "description": "What he weighed. Nothing in the simulator reads it: his measured rates already hold it."
+        }
+      },
+      "required": [
+        "height_cm",
+        "reach_cm",
+        "matchup_weight_lb"
+      ],
+      "title": "FighterBiometrics",
+      "type": "object"
+    },
+    "FighterEmpiricalBaselines": {
+      "additionalProperties": false,
+      "description": "Measured boxing rates directly driving exchange punch output, accuracy & defense.",
+      "properties": {
+        "punches_thrown_per_round": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "total_connect_pct": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "power_connect_pct": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "opponent_connect_pct": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "opponent_punches_thrown_per_round": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "body_shot_share_of_landed": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "late_round_output_retention_ratio": {
+          "$ref": "#/$defs/AuditableMetric"
+        },
+        "knockdown_rate_per_12_rounds": {
+          "$ref": "#/$defs/AuditableMetric"
+        }
+      },
+      "required": [
+        "punches_thrown_per_round",
+        "total_connect_pct",
+        "power_connect_pct",
+        "opponent_connect_pct",
+        "opponent_punches_thrown_per_round",
+        "body_shot_share_of_landed",
+        "late_round_output_retention_ratio",
+        "knockdown_rate_per_12_rounds"
+      ],
+      "title": "FighterEmpiricalBaselines",
+      "type": "object"
+    },
+    "FighterTacticalTraits": {
+      "additionalProperties": false,
+      "description": "Symmetric bounded fighter traits (0-1 or physical range) used identically for Slot A & B.",
+      "properties": {
+        "feint_branch_complexity": {
+          "maximum": 6.5,
+          "minimum": 1.0,
+          "title": "Feint Branch Complexity",
+          "type": "number"
+        },
+        "perceptual_download_skill": {
+          "maximum": 1.0,
+          "minimum": 0.05,
+          "title": "Perceptual Download Skill",
+          "type": "number"
+        },
+        "guard_entropy_filter": {
+          "maximum": 1.0,
+          "minimum": 0.05,
+          "title": "Guard Entropy Filter",
+          "type": "number"
+        },
+        "crisis_composure": {
+          "maximum": 0.98,
+          "minimum": 0.05,
+          "title": "Crisis Composure",
+          "type": "number"
+        },
+        "durability_index": {
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "title": "Durability Index",
+          "type": "number"
+        },
+        "injury_output_multiplier": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.5,
+          "title": "Injury Output Multiplier",
+          "type": "number"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_3_modeled_prior"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "modeled_prior"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feint_branch_complexity",
+        "perceptual_download_skill",
+        "guard_entropy_filter",
+        "crisis_composure",
+        "durability_index",
+        "verification_note"
+      ],
+      "title": "FighterTacticalTraits",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Layer 1: Symmetric year-stamped fighter profile in fighters/<slug>.yaml.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "fighter_id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Fighter Id",
+      "type": "string"
+    },
+    "full_name": {
+      "minLength": 1,
+      "title": "Full Name",
+      "type": "string"
+    },
+    "short_name": {
+      "maxLength": 14,
+      "minLength": 1,
+      "title": "Short Name",
+      "type": "string"
+    },
+    "era_label": {
+      "minLength": 1,
+      "title": "Era Label",
+      "type": "string"
+    },
+    "era_start_year": {
+      "maximum": 2030,
+      "minimum": 1950,
+      "title": "Era Start Year",
+      "type": "integer"
+    },
+    "era_end_year": {
+      "maximum": 2030,
+      "minimum": 1950,
+      "title": "Era End Year",
+      "type": "integer"
+    },
+    "stance": {
+      "enum": [
+        "southpaw",
+        "orthodox"
+      ],
+      "title": "Stance",
+      "type": "string"
+    },
+    "default_tactical_mode": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Default Tactical Mode",
+      "type": "string"
+    },
+    "open_stance_mode": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Open Stance Mode"
+    },
+    "open_stance_switch_mode": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Open Stance Switch Mode"
+    },
+    "tactical_archetype": {
+      "minLength": 1,
+      "title": "Tactical Archetype",
+      "type": "string"
+    },
+    "biometrics": {
+      "$ref": "#/$defs/FighterBiometrics"
+    },
+    "empirical_baselines": {
+      "$ref": "#/$defs/FighterEmpiricalBaselines"
+    },
+    "tactical_traits": {
+      "$ref": "#/$defs/FighterTacticalTraits"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fighter_id",
+    "full_name",
+    "short_name",
+    "era_label",
+    "era_start_year",
+    "era_end_year",
+    "stance",
+    "default_tactical_mode",
+    "tactical_archetype",
+    "biometrics",
+    "empirical_baselines",
+    "tactical_traits"
+  ],
+  "title": "FighterProfile",
+  "type": "object"
+}

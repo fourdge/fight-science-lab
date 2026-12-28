@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "mayweather_2015"
+full_name: "Floyd Mayweather Jr. (2015)"
+short_name: "MAY 2015"
+era_label: "Mayweather (2015 Bout)"
+era_start_year: 2015
+era_end_year: 2015
+stance: "orthodox"
+default_tactical_mode: "high_guard_open_stance"
+open_stance_switch_mode: "high_guard_open_stance"
+tactical_archetype: "38-year-old defensive surgeon deploying pre-loaded open-stance high guard, jab & clinch control"
+
+biometrics:
+  height_cm:
+    value: 173.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.cbsnews.com/philadelphia/news/tale-of-the-tape-mayweather-vs-pacquiao/"
+    verification_note: "5'8\" (172.7 cm) in the tale of the tape for the fight."
+  reach_cm:
+    value: 183.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.cbsnews.com/philadelphia/news/tale-of-the-tape-mayweather-vs-pacquiao/"
+    verification_note: "72 in (182.9 cm) in the same table."
+  matchup_weight_lb:
+    value: 146.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.foxsports.com/stories/boxing/floyd-mayweather-manny-pacquiao-hit-mark-at-weigh-in-for-historic-fight"
+    verification_note: "Weigh-in, May 1, 2015."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 42.7
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  total_connect_pct:
+    value: 45.1
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  power_connect_pct:
+    value: 53.2
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_connect_pct:
+    value: 26.6
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_punches_thrown_per_round:
+    value: 46.3
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  body_shot_share_of_landed:
+    value: 0.193
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional. CompuBox's figure for his career to 2018, seen only in search extracts of two sites that refuse our reader, so not verified. Nothing was found for either Maidana fight. See docs/reviews/fighter_stat_sources.md."
+  late_round_output_retention_ratio:
+    value: 0.94
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending verified 2015 late-round output ratio."
+  knockdown_rate_per_12_rounds:
+    value: 0.4
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. Same as his peak file: a separate 2015 value forecast no better. Raw average: none in 24 rounds."
+
+tactical_traits:
+  feint_branch_complexity: 2.8
+  perceptual_download_skill: 0.88
+  guard_entropy_filter: 0.84
+  crisis_composure: 0.86
+  durability_index: 1.04
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Models 38-year-old Mayweather (2015): lower output & power than peak, high defensive discipline."

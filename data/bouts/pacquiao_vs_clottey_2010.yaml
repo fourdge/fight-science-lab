@@ -1,0 +1,85 @@
+# Official judges' cards from a BoxRec page the repo owner opened and saved in their own browser on Dec 26, 2026.
+# Clottey won round 3 on two cards. One judge gave Pacquiao every round.
+# Checks: docs/reviews/boxrec_extract.md
+schema_version: "0.3.0"
+bout_id: "pacquiao_vs_clottey_2010"
+boxers: ["pacquiao", "clottey"]
+result:
+  winner: "pacquiao"
+  method: "decision"
+  ending_round: 12
+  source_url: "https://www.thenationalnews.com/sport/pacquiao-wins-by-unanimous-decision-1.518418"
+punch_data_unavailable: "No round-by-round counts we may use: CompuBox forbids redistribution, and the sites that print them refuse automated reading. Whole-fight totals are in data/punch_totals.yaml."
+score_rounds:
+  - {round: 1, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 2, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 3, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 4, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 5, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 6, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 7, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 8, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 9, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 10, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 11, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 12, judge: "Duane Ford", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 1, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 2, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 3, judge: "Levi Martinez", points: {pacquiao: 9, clottey: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 4, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 5, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 6, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 7, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 8, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 9, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 10, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 11, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 12, judge: "Levi Martinez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 1, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 2, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 3, judge: "Nelson Vazquez", points: {pacquiao: 9, clottey: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 4, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 5, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 6, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 7, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 8, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 9, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 10, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 11, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {round: 12, judge: "Nelson Vazquez", points: {pacquiao: 10, clottey: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}

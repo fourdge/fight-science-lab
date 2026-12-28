@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.3.0",
+  "bundle_note": "Optional heavy media assets distributed outside Git history (GitHub Releases). SVG fallback plates render cleanly without these files.",
+  "files": [
+    {
+      "path": "video/public/assets/scene01_beat01_title_plate.png",
+      "bytes": 1805180,
+      "sha256": "52ecb300f928beb96c8e72cfb7c15feb59308b7a860525fcb626018400a47635"
+    },
+    {
+      "path": "video/public/assets/scene01_beat02_peak_timeline.png",
+      "bytes": 1572057,
+      "sha256": "d9f557e05132bc07c72e06f80fc1bb59384a45215c3f977cfdee045a2f2b1385"
+    },
+    {
+      "path": "video/public/assets/scene01_beat03_ring_telemetry.png",
+      "bytes": 1508082,
+      "sha256": "51cb7dca7a088602b5e25cf5b35bb454912698c8d21eca919fc0e3b8cd3d5197"
+    },
+    {
+      "path": "video/public/assets/scene01_beat04_crossover_plate.png",
+      "bytes": 2032839,
+      "sha256": "c55053ab56b84ea564b834aa6bd8ee67fe81a127293e213d8ff596b73cd8c54d"
+    },
+    {
+      "path": "video/public/assets/scene02_beat01_hicks_law_plate.png",
+      "bytes": 2122677,
+      "sha256": "a2269ff9b27e81811a4b1264319f3e165d487d8fd3a2ac3a7a5440a48e5ac332"
+    },
+    {
+      "path": "video/public/assets/scene02_beat02_philly_shell_plate.png",
+      "bytes": 1834619,
+      "sha256": "7a8aa99ab8f13fa4a3b5795188d56b621c058f12326c84c6527dba1ddf6092d1"
+    },
+    {
+      "path": "video/public/assets/scene02_beat03_tornado_plate.png",
+      "bytes": 1483452,
+      "sha256": "3c37d3f527eb4f6c659fe7bf716426c8ecbb2e9b761ee05939623dc31a620519"
+    },
+    {
+      "path": "video/public/assets/scene02_beat04_end_slate.png",
+      "bytes": 1693334,
+      "sha256": "f6eb44c89760a95490c6545d0c9280a5f974639956ad2bc87e55d285cc45833a"
+    },
+    {
+      "path": "video/public/audio/pilot_scenes_1_2_narration.mp3",
+      "bytes": 2041389,
+      "sha256": "fa969166773010300f7e7a0664a7321bb0f6ed205123dcd3066a3fd77f054d0b"
+    }
+  ]
+}

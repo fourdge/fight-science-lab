@@ -1,0 +1,66 @@
+schema_version: "0.3.0"
+fighter_id: "pacquiao_peak_2008_2010"
+camp_window_label: "Peak Pacquiao Camp Ecosystem (2008-2010)"
+environment_summary: >
+  Split high-altitude conditioning camp in Baguio City (Philippines) transitioning to
+  Wild Card Boxing Club (Los Angeles) for final ~3 weeks of stylized sparring and
+  tactical film polish.
+camp_locations:
+  - "Baguio City, Philippines (high-altitude conditioning base)"
+  - "Wild Card Boxing Club, Hollywood, Los Angeles (final tactical sparring phase)"
+
+core_team:
+  - role: "Head Trainer & Chief Strategist"
+    name: "Freddie Roach"
+    function_note: "Architected Pacquiao's two-handed right-hook development, outside lead-foot angles, and mid-fight corner tactical cues."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach primary TIME / ESPN / Sports Illustrated 2008-2010 camp profile URL in Deep Research pass."
+
+  - role: "Assistant Trainer & Emotional Anchor"
+    name: "Restituto 'Buboy' Fernandez"
+    function_note: "Childhood confidant providing psychological grounding, daily mitt support, and corner calm."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach verified editorial/biographical camp citation in Deep Research pass."
+
+  - role: "Strength & Conditioning Coach"
+    name: "Alex Ariza"
+    function_note: "Directed 147 lb plyometric conditioning, metabolic recovery protocols, and nutrition during the 2008-2010 ascension."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach verified 2008-2010 conditioning camp report URL in Deep Research pass."
+
+  - role: "Cutman"
+    name: "Miguel Diaz"
+    function_note: "Veteran corner cutman managing lacerations and swelling across 12-round championship exchanges."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach verified bout corner record URL (Cotto/Margarito) in Deep Research pass."
+
+documented_friction_factors:
+  - fact_id: "pacquiao_entourage_and_staff_friction"
+    summary: >
+      Large traveling 'royal court' entourage, political/media commitments, and documented
+      camp staff friction between conditioning and coaching personnel during 2009-2010 camps.
+    source_outlet: "TIME (2009) & contemporaneous ESPN/SI camp reporting"
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach primary TIME 2009 profile URL and ESPN camp dispatch in Deep Research pass."
+
+camp_modes:
+  optimal_alignment:
+    readiness_ceiling_mult: 1.00
+    corner_adaptation_bandwidth: 1.00
+    outcome_variance_sigma: 0.00
+    rationale: "Primary peak-vs-peak counterfactual: Roach, Fernandez, Ariza, and Diaz operating in full alignment with distraction-free Baguio/Wild Card taper."
+  historical_variance:
+    readiness_ceiling_mult: 0.975
+    corner_adaptation_bandwidth: 0.92
+    outcome_variance_sigma: 0.055
+    rationale: "Captures documented entourage/staff distraction strictly as slight readiness cap, narrower corner bandwidth, and wider performance variance — never a flat stat penalty."

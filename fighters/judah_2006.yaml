@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "judah_2006"
+full_name: "Zab Judah"
+short_name: "JUDAH"
+era_label: "Judah (2006)"
+era_start_year: 2006
+era_end_year: 2006
+stance: "southpaw"
+default_tactical_mode: "fast_southpaw"
+open_stance_switch_mode: null
+tactical_archetype: "Explosive early-round speed southpaw with sharp straight left and mid-to-late focus fade"
+
+biometrics:
+  height_cm:
+    value: 171.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.wbaboxing.com/wba-boxer-profile?id=2528"
+    verification_note: "171 cm on his World Boxing Association profile."
+  reach_cm:
+    value: 183.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.wbaboxing.com/wba-boxer-profile?id=2528"
+    verification_note: "183 cm on the same profile."
+  matchup_weight_lb:
+    value: 147.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Reported as 145 1/2 at the April 7, 2006 weigh-in, but only on pages that refuse us. Not used by the simulator."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 48.7
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  total_connect_pct:
+    value: 30.3
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  power_connect_pct:
+    value: 38.0
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_connect_pct:
+    value: 30.2
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_punches_thrown_per_round:
+    value: 49.4
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  body_shot_share_of_landed:
+    value: 0.18
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending CompuBox body-shot split."
+  late_round_output_retention_ratio:
+    value: 0.74
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending verified late-round fade ratio."
+  knockdown_rate_per_12_rounds:
+    value: 0.58
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. Raw average: 4 in 35.7 rounds, 1.35. Likely range 0.30 to 1.13."
+
+tactical_traits:
+  feint_branch_complexity: 4.8
+  perceptual_download_skill: 0.24
+  guard_entropy_filter: 0.36
+  crisis_composure: 0.54
+  durability_index: 0.94
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Modeled tactical profile for Judah (2006) used in the override-free Judah backtest."

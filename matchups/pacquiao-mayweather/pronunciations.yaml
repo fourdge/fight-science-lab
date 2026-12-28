@@ -1,0 +1,5 @@
+# How the narrator says the names its sound library gets wrong, in the symbols of
+# https://github.com/hexgrad/misaki/blob/main/EN_PHONES.md (capitals: W as in "how", I as in "eye").
+Pacquiao: "pˈækiˌW"  # PACK-ee-ow. It said pack-WEE-ow
+Maidana: "mIdˈɑnə"  # my-DAH-na. It said may-DAH-na
+Hearns: "hˈɜɹnz"  # It said HEER-nz

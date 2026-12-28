@@ -1,0 +1,873 @@
+{
+  "$defs": {
+    "EvidenceBadgeSpec": {
+      "additionalProperties": false,
+      "description": "Provenance tag rendered on screen by the Remotion EvidenceBadge component.",
+      "properties": {
+        "source_label": {
+          "minLength": 1,
+          "title": "Source Label",
+          "type": "string"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "citation_ref": {
+          "minLength": 1,
+          "title": "Citation Ref",
+          "type": "string"
+        },
+        "more_refs": {
+          "description": "Every other page that something said or shown here rests on. Never only in a comment.",
+          "items": {
+            "type": "string"
+          },
+          "title": "More Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_label",
+        "evidence_tier",
+        "status",
+        "citation_ref"
+      ],
+      "title": "EvidenceBadgeSpec",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "Film3dCue": {
+      "additionalProperties": false,
+      "description": "One recorded sound in the 3D film: an id from film3d/sounds.yaml, and which take of it.",
+      "properties": {
+        "at": {
+          "minimum": 0.0,
+          "title": "At",
+          "type": "number"
+        },
+        "sound": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Sound",
+          "type": "string"
+        },
+        "take": {
+          "default": 1,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Take",
+          "type": "integer"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "level": {
+          "default": 1.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Level",
+          "type": "number"
+        },
+        "pan": {
+          "default": 0.0,
+          "description": "-1 is the left ear, 1 the right.",
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Pan",
+          "type": "number"
+        }
+      },
+      "required": [
+        "at",
+        "sound"
+      ],
+      "title": "Film3dCue",
+      "type": "object"
+    },
+    "Film3dMusic": {
+      "additionalProperties": false,
+      "description": "A stretch of one piece from film3d/music.yaml, under a scene.",
+      "properties": {
+        "at": {
+          "minimum": 0.0,
+          "title": "At",
+          "type": "number"
+        },
+        "until": {
+          "title": "Until",
+          "type": "number"
+        },
+        "track": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Track",
+          "type": "string"
+        },
+        "start": {
+          "description": "How far into the piece we begin, in seconds.",
+          "minimum": 0.0,
+          "title": "Start",
+          "type": "number"
+        },
+        "level": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Level",
+          "type": "number"
+        },
+        "grows_from": {
+          "default": 1.0,
+          "description": "The share of `level` it starts at. It climbs evenly from there.",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Grows From",
+          "type": "number"
+        },
+        "fade_in": {
+          "default": 0.02,
+          "exclusiveMinimum": 0.0,
+          "title": "Fade In",
+          "type": "number"
+        },
+        "fade_out": {
+          "default": 0.5,
+          "exclusiveMinimum": 0.0,
+          "title": "Fade Out",
+          "type": "number"
+        }
+      },
+      "required": [
+        "at",
+        "until",
+        "track",
+        "start",
+        "level"
+      ],
+      "title": "Film3dMusic",
+      "type": "object"
+    },
+    "FilmBeat": {
+      "additionalProperties": false,
+      "description": "One idea on screen, honestly labelled as drawn, imagined, simulated or real.",
+      "properties": {
+        "beat_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Beat Id",
+          "type": "string"
+        },
+        "start_sec": {
+          "minimum": 0.0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0.0,
+          "title": "End Sec",
+          "type": "number"
+        },
+        "shows": {
+          "enum": [
+            "illustrated",
+            "imagined",
+            "simulated",
+            "real_fight",
+            "real_study"
+          ],
+          "title": "Shows",
+          "type": "string"
+        },
+        "idea": {
+          "minLength": 1,
+          "title": "Idea",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Said beside the label, after the source if there is one.",
+          "title": "Note"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/FilmLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "moves": {
+          "description": "Only in an imagined fight, and then every one of them.",
+          "items": {
+            "$ref": "#/$defs/FilmMove"
+          },
+          "title": "Moves",
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceBadgeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "beat_id",
+        "start_sec",
+        "end_sec",
+        "shows",
+        "idea"
+      ],
+      "title": "FilmBeat",
+      "type": "object"
+    },
+    "FilmBout": {
+      "additionalProperties": false,
+      "description": "One real result on a career timeline.",
+      "properties": {
+        "date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Date",
+          "type": "string"
+        },
+        "opponent": {
+          "minLength": 1,
+          "title": "Opponent",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "win",
+            "loss",
+            "draw"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "how": {
+          "enum": [
+            "decision",
+            "stoppage"
+          ],
+          "title": "How",
+          "type": "string"
+        },
+        "ended": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FilmEnding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "date",
+        "opponent",
+        "result",
+        "how"
+      ],
+      "title": "FilmBout",
+      "type": "object"
+    },
+    "FilmCareer": {
+      "additionalProperties": false,
+      "description": "One man's real fights in date order, every one between the timeline's two ends.",
+      "properties": {
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "bouts": {
+          "items": {
+            "$ref": "#/$defs/FilmBout"
+          },
+          "minItems": 1,
+          "title": "Bouts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_ref",
+        "bouts"
+      ],
+      "title": "FilmCareer",
+      "type": "object"
+    },
+    "FilmEnding": {
+      "additionalProperties": false,
+      "description": "How a stopped man ended the night, so that the film draws what happened, and the account that says so.",
+      "properties": {
+        "left_him": {
+          "enum": [
+            "face_down",
+            "flat_out",
+            "on_his_stool",
+            "under_fire"
+          ],
+          "title": "Left Him",
+          "type": "string"
+        },
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "left_him",
+        "source_ref"
+      ],
+      "title": "FilmEnding",
+      "type": "object"
+    },
+    "FilmLine": {
+      "additionalProperties": false,
+      "description": "One spoken line. {names} are filled in from engine/story.py.",
+      "properties": {
+        "at": {
+          "minimum": 0.0,
+          "title": "At",
+          "type": "number"
+        },
+        "text": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "text"
+      ],
+      "title": "FilmLine",
+      "type": "object"
+    },
+    "FilmMove": {
+      "additionalProperties": false,
+      "description": "One move in an imagined fight, and the real fight it was seen in. No source, no move.",
+      "properties": {
+        "at": {
+          "description": "When it lands, or when he starts it.",
+          "minimum": 0.0,
+          "title": "At",
+          "type": "number"
+        },
+        "by": {
+          "enum": [
+            "a",
+            "b"
+          ],
+          "title": "By",
+          "type": "string"
+        },
+        "move": {
+          "maxLength": 48,
+          "minLength": 1,
+          "title": "Move",
+          "type": "string"
+        },
+        "fight": {
+          "description": "Who it was against, the year, and the round if we know it.",
+          "maxLength": 48,
+          "minLength": 1,
+          "title": "Fight",
+          "type": "string"
+        },
+        "source_ref": {
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "by",
+        "move",
+        "fight",
+        "source_ref"
+      ],
+      "title": "FilmMove",
+      "type": "object"
+    },
+    "FilmRealFight": {
+      "additionalProperties": false,
+      "description": "On-screen facts of the real fight a scene points to; covered by the beat's source.",
+      "properties": {
+        "opponent": {
+          "description": "Both names if neither man is ours.",
+          "minLength": 1,
+          "title": "Opponent",
+          "type": "string"
+        },
+        "date_label": {
+          "minLength": 1,
+          "title": "Date Label",
+          "type": "string"
+        },
+        "round": {
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Round",
+          "type": "integer"
+        },
+        "moment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shown in place of 'Round N'.",
+          "title": "Moment"
+        },
+        "later": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What that becomes when the words move on to the rest of the fight.",
+          "title": "Later"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "quoted": {
+          "minLength": 1,
+          "title": "Quoted",
+          "type": "string"
+        },
+        "cards": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Cards",
+          "type": "array"
+        },
+        "cards_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the scorecards were read, if not at the beat's source.",
+          "title": "Cards Ref"
+        },
+        "verdict": {
+          "minLength": 1,
+          "title": "Verdict",
+          "type": "string"
+        },
+        "won_by": {
+          "description": "Colours the verdict.",
+          "enum": [
+            "a",
+            "b",
+            "draw",
+            "neither"
+          ],
+          "title": "Won By",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What an expert would say is missing.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "opponent",
+        "date_label",
+        "round",
+        "quote",
+        "quoted",
+        "cards",
+        "verdict",
+        "won_by"
+      ],
+      "title": "FilmRealFight",
+      "type": "object"
+    },
+    "FilmStudy": {
+      "additionalProperties": false,
+      "description": "What a published study counted: pick one of each kind of boxer, and see who has the better record.",
+      "properties": {
+        "boxers": {
+          "minimum": 1,
+          "title": "Boxers",
+          "type": "integer"
+        },
+        "southpaws": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How many of them are southpaws.",
+          "title": "Southpaws"
+        },
+        "who": {
+          "minLength": 1,
+          "title": "Who",
+          "type": "string"
+        },
+        "southpaw_better_pct": {
+          "description": "As the study prints it.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Southpaw Better Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "boxers",
+        "who",
+        "southpaw_better_pct"
+      ],
+      "title": "FilmStudy",
+      "type": "object"
+    },
+    "FilmTape": {
+      "additionalProperties": false,
+      "description": "A fight we coded ourselves, frame by frame. engine/story.py counts the log.",
+      "properties": {
+        "log": {
+          "pattern": "^docs/reviews/[a-z0-9_]+\\.csv$",
+          "title": "Log",
+          "type": "string"
+        },
+        "expected_from_round": {
+          "description": "When our old theory said it changes.",
+          "maximum": 12,
+          "minimum": 2,
+          "title": "Expected From Round",
+          "type": "integer"
+        },
+        "coders": {
+          "description": "Who did the counting, said on screen.",
+          "minLength": 1,
+          "title": "Coders",
+          "type": "string"
+        }
+      },
+      "required": [
+        "log",
+        "expected_from_round",
+        "coders"
+      ],
+      "title": "FilmTape",
+      "type": "object"
+    },
+    "FilmTimeline": {
+      "additionalProperties": false,
+      "description": "Both men's records either side of a fight that was planned and never happened.",
+      "properties": {
+        "from_year": {
+          "title": "From Year",
+          "type": "integer"
+        },
+        "planned": {
+          "description": "The date they missed.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Planned",
+          "type": "string"
+        },
+        "fought": {
+          "description": "The date they met.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Fought",
+          "type": "string"
+        },
+        "a": {
+          "$ref": "#/$defs/FilmCareer"
+        },
+        "b": {
+          "$ref": "#/$defs/FilmCareer"
+        }
+      },
+      "required": [
+        "from_year",
+        "planned",
+        "fought",
+        "a",
+        "b"
+      ],
+      "title": "FilmTimeline",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One scene of the film: timing, spoken lines, sounds, music and sources.\n\nIts camera work and choreography are film3d/shots/<scene_id>.py.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scene_id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Scene Id",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "question": {
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "fps": {
+      "maximum": 60,
+      "minimum": 24,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "width": {
+      "minimum": 1280,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "minimum": 720,
+      "title": "Height",
+      "type": "integer"
+    },
+    "duration_sec": {
+      "exclusiveMinimum": 0.0,
+      "title": "Duration Sec",
+      "type": "number"
+    },
+    "audio_filename": {
+      "minLength": 1,
+      "title": "Audio Filename",
+      "type": "string"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/FilmBeat"
+      },
+      "minItems": 1,
+      "title": "Beats",
+      "type": "array"
+    },
+    "sounds": {
+      "items": {
+        "$ref": "#/$defs/Film3dCue"
+      },
+      "title": "Sounds",
+      "type": "array"
+    },
+    "real_fight": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FilmRealFight"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "timeline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FilmTimeline"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tape": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FilmTape"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "study": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FilmStudy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "title_card": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The film's name, where it appears.",
+      "title": "Title Card"
+    },
+    "page_address": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Where to read more, on the end card.",
+      "title": "Page Address"
+    },
+    "music": {
+      "items": {
+        "$ref": "#/$defs/Film3dMusic"
+      },
+      "title": "Music",
+      "type": "array"
+    },
+    "other_fighter_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whose height and reach the third man has, in a real fight.",
+      "title": "Other Fighter File"
+    },
+    "other_stance": {
+      "anyOf": [
+        {
+          "enum": [
+            "orthodox",
+            "southpaw"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "For a third man with no file: he is drawn the same size as Slot A, and claims no size.",
+      "title": "Other Stance"
+    },
+    "shots": {
+      "description": "Unbroken takes, each named after the beat it starts in.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    },
+    "flat": {
+      "description": "Beats that are a chart, not a 3D shot.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Flat",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "scene_id",
+    "title",
+    "question",
+    "fps",
+    "width",
+    "height",
+    "duration_sec",
+    "audio_filename",
+    "beats",
+    "shots"
+  ],
+  "title": "Film3dScene",
+  "type": "object"
+}

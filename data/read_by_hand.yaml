@@ -1,0 +1,47 @@
+schema_version: "0.3.0"
+title: "BoxRec pages a person reads for us"
+
+# BoxRec turned our automated reader away (error 403), and a search engine's summary of a page does not count.
+# The repo owner decided on Dec 26, 2026 that figures they read there themselves do. Later that day, before any
+# page was read, they also allowed this:
+#   - Gemini may ask once, openly, with its normal web reader. BoxRec's robots.txt welcomes slow bots on these pages.
+#   - If the site refuses, nobody works around it. The owner saves the pages in their own browser, and an AI may
+#     read the saved copies. The copies are never committed.
+#   - Whoever reads, the figures are copied into docs/reviews/boxrec_extract.md and checked before any is used.
+#
+# This list was fixed before any page was read. It is every fight in a baseline window with no published
+# punch totals, and every held-out fight with no scorecard. Take all of them, whatever they do to a result.
+# Search summaries had already shown us unconfirmed totals for five of the nine (Urango, Castillo, Cintron,
+# Mosley-Margarito, Mayorga) and hints about the cards. No simulation has used any of it.
+#   - Set read_on only once the page has been read in one of the ways above and its figures checked.
+#   - A page serves its own fight, and only for what `take` says. It never replaces a count we already have.
+#   - A page that was read is either cited in that fight's entry or explained under not_used.
+#   - Never copy round-by-round punch tables. CompuBox forbids it.
+pages:
+  - {bout_id: "mayweather_vs_hatton_2007", take: "judges' cards", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {bout_id: "pacquiao_vs_clottey_2010", take: "judges' cards", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Joshua_Clottey"}
+  - {bout_id: "pacquiao_vs_margarito_2010", take: "judges' cards", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Manny_Pacquiao_vs._Antonio_Margarito"}
+  - {bout_id: "hatton_vs_urango_2007", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Juan_Urango_vs._Ricky_Hatton"}
+  - {bout_id: "hatton_vs_castillo_2007", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Ricky_Hatton_vs._Jose_Luis_Castillo"}
+  - {bout_id: "margarito_vs_cintron_2008", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Kermit_Cintron_vs._Antonio_Margarito_(2nd_meeting)"}
+  - {bout_id: "mosley_vs_margarito_2009", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Antonio_Margarito_vs._Shane_Mosley"}
+  - {bout_id: "mosley_vs_mayorga_2008", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Shane_Mosley_vs._Ricardo_Mayorga"}
+  - {bout_id: "cotto_vs_jennings_2009", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Miguel_Angel_Cotto_vs._Michael_Jennings"}
+  - {bout_id: "judah_vs_spinks_2005", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Cory_Spinks_vs._Zab_Judah_(2nd_meeting)",
+     not_used: "The page prints no punch counts."}
+  - {bout_id: "judah_vs_rivera_2005", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Zab_Judah_vs._Cosme_Rivera",
+     not_used: "The page prints no punch counts."}
+  - {bout_id: "judah_vs_baldomir_2006", take: "punch totals", read_on: "2026-12-26",
+     url: "https://boxrec.com/wiki/index.php/Zab_Judah_vs._Carlos_Manuel_Baldomir",
+     not_used: "One line headed only 'Blows', with no jab and power split. As all punches it is far too low for both men; as power punches it fits. The page does not say which. See docs/reviews/boxrec_extract.md."}

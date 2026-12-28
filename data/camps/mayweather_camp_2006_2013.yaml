@@ -1,0 +1,65 @@
+schema_version: "0.3.0"
+fighter_id: "mayweather_peak_2006_2013"
+camp_window_label: "Peak Mayweather Camp Ecosystem (2006-2013)"
+environment_summary: >
+  Closed-loop Las Vegas training environment centered at the Mayweather Boxing Club,
+  characterized by year-round weight discipline, long high-tempo sparring rounds, and
+  tight operational control.
+camp_locations:
+  - "Mayweather Boxing Club, Las Vegas, Nevada (closed-loop home camp)"
+
+core_team:
+  - role: "Head Trainer & Defensive Architect"
+    name: "Roger Mayweather"
+    function_note: "Michigan defense / shoulder-roll mastery, rhythmic mitt-work timing, and mid-fight defensive adjustments."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach primary Sports Illustrated / ESPN / The Ring camp citation in Deep Research pass."
+
+  - role: "Co-Strategist & Defensive Specialist"
+    name: "Floyd Mayweather Sr."
+    function_note: "Defensive fundamentals, jab/distance discipline, and tactical reinforcement (aligned with Roger in optimal_alignment mode)."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach primary ESPN / Showtime / HBO camp reporting URL in Deep Research pass."
+
+  - role: "Veteran Hand-Wrapper & Cutman"
+    name: "Rafael Garcia"
+    function_note: "Specialized protective hand wrapping (critical for Mayweather's historically brittle hands) and calm veteran corner care."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach verified ESPN / Ring Magazine profile of Rafael Garcia's hand-wrapping role."
+
+  - role: "Operations & Camp Coordination"
+    name: "Leonard Ellerbe, DeJuan Blake & John Sinclair"
+    function_note: "Promotional/operational shielding (Ellerbe), daily camp logistics (Blake), and physical recovery management (Sinclair)."
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach verified camp operations & recovery reporting URLs in Deep Research pass."
+
+documented_friction_factors:
+  - fact_id: "mayweather_father_uncle_corner_dynamics"
+    summary: >
+      Documented interpersonal friction between Floyd Mayweather Sr. and Roger Mayweather
+      across camps, requiring Mayweather Jr. to self-enforce corner alignment during fight week.
+    source_outlet: "HBO 24/7, Showtime All Access & ESPN/SI reporting"
+    evidence_tier: "tier_2_editorial_record"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Attach primary Sports Illustrated / ESPN camp reporting URLs in Deep Research pass."
+
+camp_modes:
+  optimal_alignment:
+    readiness_ceiling_mult: 1.00
+    corner_adaptation_bandwidth: 1.00
+    outcome_variance_sigma: 0.00
+    rationale: "Primary peak-vs-peak counterfactual: Roger Mayweather, Floyd Sr., Rafael Garcia, and Las Vegas closed-loop camp in full alignment."
+  historical_variance:
+    readiness_ceiling_mult: 0.985
+    corner_adaptation_bandwidth: 0.94
+    outcome_variance_sigma: 0.04
+    rationale: "Captures documented father-uncle corner tension strictly as slightly tighter corner adaptation bandwidth and modest variance expansion."

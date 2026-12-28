@@ -1,0 +1,946 @@
+{
+  "metadata": {
+    "engine_version": "0.6.1",
+    "architecture": "symmetric_4_zone_state_machine",
+    "matchup_id": "pacquiao-mayweather",
+    "seed": 42,
+    "num_bouts": 10000,
+    "rounds": 12,
+    "judges": 3,
+    "camp_mode": "optimal_alignment",
+    "fighter_b_median_switch_round": null,
+    "fighter_b_switch_rate": 0.0,
+    "config_hash": "0af16e74addd"
+  },
+  "summary": {
+    "fighter_a_win_prob": 0.4272,
+    "fighter_b_win_prob": 0.556,
+    "draw_prob": 0.0168,
+    "majority_draw_prob": 0.0053,
+    "fighter_a_ko_prob": 0.0856,
+    "fighter_a_decision_prob": 0.3416,
+    "fighter_b_ko_prob": 0.0975,
+    "fighter_b_decision_prob": 0.4585,
+    "decision_breakdown": {
+      "fighter_a_ud_prob": 0.3071,
+      "fighter_a_md_prob": 0.0132,
+      "fighter_a_sd_prob": 0.0213,
+      "fighter_b_ud_prob": 0.4198,
+      "fighter_b_md_prob": 0.0164,
+      "fighter_b_sd_prob": 0.0223
+    },
+    "avg_completed_scorecard": {
+      "fighter_a": 113.1,
+      "fighter_b": 114.58
+    }
+  },
+  "punch_telemetry": {
+    "fighter_a_thrown_per_round": 54.04,
+    "fighter_a_landed_per_round": 12.73,
+    "fighter_a_body_per_round": 3.06,
+    "fighter_b_thrown_per_round": 37.97,
+    "fighter_b_landed_per_round": 14.02,
+    "fighter_b_body_per_round": 2.71
+  },
+  "zone_occupancy": {
+    "outer_range": 0.3271,
+    "entry_battle": 0.3415,
+    "mid_pocket": 0.1966,
+    "clinch_reset": 0.1348
+  },
+  "crisis_metrics": {
+    "avg_crises_on_b_per_bout": 0.812,
+    "avg_crises_on_a_per_bout": 0.776,
+    "fighter_a_knockdowns_per_bout": 0.311,
+    "fighter_b_knockdowns_per_bout": 0.286,
+    "overall_stoppage_prob": 0.1831
+  },
+  "phase_splits": {
+    "early_r1_r4": {
+      "fighter_a_round_win_share": 0.4518,
+      "fighter_b_round_win_share": 0.5302,
+      "even_round_share": 0.018
+    },
+    "middle_r5_r8": {
+      "fighter_a_round_win_share": 0.4173,
+      "fighter_b_round_win_share": 0.5652,
+      "even_round_share": 0.0174
+    },
+    "late_r9_r12": {
+      "fighter_a_round_win_share": 0.4251,
+      "fighter_b_round_win_share": 0.5581,
+      "even_round_share": 0.0169
+    }
+  },
+  "round_trajectory": [
+    {
+      "round": 1,
+      "fighter_a_round_win_share": 0.4891,
+      "fighter_b_round_win_share": 0.4913,
+      "even_round_share": 0.0196,
+      "fighter_a_live_lead_share": 0.4891,
+      "fighter_b_live_lead_share": 0.4913,
+      "draw_live_share": 0.0196,
+      "fighter_a_adaptation_level": 0.0,
+      "fighter_b_adaptation_level": 0.0,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 5.4,
+      "effective_hick_branches_b": 3.1,
+      "hick_bits_a": 2.678,
+      "hick_bits_b": 2.036,
+      "zone_shares": {
+        "outer_range": 0.2337,
+        "entry_battle": 0.332,
+        "mid_pocket": 0.3126,
+        "clinch_reset": 0.1217
+      },
+      "stoppage_rate_in_round": 0.0136,
+      "crisis_event_rate": 0.1739
+    },
+    {
+      "round": 2,
+      "fighter_a_round_win_share": 0.4558,
+      "fighter_b_round_win_share": 0.5258,
+      "even_round_share": 0.0185,
+      "fighter_a_live_lead_share": 0.3871,
+      "fighter_b_live_lead_share": 0.4239,
+      "draw_live_share": 0.189,
+      "fighter_a_adaptation_level": 0.1562,
+      "fighter_b_adaptation_level": 0.2617,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 4.747,
+      "effective_hick_branches_b": 2.983,
+      "hick_bits_a": 2.523,
+      "hick_bits_b": 1.994,
+      "zone_shares": {
+        "outer_range": 0.2692,
+        "entry_battle": 0.3339,
+        "mid_pocket": 0.2656,
+        "clinch_reset": 0.1313
+      },
+      "stoppage_rate_in_round": 0.0137,
+      "crisis_event_rate": 0.1592
+    },
+    {
+      "round": 3,
+      "fighter_a_round_win_share": 0.4356,
+      "fighter_b_round_win_share": 0.5455,
+      "even_round_share": 0.0189,
+      "fighter_a_live_lead_share": 0.4564,
+      "fighter_b_live_lead_share": 0.5201,
+      "draw_live_share": 0.0235,
+      "fighter_a_adaptation_level": 0.2871,
+      "fighter_b_adaptation_level": 0.4524,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 4.271,
+      "effective_hick_branches_b": 2.885,
+      "hick_bits_a": 2.397,
+      "hick_bits_b": 1.958,
+      "zone_shares": {
+        "outer_range": 0.2926,
+        "entry_battle": 0.3337,
+        "mid_pocket": 0.2372,
+        "clinch_reset": 0.1365
+      },
+      "stoppage_rate_in_round": 0.0128,
+      "crisis_event_rate": 0.1462
+    },
+    {
+      "round": 4,
+      "fighter_a_round_win_share": 0.4266,
+      "fighter_b_round_win_share": 0.5584,
+      "even_round_share": 0.015,
+      "fighter_a_live_lead_share": 0.4139,
+      "fighter_b_live_lead_share": 0.4997,
+      "draw_live_share": 0.0864,
+      "fighter_a_adaptation_level": 0.3968,
+      "fighter_b_adaptation_level": 0.592,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.923,
+      "effective_hick_branches_b": 2.802,
+      "hick_bits_a": 2.298,
+      "hick_bits_b": 1.927,
+      "zone_shares": {
+        "outer_range": 0.3118,
+        "entry_battle": 0.334,
+        "mid_pocket": 0.2154,
+        "clinch_reset": 0.1387
+      },
+      "stoppage_rate_in_round": 0.0154,
+      "crisis_event_rate": 0.1428
+    },
+    {
+      "round": 5,
+      "fighter_a_round_win_share": 0.4204,
+      "fighter_b_round_win_share": 0.5636,
+      "even_round_share": 0.016,
+      "fighter_a_live_lead_share": 0.4392,
+      "fighter_b_live_lead_share": 0.5389,
+      "draw_live_share": 0.0219,
+      "fighter_a_adaptation_level": 0.4889,
+      "fighter_b_adaptation_level": 0.6947,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.667,
+      "effective_hick_branches_b": 2.733,
+      "hick_bits_a": 2.221,
+      "hick_bits_b": 1.9,
+      "zone_shares": {
+        "outer_range": 0.3284,
+        "entry_battle": 0.3376,
+        "mid_pocket": 0.1963,
+        "clinch_reset": 0.1377
+      },
+      "stoppage_rate_in_round": 0.0164,
+      "crisis_event_rate": 0.1473
+    },
+    {
+      "round": 6,
+      "fighter_a_round_win_share": 0.4117,
+      "fighter_b_round_win_share": 0.5698,
+      "even_round_share": 0.0185,
+      "fighter_a_live_lead_share": 0.4183,
+      "fighter_b_live_lead_share": 0.5333,
+      "draw_live_share": 0.0484,
+      "fighter_a_adaptation_level": 0.5664,
+      "fighter_b_adaptation_level": 0.7705,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.478,
+      "effective_hick_branches_b": 2.675,
+      "hick_bits_a": 2.161,
+      "hick_bits_b": 1.878,
+      "zone_shares": {
+        "outer_range": 0.3393,
+        "entry_battle": 0.3425,
+        "mid_pocket": 0.182,
+        "clinch_reset": 0.1362
+      },
+      "stoppage_rate_in_round": 0.0124,
+      "crisis_event_rate": 0.1357
+    },
+    {
+      "round": 7,
+      "fighter_a_round_win_share": 0.4166,
+      "fighter_b_round_win_share": 0.5672,
+      "even_round_share": 0.0162,
+      "fighter_a_live_lead_share": 0.4291,
+      "fighter_b_live_lead_share": 0.5529,
+      "draw_live_share": 0.018,
+      "fighter_a_adaptation_level": 0.6316,
+      "fighter_b_adaptation_level": 0.8268,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.337,
+      "effective_hick_branches_b": 2.626,
+      "hick_bits_a": 2.116,
+      "hick_bits_b": 1.858,
+      "zone_shares": {
+        "outer_range": 0.3487,
+        "entry_battle": 0.3445,
+        "mid_pocket": 0.1704,
+        "clinch_reset": 0.1364
+      },
+      "stoppage_rate_in_round": 0.0161,
+      "crisis_event_rate": 0.1333
+    },
+    {
+      "round": 8,
+      "fighter_a_round_win_share": 0.4206,
+      "fighter_b_round_win_share": 0.5604,
+      "even_round_share": 0.019,
+      "fighter_a_live_lead_share": 0.4208,
+      "fighter_b_live_lead_share": 0.546,
+      "draw_live_share": 0.0332,
+      "fighter_a_adaptation_level": 0.6866,
+      "fighter_b_adaptation_level": 0.8686,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.233,
+      "effective_hick_branches_b": 2.585,
+      "hick_bits_a": 2.081,
+      "hick_bits_b": 1.842,
+      "zone_shares": {
+        "outer_range": 0.3539,
+        "entry_battle": 0.345,
+        "mid_pocket": 0.1645,
+        "clinch_reset": 0.1365
+      },
+      "stoppage_rate_in_round": 0.0158,
+      "crisis_event_rate": 0.1297
+    },
+    {
+      "round": 9,
+      "fighter_a_round_win_share": 0.4236,
+      "fighter_b_round_win_share": 0.5594,
+      "even_round_share": 0.017,
+      "fighter_a_live_lead_share": 0.428,
+      "fighter_b_live_lead_share": 0.5574,
+      "draw_live_share": 0.0146,
+      "fighter_a_adaptation_level": 0.733,
+      "fighter_b_adaptation_level": 0.9,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.155,
+      "effective_hick_branches_b": 2.55,
+      "hick_bits_a": 2.054,
+      "hick_bits_b": 1.828,
+      "zone_shares": {
+        "outer_range": 0.3627,
+        "entry_battle": 0.348,
+        "mid_pocket": 0.1532,
+        "clinch_reset": 0.1361
+      },
+      "stoppage_rate_in_round": 0.0161,
+      "crisis_event_rate": 0.1264
+    },
+    {
+      "round": 10,
+      "fighter_a_round_win_share": 0.4268,
+      "fighter_b_round_win_share": 0.5577,
+      "even_round_share": 0.0156,
+      "fighter_a_live_lead_share": 0.4222,
+      "fighter_b_live_lead_share": 0.5532,
+      "draw_live_share": 0.0246,
+      "fighter_a_adaptation_level": 0.7722,
+      "fighter_b_adaptation_level": 0.9235,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.096,
+      "effective_hick_branches_b": 2.521,
+      "hick_bits_a": 2.034,
+      "hick_bits_b": 1.816,
+      "zone_shares": {
+        "outer_range": 0.3662,
+        "entry_battle": 0.3494,
+        "mid_pocket": 0.149,
+        "clinch_reset": 0.1354
+      },
+      "stoppage_rate_in_round": 0.0165,
+      "crisis_event_rate": 0.1182
+    },
+    {
+      "round": 11,
+      "fighter_a_round_win_share": 0.4229,
+      "fighter_b_round_win_share": 0.5597,
+      "even_round_share": 0.0174,
+      "fighter_a_live_lead_share": 0.4271,
+      "fighter_b_live_lead_share": 0.5569,
+      "draw_live_share": 0.016,
+      "fighter_a_adaptation_level": 0.8054,
+      "fighter_b_adaptation_level": 0.9412,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.052,
+      "effective_hick_branches_b": 2.496,
+      "hick_bits_a": 2.018,
+      "hick_bits_b": 1.805,
+      "zone_shares": {
+        "outer_range": 0.3716,
+        "entry_battle": 0.3501,
+        "mid_pocket": 0.1408,
+        "clinch_reset": 0.1375
+      },
+      "stoppage_rate_in_round": 0.0154,
+      "crisis_event_rate": 0.1183
+    },
+    {
+      "round": 12,
+      "fighter_a_round_win_share": 0.4269,
+      "fighter_b_round_win_share": 0.5555,
+      "even_round_share": 0.0176,
+      "fighter_a_live_lead_share": 0.4272,
+      "fighter_b_live_lead_share": 0.556,
+      "draw_live_share": 0.0168,
+      "fighter_a_adaptation_level": 0.8335,
+      "fighter_b_adaptation_level": 0.9547,
+      "fighter_b_switched_pct": 0.0,
+      "effective_hick_branches_a": 3.018,
+      "effective_hick_branches_b": 2.475,
+      "hick_bits_a": 2.006,
+      "hick_bits_b": 1.797,
+      "zone_shares": {
+        "outer_range": 0.3739,
+        "entry_battle": 0.3517,
+        "mid_pocket": 0.1398,
+        "clinch_reset": 0.1346
+      },
+      "stoppage_rate_in_round": 0.0189,
+      "crisis_event_rate": 0.1182
+    }
+  ],
+  "credible_bands": {
+    "method": "correlated_lhs_split_normal (draws=200, bouts/draw=600, rho=0.25)",
+    "fighter_a_win_prob": {
+      "p10": 0.4065,
+      "p50": 0.4375,
+      "p90": 0.4685
+    },
+    "fighter_b_win_prob": {
+      "p10": 0.51,
+      "p50": 0.545,
+      "p90": 0.5783
+    },
+    "draw_prob": {
+      "p10": 0.0117,
+      "p50": 0.0167,
+      "p90": 0.025
+    },
+    "fighter_a_ko_prob": {
+      "p10": 0.0698,
+      "p50": 0.0883,
+      "p90": 0.1083
+    },
+    "fighter_b_decision_prob": {
+      "p10": 0.4165,
+      "p50": 0.45,
+      "p90": 0.48
+    }
+  },
+  "camp_comparison": {
+    "optimal_alignment": {
+      "fighter_a_win_prob": 0.4272,
+      "fighter_b_win_prob": 0.556,
+      "draw_prob": 0.0168
+    },
+    "historical_variance": {
+      "fighter_a_win_prob": 0.4214,
+      "fighter_b_win_prob": 0.5614,
+      "draw_prob": 0.0172
+    }
+  },
+  "fighters": {
+    "fighter_a": {
+      "fighter_id": "pacquiao_peak_2008_2010",
+      "full_name": "Manny Pacquiao",
+      "short_name": "PACQUIAO",
+      "era_label": "Peak Pacquiao (2008-2010)",
+      "era_start_year": 2008,
+      "era_end_year": 2010,
+      "stance": "southpaw",
+      "accent_color_hex": "#C84B1D",
+      "corner_label": "KINETIC AMBER // SOUTHPAW",
+      "tactical_archetype": "Multi-angle kinetic volume & Roach-era two-handed southpaw pressure fighter"
+    },
+    "fighter_b": {
+      "fighter_id": "mayweather_peak_2006_2013",
+      "full_name": "Floyd Mayweather Jr.",
+      "short_name": "MAYWEATHER",
+      "era_label": "Peak Mayweather (2006-2013)",
+      "era_start_year": 2006,
+      "era_end_year": 2013,
+      "stance": "orthodox",
+      "accent_color_hex": "#1D5B79",
+      "corner_label": "TACTICAL CYAN // ORTHODOX",
+      "tactical_archetype": "Defensive geometry master, rapid mid-fight Bayesian adapter & precision counterpuncher"
+    }
+  },
+  "mechanisms": [
+    {
+      "id": "perceptual_adaptation",
+      "name": "Ring IQ & 'Downloading' (Bayesian Updating + Quiet Eye)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "K\u00f6rding & Wolpert (2004), Nature",
+      "citation_doi_or_url": "https://doi.org/10.1038/nature02169",
+      "citation_status": "verified"
+    },
+    {
+      "id": "cognitive_overload",
+      "name": "Multi-Angle Overload (Hick's Law Choice Reaction Entropy)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "Hick (1952), Quarterly Journal of Experimental Psychology",
+      "citation_doi_or_url": "https://doi.org/10.1080/17470215208416600",
+      "citation_status": "verified"
+    },
+    {
+      "id": "crisis_composure",
+      "name": "Crisis Composure (Yerkes-Dodson + Challenge-vs-Threat Appraisal)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "Blascovich & Tomaka (1996), Adv. Exp. Soc. Psychol.",
+      "citation_doi_or_url": "https://doi.org/10.1016/S0065-2601(08)60235-X",
+      "citation_status": "verified"
+    },
+    {
+      "id": "risk_discipline_vs_killer_instinct",
+      "name": "Scorecard Risk Discipline (Prospect Theory & Loss Aversion)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "Kahneman & Tversky (1979), Econometrica",
+      "citation_doi_or_url": "https://doi.org/10.2307/1914185",
+      "citation_status": "verified"
+    },
+    {
+      "id": "late_round_output_regulation",
+      "name": "Conditioning Throttle (Central Governor + Body-Shot Tax)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "Noakes, St Clair Gibson & Lambert (2005), Br. J. Sports Med.",
+      "citation_doi_or_url": "https://doi.org/10.1136/bjsm.2003.010330",
+      "citation_status": "verified"
+    },
+    {
+      "id": "coach_athlete_synergy",
+      "name": "Coach\u2013Athlete Synergy (Jowett's 3+1Cs Model)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "Jowett (2017), Current Opinion in Psychology",
+      "citation_doi_or_url": "https://doi.org/10.1016/j.copsyc.2017.05.006",
+      "citation_status": "verified"
+    },
+    {
+      "id": "human_support_and_friction",
+      "name": "Human Support & Friction (Social Support Stress-Buffering)",
+      "evidence_tier": "tier_1_empirical",
+      "citation_label": "Cohen & Wills (1985), Psychological Bulletin",
+      "citation_doi_or_url": "https://doi.org/10.1037/0033-2909.98.2.310",
+      "citation_status": "verified"
+    }
+  ],
+  "shared_levers": {
+    "adaptation_learning_slope": {
+      "label": "Perceptual Adaptation Slope (Downloading)",
+      "p10": 0.18,
+      "p50": 0.34,
+      "p90": 0.52,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "perceptual_adaptation"
+    },
+    "hick_overload_breach_gain": {
+      "label": "Hick's Law Feint-Entropy Pocket Breach Gain",
+      "p10": 0.18,
+      "p50": 0.38,
+      "p90": 0.62,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "cognitive_overload"
+    },
+    "crisis_composure_clinch_gain": {
+      "label": "Crisis Composure Survival & Clinch Reflex Gain",
+      "p10": 0.3,
+      "p50": 0.62,
+      "p90": 0.95,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "crisis_composure"
+    },
+    "prospect_scorecard_risk_gain": {
+      "label": "Prospect-Theory Scorecard Risk Asymmetry",
+      "p10": 0.14,
+      "p50": 0.34,
+      "p90": 0.58,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "risk_discipline_vs_killer_instinct"
+    },
+    "central_governor_fatigue_gain": {
+      "label": "Central Governor Fatigue & Body-Shot Throttle",
+      "p10": 0.14,
+      "p50": 0.28,
+      "p90": 0.46,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "late_round_output_regulation"
+    },
+    "corner_synergy_adaptation_gain": {
+      "label": "Coach\u2013Athlete Corner Adaptation Bandwidth (3+1Cs)",
+      "p10": 0.78,
+      "p50": 1.0,
+      "p90": 1.22,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "coach_athlete_synergy"
+    },
+    "camp_stress_buffer_gain": {
+      "label": "Human Support Stress-Buffer Variance Damping",
+      "p10": 0.75,
+      "p50": 1.0,
+      "p90": 1.3,
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "human_support_and_friction"
+    }
+  },
+  "sensitivity": [
+    {
+      "parameter_id": "central_governor_fatigue_gain",
+      "label": "Central Governor Fatigue & Body-Shot Throttle",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "late_round_output_regulation",
+      "p10": 0.14,
+      "p50": 0.28,
+      "p90": 0.46,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.3988,
+      "fighter_a_win_prob_at_p90": 0.4523,
+      "fighter_b_win_prob_at_p10": 0.5821,
+      "fighter_b_win_prob_at_p90": 0.5283,
+      "fighter_a_delta_at_p10_pp": -2.84,
+      "fighter_a_delta_at_p90_pp": 2.51,
+      "min_delta_pp": -2.84,
+      "max_delta_pp": 2.51,
+      "total_swing_pp": 5.35,
+      "favors_at_p90": "fighter_a"
+    },
+    {
+      "parameter_id": "prospect_scorecard_risk_gain",
+      "label": "Prospect-Theory Scorecard Risk Asymmetry",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "risk_discipline_vs_killer_instinct",
+      "p10": 0.14,
+      "p50": 0.34,
+      "p90": 0.58,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.421,
+      "fighter_a_win_prob_at_p90": 0.4323,
+      "fighter_b_win_prob_at_p10": 0.5601,
+      "fighter_b_win_prob_at_p90": 0.5504,
+      "fighter_a_delta_at_p10_pp": -0.62,
+      "fighter_a_delta_at_p90_pp": 0.51,
+      "min_delta_pp": -0.62,
+      "max_delta_pp": 0.51,
+      "total_swing_pp": 1.13,
+      "favors_at_p90": "fighter_a"
+    },
+    {
+      "parameter_id": "adaptation_learning_slope",
+      "label": "Perceptual Adaptation Slope (Downloading)",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "perceptual_adaptation",
+      "p10": 0.18,
+      "p50": 0.34,
+      "p90": 0.52,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.433,
+      "fighter_a_win_prob_at_p90": 0.4224,
+      "fighter_b_win_prob_at_p10": 0.5477,
+      "fighter_b_win_prob_at_p90": 0.5605,
+      "fighter_a_delta_at_p10_pp": 0.58,
+      "fighter_a_delta_at_p90_pp": -0.48,
+      "min_delta_pp": -0.48,
+      "max_delta_pp": 0.58,
+      "total_swing_pp": 1.06,
+      "favors_at_p90": "fighter_b"
+    },
+    {
+      "parameter_id": "crisis_composure_clinch_gain",
+      "label": "Crisis Composure Survival & Clinch Reflex Gain",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "crisis_composure",
+      "p10": 0.3,
+      "p50": 0.62,
+      "p90": 0.95,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.4298,
+      "fighter_a_win_prob_at_p90": 0.4197,
+      "fighter_b_win_prob_at_p10": 0.5538,
+      "fighter_b_win_prob_at_p90": 0.5632,
+      "fighter_a_delta_at_p10_pp": 0.26,
+      "fighter_a_delta_at_p90_pp": -0.75,
+      "min_delta_pp": -0.75,
+      "max_delta_pp": 0.26,
+      "total_swing_pp": 1.01,
+      "favors_at_p90": "fighter_b"
+    },
+    {
+      "parameter_id": "hick_overload_breach_gain",
+      "label": "Hick's Law Feint-Entropy Pocket Breach Gain",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "cognitive_overload",
+      "p10": 0.18,
+      "p50": 0.38,
+      "p90": 0.62,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.4291,
+      "fighter_a_win_prob_at_p90": 0.4223,
+      "fighter_b_win_prob_at_p10": 0.5525,
+      "fighter_b_win_prob_at_p90": 0.561,
+      "fighter_a_delta_at_p10_pp": 0.19,
+      "fighter_a_delta_at_p90_pp": -0.49,
+      "min_delta_pp": -0.49,
+      "max_delta_pp": 0.19,
+      "total_swing_pp": 0.68,
+      "favors_at_p90": "fighter_b"
+    },
+    {
+      "parameter_id": "corner_synergy_adaptation_gain",
+      "label": "Coach\u2013Athlete Corner Adaptation Bandwidth (3+1Cs)",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "coach_athlete_synergy",
+      "p10": 0.78,
+      "p50": 1.0,
+      "p90": 1.22,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.4292,
+      "fighter_a_win_prob_at_p90": 0.4248,
+      "fighter_b_win_prob_at_p10": 0.5537,
+      "fighter_b_win_prob_at_p90": 0.5579,
+      "fighter_a_delta_at_p10_pp": 0.2,
+      "fighter_a_delta_at_p90_pp": -0.24,
+      "min_delta_pp": -0.24,
+      "max_delta_pp": 0.2,
+      "total_swing_pp": 0.44,
+      "favors_at_p90": "fighter_b"
+    },
+    {
+      "parameter_id": "camp_stress_buffer_gain",
+      "label": "Human Support Stress-Buffer Variance Damping",
+      "evidence_tier": "tier_3_modeled_prior",
+      "status": "modeled_prior",
+      "mechanism_id": "human_support_and_friction",
+      "p10": 0.75,
+      "p50": 1.0,
+      "p90": 1.3,
+      "baseline_fighter_a_win_prob": 0.4272,
+      "baseline_fighter_b_win_prob": 0.556,
+      "fighter_a_win_prob_at_p10": 0.4271,
+      "fighter_a_win_prob_at_p90": 0.4268,
+      "fighter_b_win_prob_at_p10": 0.5554,
+      "fighter_b_win_prob_at_p90": 0.5569,
+      "fighter_a_delta_at_p10_pp": -0.01,
+      "fighter_a_delta_at_p90_pp": -0.04,
+      "min_delta_pp": -0.04,
+      "max_delta_pp": 0.0,
+      "total_swing_pp": 0.03,
+      "favors_at_p90": "fighter_b"
+    }
+  ],
+  "ablation": [
+    {
+      "parameter_id": "adaptation_learning_slope",
+      "label": "Perceptual Adaptation Slope (Downloading)",
+      "neutral_value": 0.0,
+      "fighter_a_win_delta_pp": 3.0,
+      "mid_pocket_delta_pp": 9.22,
+      "stoppage_delta_pp": 1.41,
+      "max_abs_effect_pp": 9.22
+    },
+    {
+      "parameter_id": "central_governor_fatigue_gain",
+      "label": "Central Governor Fatigue & Body-Shot Throttle",
+      "neutral_value": 0.0,
+      "fighter_a_win_delta_pp": -5.7,
+      "mid_pocket_delta_pp": 1.85,
+      "stoppage_delta_pp": 0.26,
+      "max_abs_effect_pp": 5.7
+    },
+    {
+      "parameter_id": "hick_overload_breach_gain",
+      "label": "Hick's Law Feint-Entropy Pocket Breach Gain",
+      "neutral_value": 0.0,
+      "fighter_a_win_delta_pp": 0.54,
+      "mid_pocket_delta_pp": -5.65,
+      "stoppage_delta_pp": -0.27,
+      "max_abs_effect_pp": 5.65
+    },
+    {
+      "parameter_id": "crisis_composure_clinch_gain",
+      "label": "Crisis Composure Survival & Clinch Reflex Gain",
+      "neutral_value": 0.0,
+      "fighter_a_win_delta_pp": 0.76,
+      "mid_pocket_delta_pp": 0.45,
+      "stoppage_delta_pp": 3.48,
+      "max_abs_effect_pp": 3.48
+    },
+    {
+      "parameter_id": "corner_synergy_adaptation_gain",
+      "label": "Coach\u2013Athlete Corner Adaptation Bandwidth (3+1Cs)",
+      "neutral_value": 0.5,
+      "fighter_a_win_delta_pp": 0.7,
+      "mid_pocket_delta_pp": 2.7,
+      "stoppage_delta_pp": 0.28,
+      "max_abs_effect_pp": 2.7
+    },
+    {
+      "parameter_id": "prospect_scorecard_risk_gain",
+      "label": "Prospect-Theory Scorecard Risk Asymmetry",
+      "neutral_value": 0.0,
+      "fighter_a_win_delta_pp": -1.12,
+      "mid_pocket_delta_pp": -0.72,
+      "stoppage_delta_pp": -0.74,
+      "max_abs_effect_pp": 1.12
+    },
+    {
+      "parameter_id": "camp_stress_buffer_gain",
+      "label": "Human Support Stress-Buffer Variance Damping",
+      "neutral_value": 0.5,
+      "fighter_a_win_delta_pp": 0.12,
+      "mid_pocket_delta_pp": 0.01,
+      "stoppage_delta_pp": -0.04,
+      "max_abs_effect_pp": 0.12
+    }
+  ],
+  "backtests": [
+    {
+      "backtest_id": "mayweather_vs_mosley_2010",
+      "title": "Floyd Mayweather Jr. vs. Shane Mosley (2010 \u2014 R2 Shock Scenario)",
+      "year": 2010,
+      "test_type": "scenario_backtest",
+      "status": "PASS",
+      "known_miss": null,
+      "failures": [],
+      "fighter_a_win_prob": 0.2337,
+      "fighter_b_win_prob": 0.7553,
+      "draw_prob": 0.011,
+      "stoppage_prob": 0.2263,
+      "judged_on": {
+        "winner_prob": 0.864,
+        "stoppage_prob": 0.153
+      },
+      "fighter_b_switch_rate": 0.0,
+      "zone_occupancy": {
+        "outer_range": 0.3473,
+        "entry_battle": 0.3537,
+        "mid_pocket": 0.1579,
+        "clinch_reset": 0.1411
+      },
+      "phase_splits": {
+        "early_r1_r4": {
+          "fighter_a_round_win_share": 0.2959,
+          "fighter_b_round_win_share": 0.6685,
+          "even_round_share": 0.0357
+        },
+        "middle_r5_r8": {
+          "fighter_a_round_win_share": 0.1439,
+          "fighter_b_round_win_share": 0.8428,
+          "even_round_share": 0.0133
+        },
+        "late_r9_r12": {
+          "fighter_a_round_win_share": 0.1155,
+          "fighter_b_round_win_share": 0.8728,
+          "even_round_share": 0.0117
+        }
+      }
+    },
+    {
+      "backtest_id": "pacquiao_vs_cotto_2009",
+      "title": "Manny Pacquiao vs. Miguel Cotto (2009)",
+      "year": 2009,
+      "test_type": "historical_backtest",
+      "status": "KNOWN MISS",
+      "known_miss": "The model picks Pacquiao but ends only 51 fights in 100 early. Three bookmakers' prices put it at 67. Part of the gap is hindsight: our knockdown rates include his later fights, when he stopped fewer men (docs/reviews/early_endings.md).",
+      "failures": [],
+      "fighter_a_win_prob": 0.7957,
+      "fighter_b_win_prob": 0.197,
+      "draw_prob": 0.0073,
+      "stoppage_prob": 0.4963,
+      "judged_on": {
+        "winner_prob": 0.7957,
+        "stoppage_prob": 0.4963
+      },
+      "fighter_b_switch_rate": 0.0,
+      "zone_occupancy": {
+        "outer_range": 0.2201,
+        "entry_battle": 0.3332,
+        "mid_pocket": 0.3093,
+        "clinch_reset": 0.1374
+      },
+      "phase_splits": {
+        "early_r1_r4": {
+          "fighter_a_round_win_share": 0.7867,
+          "fighter_b_round_win_share": 0.1947,
+          "even_round_share": 0.0186
+        },
+        "middle_r5_r8": {
+          "fighter_a_round_win_share": 0.7695,
+          "fighter_b_round_win_share": 0.2105,
+          "even_round_share": 0.02
+        },
+        "late_r9_r12": {
+          "fighter_a_round_win_share": 0.7575,
+          "fighter_b_round_win_share": 0.2254,
+          "even_round_share": 0.017
+        }
+      }
+    },
+    {
+      "backtest_id": "mayweather_vs_judah_2006",
+      "title": "Floyd Mayweather Jr. vs. Zab Judah (2006)",
+      "year": 2006,
+      "test_type": "historical_backtest",
+      "status": "KNOWN MISS",
+      "known_miss": "The model picks Mayweather and has him improve as the fight goes on, but his share of rounds rises 10 points from rounds 1-4 to 5-12 and the mark is 14. That mark has no source. It stays, missed, until real round-by-round scorecards can replace it.",
+      "failures": [],
+      "fighter_a_win_prob": 0.119,
+      "fighter_b_win_prob": 0.8713,
+      "draw_prob": 0.0097,
+      "stoppage_prob": 0.257,
+      "judged_on": {
+        "winner_prob": 0.8713,
+        "stoppage_prob": 0.257
+      },
+      "fighter_b_switch_rate": 0.0,
+      "zone_occupancy": {
+        "outer_range": 0.3435,
+        "entry_battle": 0.3482,
+        "mid_pocket": 0.1729,
+        "clinch_reset": 0.1354
+      },
+      "phase_splits": {
+        "early_r1_r4": {
+          "fighter_a_round_win_share": 0.1813,
+          "fighter_b_round_win_share": 0.8015,
+          "even_round_share": 0.0172
+        },
+        "middle_r5_r8": {
+          "fighter_a_round_win_share": 0.1071,
+          "fighter_b_round_win_share": 0.8796,
+          "even_round_share": 0.0133
+        },
+        "late_r9_r12": {
+          "fighter_a_round_win_share": 0.0862,
+          "fighter_b_round_win_share": 0.9042,
+          "even_round_share": 0.0095
+        }
+      }
+    },
+    {
+      "backtest_id": "mayweather_vs_pacquiao_2015",
+      "title": "Floyd Mayweather Jr. vs. Manny Pacquiao (2015 Actual Bout)",
+      "year": 2015,
+      "test_type": "historical_backtest",
+      "status": "KNOWN MISS",
+      "known_miss": "Nothing before the fight predicts how little Pacquiao did in it: 35.8 punches a round, about a third below forecast. Given the real counts, the model does pick Mayweather. An injury handicap of 0.80 used to hide this. It had no source, so it is gone. Bookmakers gave Mayweather 58 in 100, and the model gives him 46.",
+      "failures": [],
+      "fighter_a_win_prob": 0.4977,
+      "fighter_b_win_prob": 0.4783,
+      "draw_prob": 0.024,
+      "stoppage_prob": 0.205,
+      "judged_on": {
+        "winner_prob": 0.4783,
+        "stoppage_prob": 0.205
+      },
+      "fighter_b_switch_rate": 0.0,
+      "zone_occupancy": {
+        "outer_range": 0.3854,
+        "entry_battle": 0.3546,
+        "mid_pocket": 0.111,
+        "clinch_reset": 0.149
+      },
+      "phase_splits": {
+        "early_r1_r4": {
+          "fighter_a_round_win_share": 0.5451,
+          "fighter_b_round_win_share": 0.4349,
+          "even_round_share": 0.0201
+        },
+        "middle_r5_r8": {
+          "fighter_a_round_win_share": 0.4745,
+          "fighter_b_round_win_share": 0.5066,
+          "even_round_share": 0.0189
+        },
+        "late_r9_r12": {
+          "fighter_a_round_win_share": 0.4485,
+          "fighter_b_round_win_share": 0.5332,
+          "even_round_share": 0.0183
+        }
+      }
+    }
+  ],
+  "citation_audit": {
+    "placeholder_count": 122,
+    "verified_mechanism_citations": 7,
+    "total_mechanisms": 7
+  }
+}

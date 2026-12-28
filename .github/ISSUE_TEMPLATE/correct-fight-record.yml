@@ -1,0 +1,54 @@
+name: Correct or Verify Fight Record
+description: Promote a placeholder_needs_citation field or correct a historical stat in fighters/*.yaml
+title: "[Fight Record]: "
+labels: ["fight-record", "data-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to replace a `placeholder_needs_citation` slot with a verified primary source, or to correct an existing year-stamped fighter profile in `fighters/`.
+        Note: `tier_1_empirical` fields cannot be marked `modeled_prior` — they must remain `placeholder_needs_citation` until backed by a primary `https://` source.
+  - type: dropdown
+    id: fighter_file
+    attributes:
+      label: Fighter Data File
+      options:
+        - fighters/pacquiao_peak_2008_2010.yaml
+        - fighters/mayweather_peak_2006_2013.yaml
+        - fighters/mosley_2010.yaml
+        - fighters/cotto_2009.yaml
+        - fighters/judah_2006.yaml
+        - fighters/pacquiao_2015.yaml
+        - fighters/mayweather_2015.yaml
+    validations:
+      required: true
+  - type: input
+    id: yaml_path
+    attributes:
+      label: YAML Field Path
+      description: Exact field path being updated (e.g. baselines.punches_thrown_per_round)
+      placeholder: baselines.connect_pct
+    validations:
+      required: true
+  - type: input
+    id: verified_value
+    attributes:
+      label: Verified Value
+      placeholder: "e.g. 182.9 cm / 0.415 connect rate"
+    validations:
+      required: true
+  - type: input
+    id: primary_source_url
+    attributes:
+      label: Primary Source URL
+      description: Official athletic commission record, BoxRec bout page, CompuBox log, or archival publication (must be https://)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: verification_notes
+    attributes:
+      label: Verification Notes & Discrepancies
+      description: Note any source conflicts (e.g., HBO vs. CompuBox vs. NSAC tape-measure variations).
+    validations:
+      required: true

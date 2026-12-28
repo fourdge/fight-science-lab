@@ -1,0 +1,39 @@
+{
+  "assets": [
+    "scene01_beat01_title_plate.png",
+    "scene01_beat02_peak_timeline.png",
+    "scene01_beat03_ring_telemetry.png",
+    "scene01_beat04_crossover_plate.png",
+    "scene02_beat01_hicks_law_plate.png",
+    "scene02_beat02_philly_shell_plate.png",
+    "scene02_beat03_tornado_plate.png",
+    "scene02_beat04_end_slate.png"
+  ],
+  "audio": [
+    "pilot_scenes_1_2_narration.mp3",
+    "scene3d_nine_rounds_gone_david.m4a",
+    "scene3d_no_time_to_think_david.m4a",
+    "scene3d_sixty_seconds_david.m4a",
+    "scene3d_the_bill_david.m4a",
+    "scene3d_the_mirror_david.m4a",
+    "scene3d_the_scare_alina.m4a",
+    "scene3d_the_scare_david.m4a",
+    "scene3d_the_scare_heart.m4a",
+    "scene3d_the_scare_jack.m4a",
+    "scene3d_the_scare_theo.m4a",
+    "scene3d_too_late_david.m4a",
+    "scene3d_two_endings_david.m4a",
+    "scene3d_we_got_it_wrong_david.m4a",
+    "scene3d_what_we_know_david.m4a",
+    "scene_nine_rounds_gone.mp3",
+    "scene_no_time_to_think.mp3",
+    "scene_sixty_seconds.mp3",
+    "scene_the_bill.mp3",
+    "scene_the_mirror.mp3",
+    "scene_the_scare.mp3",
+    "scene_too_late.mp3",
+    "scene_two_endings.mp3",
+    "scene_we_got_it_wrong.mp3",
+    "scene_what_we_know.mp3"
+  ]
+}

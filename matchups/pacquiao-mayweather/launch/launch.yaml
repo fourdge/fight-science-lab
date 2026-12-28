@@ -1,0 +1,16 @@
+# What the web page and the YouTube upload share. `make launch` fills page.html and youtube.md from this file,
+# the film's scenes and artifacts/story.json. Never type a simulated number in any of them: use $names.
+title: "Pacquiao vs. Mayweather at Their Peaks: We Simulated the Fight $fights_title Times"
+hook: "They fought five years too late. So we sent them back. $fights_title times."
+page_url: "https://toolate.fourdge.com/"
+repo_url: "https://github.com/fourdge/fight-science-lab"
+# The part of the YouTube address after "v=". Null until the film is uploaded.
+video_id: null
+# How the one run of the final test went: not_run, PASS or FAIL. Set it once, from `make holdout`.
+final_test: "FAIL"
+# Printed after the result. The numbers are in artifacts/final_test.json.
+final_test_note: >-
+  It met three of its six marks. It picked every winner, but so would anyone who just picked Mayweather and Pacquiao.
+  It was too sure of itself in the De La Hoya fight, and too far out on how many punches were thrown. And our settings
+  for learning, nerves and fatigue forecast the rounds no better than leaving them out. The idea that this fight turns
+  on how fast Mayweather learns is what our model says. Real fights haven't backed it up.

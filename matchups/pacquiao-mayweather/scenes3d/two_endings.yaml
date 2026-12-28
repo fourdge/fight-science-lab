@@ -1,0 +1,165 @@
+schema_version: "0.3.0"
+scene_id: "two_endings"
+title: "Two Endings"
+question: "Same fight, two winners. What changed?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 96.0
+audio_filename: "scene3d_two_endings.m4a"
+shots: ["nine_gone", "last_three", "decision", "round_five", "how_often", "too_late"]
+
+# Scene 9 of the 3D film, from SCRIPT_3D.md. The fight from the opening, run twice either side of a sheet of glass:
+# on the left he starts reading him on time, on the right he starts late.
+# The camera work is in film3d/shots/two_endings.py and takes every time from this file.
+#
+# {names} in braces are filled in from artifacts/story.json. Never type a simulated number here.
+beats:
+  - beat_id: "nine_gone"
+    start_sec: 0.0
+    end_sec: 9.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "The opening again. Now we know how they got here."
+    lines:
+      - {at: 0.9, text: "This is where we came in. Pacquiao leads, {nine_a} rounds to {nine_b}."}
+      - {at: 5.7, text: "To win, Mayweather needs all three."}
+
+  - beat_id: "last_three"
+    start_sec: 9.0
+    end_sec: 27.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "Two copies of one fight, and the last three rounds go the same way in both."
+    lines:
+      - {at: 9.4, text: "Now watch the same fight twice."}
+      - {at: 12.0, text: "It's the same men, with the same luck. We changed one thing, rounds ago."}
+      - {at: 17.2, text: "Mayweather wins round ten, both times."}
+      - {at: 20.9, text: "He wins eleven, both times."}
+      - {at: 23.9, text: "And he wins twelve, both times."}
+
+  - beat_id: "decision"
+    start_sec: 27.0
+    end_sec: 36.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "And yet a different arm goes up on each side."
+    lines:
+      - {at: 27.6, text: "It goes to the judges."}
+      - {at: 30.0, text: "On the left, they give it to Mayweather."}
+      - {at: 32.8, text: "On the right, they give it to Pacquiao."}
+
+  - beat_id: "where"
+    start_sec: 36.0
+    end_sec: 44.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "The difference was made long before the end."
+    lines:
+      - {at: 36.5, text: "So let's go back to where they split."}
+      - {at: 41.2, text: "Only these {rounds_changed} rounds are different."}
+
+  - beat_id: "round_five"
+    start_sec: 44.0
+    end_sec: 63.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "One left hand, thrown the same way twice. Only the man in front of it is different."
+    lines:
+      - {at: 44.5, text: "Round five. On the left, Mayweather has had {late} rounds to read him."}
+      - {at: 49.6, text: "Pacquiao throws the left hand, and misses."}
+      - {at: 54.0, text: "On the right, he started reading him late. The same left hand lands."}
+      - {at: 59.3, text: "He reads him no better than he did in round one."}
+
+  - beat_id: "how_often"
+    start_sec: 63.0
+    end_sec: 75.0
+    shows: "simulated"
+    note: "Each light is a fight. Fighter stats not yet verified"
+    idea: "We picked this fight. Most of the time, being late does not change who wins."
+    lines:
+      - {at: 63.4, text: "We chose a fight where being late decides it. It doesn't always."}
+      - {at: 68.2, text: "Most of the fights Mayweather wins, he still wins starting {late} rounds late."}
+
+  - beat_id: "every_round"
+    start_sec: 75.0
+    end_sec: 90.0
+    shows: "simulated"
+    note: "Each light is a fight. Fighter stats not yet verified"
+    idea: "The later he starts, the redder it gets."
+    lines:
+      - {at: 75.4, text: "So how long does Pacquiao need?"}
+      - {at: 78.2, text: "Every round Mayweather is late, Pacquiao wins {each_round_late} more in a hundred."}
+      - {at: 84.0, text: "On time, Mayweather is ahead."}
+      - {at: 86.3, text: "{late_level} rounds late, it's level. {late_enough}, and it's Pacquiao."}
+
+  - beat_id: "too_late"
+    start_sec: 90.0
+    end_sec: 96.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "He always works him out. The only question is when."
+    lines:
+      - {at: 90.5, text: "He works Pacquiao out both times."}
+      - {at: 93.1, text: "On the right, it just takes him too long."}
+
+# Each id is a sound in film3d/sounds.yaml. The blows below are where the men land them.
+# Each side of the glass has its own crowd, in its own ear.
+sounds:
+  - {at: 0.0, sound: "breath_recovers", take: 1, until: 8.8, level: 0.18}
+  - {at: 0.0, sound: "crowd_murmur", take: 1, until: 9.4, level: 0.45}
+  # The last three rounds, twice
+  - {at: 9.3, sound: "time_starts", take: 1, level: 0.35}
+  - {at: 10.0, sound: "crowd_swell", take: 1, until: 18.0, level: 0.45, pan: -0.85}
+  - {at: 10.3, sound: "crowd_swell", take: 2, until: 18.3, level: 0.45, pan: 0.85}
+  - {at: 12.90, sound: "punch_blocked", take: 1, level: 0.35}
+  - {at: 14.40, sound: "punch_miss", take: 1, level: 0.28}
+  - {at: 15.70, sound: "punch_blocked", take: 2, level: 0.32}
+  - {at: 17.55, sound: "punch_miss", take: 2, level: 0.25}
+  - {at: 17.88, sound: "punch_head", take: 1, level: 0.95}
+  - {at: 17.95, sound: "crowd_gasp", take: 1, level: 0.45, pan: -0.85}
+  - {at: 18.05, sound: "crowd_gasp", take: 2, level: 0.45, pan: 0.85}
+  - {at: 21.10, sound: "punch_miss", take: 1, level: 0.25}
+  - {at: 21.38, sound: "punch_head", take: 3, level: 0.70}
+  - {at: 21.45, sound: "crowd_gasp", take: 3, level: 0.45, pan: -0.85}
+  - {at: 21.55, sound: "crowd_gasp", take: 4, level: 0.45, pan: 0.85}
+  - {at: 24.05, sound: "punch_miss", take: 2, level: 0.25}
+  - {at: 24.38, sound: "punch_head", take: 2, level: 1.0}
+  - {at: 24.45, sound: "crowd_roar", take: 1, until: 28.4, level: 0.45, pan: -0.85}
+  - {at: 24.55, sound: "crowd_roar", take: 2, until: 28.6, level: 0.45, pan: 0.85}
+  - {at: 26.10, sound: "bell", take: 1, level: 0.45}
+  # The judges
+  - {at: 28.0, sound: "crowd_murmur", take: 2, until: 36.4, level: 0.22}
+  - {at: 31.35, sound: "crowd_roar", take: 3, until: 34.2, level: 0.72, pan: -1.0}
+  - {at: 34.40, sound: "crowd_roar", take: 4, until: 37.4, level: 0.80, pan: 1.0}
+  # Back to where they part
+  - {at: 37.0, sound: "rewind", take: 1, level: 0.35}
+  - {at: 38.6, sound: "rewind", take: 2, level: 0.35}
+  - {at: 40.2, sound: "rewind", take: 1, level: 0.28}
+  - {at: 43.6, sound: "time_starts", take: 2, level: 0.30}
+  # Round five: it misses, time stops, the camera goes through the glass, and it lands
+  - {at: 44.0, sound: "crowd_murmur", take: 2, until: 52.4, level: 0.45, pan: -0.7}
+  - {at: 46.20, sound: "punch_blocked", take: 1, level: 0.35}
+  - {at: 48.30, sound: "punch_blocked", take: 2, level: 0.35}
+  - {at: 50.60, sound: "punch_miss", take: 1, level: 0.60}
+  - {at: 50.75, sound: "time_stops", take: 2, level: 0.35}
+  - {at: 52.5, sound: "rewind", take: 2, level: 0.30}
+  - {at: 54.2, sound: "crowd_swell", take: 1, until: 58.2, level: 0.45, pan: 0.7}
+  - {at: 56.90, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 56.95, sound: "punch_body", take: 2, level: 0.70}
+  - {at: 57.05, sound: "crowd_gasp", take: 1, level: 0.60, pan: 0.6}
+  - {at: 57.3, sound: "time_stops", take: 1, level: 0.35}
+  - {at: 58.2, sound: "heartbeat", take: 1, until: 63.0, level: 0.35}
+  # A hundred fights. Almost nothing, but never dead silence
+  - {at: 62.8, sound: "empty_room", take: 1, until: 90.2, level: 0.16}
+  - {at: 67.4, sound: "time_starts", take: 1, level: 0.30}
+  - {at: 78.3, sound: "time_starts", take: 2, level: 0.22}
+  # Back to back
+  - {at: 90.0, sound: "crowd_murmur", take: 1, until: 95.6, level: 0.32, pan: -0.85}
+  - {at: 90.0, sound: "crowd_murmur", take: 2, until: 95.6, level: 0.32, pan: 0.85}
+  - {at: 90.2, sound: "breath_calm", take: 1, until: 95.4, level: 0.35}
+
+# `track` is a piece in film3d/music.yaml, and `start` is how far into it we begin.
+music:
+  # It builds from the rewind to the end, and falls away at 92.9, before "On the right, it just takes him too long."
+  - {at: 36.0, until: 96.0, track: "omega", start: 136.7, level: 0.38, grows_from: 0.6, fade_in: 2.5, fade_out: 1.8}

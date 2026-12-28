@@ -1,0 +1,117 @@
+schema_version: "0.3.0"
+title: "Pre-registered validation protocol"
+
+# FROZEN before any observation was collected. validation.lock holds the digest of the
+# roster, windows, opponent policy and pass marks. To change one, do it in its own PR,
+# say why, and refresh the lock with: python -m engine.observations --digest
+#
+# AMENDED 2026-12-26, before any round-by-round table existed and with the verdict PENDING, so no
+# result could have shaped it. Roster, windows, opponent policy and pass marks did not change, and
+# neither did the lock. What changed is how engine/observations.py and engine/holdout.py use the rows:
+#   1. Punch and knockdown rates are adjusted for opponents, because the simulator now reads rates
+#      against an average opponent. Plain averages would have been the wrong units.
+#   2. What opponents throw at a man is derived too. It was the one measured rate left out.
+#   3. The average man is fitted again without the bout being predicted. He used to include it.
+#   4. CI also refuses to mix this protocol with the files behind the fitted rates.
+#
+# AMENDED AGAIN 2026-12-26, verdict still PENDING. No held-out bout had been simulated, but one of the
+# four, De La Hoya, already had its official scorecard on file. The lock did not change.
+#   5. A held-out opponent's fights outside his window below are hidden when he is predicted. The windows
+#      always said "earlier bouts only", but the opponent adjustment still read De La Hoya's 2008 fight and
+#      Hatton's 2009 fight, both against Pacquiao.
+#
+# AMENDED A THIRD TIME 2026-12-26, verdict still PENDING and no held-out bout simulated. This one makes the
+# test WEAKER: the whole-fight punch totals of all four bouts were already on file, and had been read, when it
+# was made. We did it because no round-by-round table can be had. The roster, windows, opponent policy, pass
+# marks and lock did not change; the marks were set before any totals were collected.
+#   6. Where round-by-round punches are missing, the published totals in data/punch_totals.yaml are used, both
+#      to mark a forecast's volume and accuracy and to work out a man's rates. Rows still win if they exist.
+#   7. Totals say nothing about body shots or late fade, so a man judged on totals gets the average man's.
+#   8. No bout is simulated until all four can be scored. Before, each ran as soon as its own data was in.
+#
+# The bout names below come from an AI model's general knowledge, not from a source.
+# Confirm each against an official record BEFORE collecting any numbers.
+evidence_tier: "tier_2_editorial_record"
+status: "placeholder_needs_citation"
+provenance_url: null
+verification_note: "Confirm every bout id (opponent and year) against BoxRec before data entry."
+
+min_window_bouts: 2
+
+baseline_windows:
+  # Headline and calibration fighters. The bout being predicted is always left out.
+  pacquiao_peak_2008_2010:
+    boxer: "pacquiao"
+    bouts: [pacquiao_vs_de_la_hoya_2008, pacquiao_vs_hatton_2009, pacquiao_vs_cotto_2009,
+            pacquiao_vs_clottey_2010, pacquiao_vs_margarito_2010]
+  mayweather_peak_2006_2013:
+    boxer: "mayweather"
+    bouts: [mayweather_vs_judah_2006, mayweather_vs_baldomir_2006,
+            mayweather_vs_de_la_hoya_2007, mayweather_vs_hatton_2007,
+            mayweather_vs_marquez_2009, mayweather_vs_mosley_2010,
+            mayweather_vs_ortiz_2011, mayweather_vs_cotto_2012,
+            mayweather_vs_guerrero_2013, mayweather_vs_alvarez_2013]
+  pacquiao_2015:
+    boxer: "pacquiao"
+    bouts: [pacquiao_vs_bradley_2014, pacquiao_vs_algieri_2014]
+  mayweather_2015:
+    boxer: "mayweather"
+    bouts: [mayweather_vs_maidana_1_2014, mayweather_vs_maidana_2_2014]
+  mosley_2010:
+    boxer: "mosley"
+    bouts: [mosley_vs_margarito_2009, mosley_vs_mayorga_2008, mayweather_vs_mosley_2010]
+  cotto_2009:
+    boxer: "cotto"
+    bouts: [cotto_vs_jennings_2009, cotto_vs_clottey_2009, pacquiao_vs_cotto_2009]
+  judah_2006:
+    boxer: "judah"
+    bouts: [judah_vs_spinks_2005, judah_vs_rivera_2005, judah_vs_baldomir_2006,
+            mayweather_vs_judah_2006]
+  # Held-out opponents: earlier bouts only.
+  hatton_2007:
+    boxer: "hatton"
+    bouts: [hatton_vs_collazo_2006, hatton_vs_urango_2007, hatton_vs_castillo_2007]
+  clottey_2010:
+    boxer: "clottey"
+    bouts: [clottey_vs_judah_2008, cotto_vs_clottey_2009]
+  de_la_hoya_2007:
+    boxer: "de_la_hoya"
+    bouts: [de_la_hoya_vs_sturm_2004, de_la_hoya_vs_mayorga_2006]
+  margarito_2010:
+    boxer: "margarito"
+    bouts: [margarito_vs_cintron_2008, cotto_vs_margarito_2008, mosley_vs_margarito_2009]
+
+# Never tune the model against these four.
+holdout_bouts:
+  - bout_id: "mayweather_vs_de_la_hoya_2007"
+    fighter_a_id: "de_la_hoya_2007"
+    fighter_b_id: "mayweather_peak_2006_2013"
+  - bout_id: "mayweather_vs_hatton_2007"
+    fighter_a_id: "hatton_2007"
+    fighter_b_id: "mayweather_peak_2006_2013"
+  - bout_id: "pacquiao_vs_clottey_2010"
+    fighter_a_id: "pacquiao_peak_2008_2010"
+    fighter_b_id: "clottey_2010"
+  - bout_id: "pacquiao_vs_margarito_2010"
+    fighter_a_id: "pacquiao_peak_2008_2010"
+    fighter_b_id: "margarito_2010"
+
+# Held-out opponents all get the same modeled traits (the mean of the 7 existing profiles).
+holdout_opponent_policy:
+  fighter_ids: [de_la_hoya_2007, hatton_2007, clottey_2010, margarito_2010]
+  default_tactical_mode: "pressure_orthodox"
+  open_stance_switch_mode: null
+  feint_branch_complexity: 3.5
+  perceptual_download_skill: 0.54
+  guard_entropy_filter: 0.53
+  crisis_composure: 0.71
+  durability_index: 1.02
+  injury_output_multiplier: 1.0
+
+thresholds:
+  max_mean_round_brier: 0.40      # a coin flip on every round scores 0.50
+  max_bout_round_brier: 0.60
+  max_median_thrown_rel_error: 0.15
+  max_median_connect_rel_error: 0.15
+  min_winner_calls: 3             # actual winner given >= 50% in 3 of 4
+  require_beating_levers_off: true

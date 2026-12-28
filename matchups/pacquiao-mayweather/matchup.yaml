@@ -1,0 +1,36 @@
+schema_version: "0.3.0"
+matchup_id: "pacquiao-mayweather"
+title: "Fight Science Lab"
+subtitle: "Peak Pacquiao (2008-2010) vs. Peak Mayweather (2006-2013)"
+sport_matrix_file: "sports/boxing/stance_matrix.yaml"
+league_average_file: "sports/boxing/league_average.yaml"
+mechanisms_file: "data/psychology/mechanisms.yaml"
+parameters_file: "matchups/pacquiao-mayweather/parameters.yaml"
+backtests_file: "matchups/pacquiao-mayweather/backtests.yaml"
+storyboard_file: "matchups/pacquiao-mayweather/storyboard.yaml"
+# The film, scene by scene.
+film3d_scene_files:
+  - "matchups/pacquiao-mayweather/scenes3d/nine_rounds_gone.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/too_late.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/the_mirror.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/no_time_to_think.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/the_scare.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/sixty_seconds.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/we_got_it_wrong.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/the_bill.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/two_endings.yaml"
+  - "matchups/pacquiao-mayweather/scenes3d/what_we_know.yaml"
+validation_file: "matchups/pacquiao-mayweather/validation.yaml"
+
+fighter_a:
+  fighter_file: "fighters/pacquiao_peak_2008_2010.yaml"
+  camp_file: "data/camps/pacquiao_camp_2008_2010.yaml"
+  accent_color_hex: "#C84B1D"
+  corner_label: "KINETIC AMBER // SOUTHPAW"
+  figure_hair_cm: 5.0  # tells the two drawn men apart from any side. Leave it out for a bald figure
+
+fighter_b:
+  fighter_file: "fighters/mayweather_peak_2006_2013.yaml"
+  camp_file: "data/camps/mayweather_camp_2006_2013.yaml"
+  accent_color_hex: "#1D5B79"
+  corner_label: "TACTICAL CYAN // ORTHODOX"

@@ -1,0 +1,67 @@
+# Official judges' cards from a BoxRec page the repo owner opened and saved in their own browser on Dec 26, 2026.
+# Nine rounds were scored. The fight was stopped in the tenth. Round 6 is 10-8: the referee took a point from Hatton.
+# Checks: docs/reviews/boxrec_extract.md
+schema_version: "0.3.0"
+bout_id: "mayweather_vs_hatton_2007"
+boxers: ["mayweather", "hatton"]
+result:
+  winner: "mayweather"
+  method: "stoppage"
+  ending_round: 10
+  source_url: "https://lasvegassun.com/news/2007/dec/10/mayweathers-brand-name-fight/"
+punch_data_unavailable: "No round-by-round counts we may use: CompuBox forbids redistribution, and the sites that print them refuse automated reading. Whole-fight totals are in data/punch_totals.yaml."
+score_rounds:
+  - {round: 1, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 2, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 3, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 4, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 5, judge: "Burt A Clements", points: {mayweather: 9, hatton: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 6, judge: "Burt A Clements", points: {mayweather: 10, hatton: 8},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 7, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 8, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 9, judge: "Burt A Clements", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 1, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 2, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 3, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 4, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 5, judge: "Dave Moretti", points: {mayweather: 9, hatton: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 6, judge: "Dave Moretti", points: {mayweather: 10, hatton: 8},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 7, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 8, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 9, judge: "Dave Moretti", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 1, judge: "Paul Smith", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 2, judge: "Paul Smith", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 3, judge: "Paul Smith", points: {mayweather: 9, hatton: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 4, judge: "Paul Smith", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 5, judge: "Paul Smith", points: {mayweather: 9, hatton: 10},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 6, judge: "Paul Smith", points: {mayweather: 10, hatton: 8},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 7, judge: "Paul Smith", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 8, judge: "Paul Smith", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}
+  - {round: 9, judge: "Paul Smith", points: {mayweather: 10, hatton: 9},
+     source_url: "https://boxrec.com/wiki/index.php/Floyd_Mayweather_Jr._vs._Ricky_Hatton"}

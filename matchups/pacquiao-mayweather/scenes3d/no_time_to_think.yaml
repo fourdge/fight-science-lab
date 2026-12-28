@@ -1,0 +1,158 @@
+schema_version: "0.3.0"
+scene_id: "no_time_to_think"
+title: "No Time to Think"
+question: "How long before Mayweather can read him?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 74.5
+audio_filename: "scene3d_no_time_to_think.m4a"
+other_stance: "orthodox"
+shots: ["his_eyes", "your_turn", "the_tell", "once_more", "it_was_done", "the_clock"]
+
+# Scene 4 of the 3D film, from SCRIPT_3D.md. The camera work is in film3d/shots/no_time_to_think.py and takes every
+# time from this file.
+#
+# The viewer guesses, is shown the tell, then guesses again: they learn the way Mayweather does. Never tell them they
+# guessed wrong; some will not. Do not say the trickery wins the rounds: what decides the fight is how long the
+# reading takes.
+#
+# {names} in braces are filled in from artifacts/story.json. Never type a simulated number here.
+beats:
+  - beat_id: "his_eyes"
+    start_sec: 0.0
+    end_sec: 11.0
+    shows: "illustrated"
+    note: "Movement is drawn, slower and larger than life"
+    idea: "The same step brings different punches."
+    lines:
+      - {at: 0.9, text: "This is what Mayweather sees."}
+      - {at: 3.3, text: "He steps in, and throws the left hand."}
+      - {at: 7.2, text: "He takes the same step, and throws the right."}
+
+  - beat_id: "your_turn"
+    start_sec: 11.0
+    end_sec: 22.2
+    shows: "illustrated"
+    note: "Movement is drawn, slower and larger than life"
+    idea: "The viewer tries it, and it is hard."
+    lines:
+      - {at: 11.3, text: "Your turn. Which punch is coming?"}
+      - {at: 18.3, text: "You had three seconds. He gets a fraction of one."}
+
+  - beat_id: "the_tell"
+    start_sec: 22.2
+    end_sec: 30.3
+    shows: "illustrated"
+    note: "Drawn larger than life"
+    idea: "The answer was there, in the wrong place."
+    lines:
+      - {at: 22.7, text: "Look again, but not at his gloves."}
+      - {at: 25.5, text: "Watch his shoulders. They move first."}
+    # Eleven boxers, watching attacks in virtual reality. The shoulders are our reading of "trunk".
+    source:
+      source_label: "Elite boxers mostly watch the head and trunk (Limballe et al., 2024)"
+      evidence_tier: "tier_1_empirical"
+      status: "verified"
+      citation_ref: "https://doi.org/10.3389/fspor.2024.1430719"
+
+  - beat_id: "once_more"
+    start_sec: 30.3
+    end_sec: 39.6
+    shows: "illustrated"
+    note: "Movement is drawn, slower and larger than life"
+    idea: "Now the viewer can do it, and so can he."
+    lines:
+      - {at: 30.6, text: "Once more. Which punch?"}
+      - {at: 36.6, text: "You're starting to read him. So is Mayweather."}
+
+  - beat_id: "it_was_done"
+    start_sec: 39.6
+    end_sec: 53.3
+    shows: "real_fight"
+    note: "Movement is drawn, not recorded"
+    idea: "It has been done, by one man, after a terrible start."
+    lines:
+      - {at: 40.0, text: "It can be done. Juan Manuel Márquez, 2004."}
+      - {at: 44.4, text: "Pacquiao put him down three times in round one."}
+      - {at: 48.6, text: "Then Márquez worked him out. After twelve rounds, a draw."}
+    # How he went down each time is from the next day's report: https://www.philstar.com/headlines/2004/05/10/249458/injured-pacquiao-bloody-draw
+    # Accounts differ on which hand did it first, so the first knockdown is drawn as a right and a left together.
+    # We have no public figure for his height or reach, so he is drawn the same size as the man he faces.
+    source:
+      source_label: "Drawn from both fighters' accounts, ESPN"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://www.espn.ph/boxing/story/_/id/8655048/manny-pacquiao-juan-manuel-marquez-i"
+
+  - beat_id: "the_clock"
+    start_sec: 53.3
+    end_sec: 74.5
+    shows: "simulated"
+    note: "Each light is a round, then a fight. Fighter stats not yet verified"
+    idea: "Reading him is the whole fight, so the question is how long it takes."
+    lines:
+      - {at: 53.7, text: "So watch Pacquiao's rounds. He wins the first {round_one} times in a hundred."}
+      - {at: 58.7, text: "He wins the second {round_two} times, and the third {round_three}."}
+      - {at: 62.95, text: "Now imagine a Mayweather who never learns."}
+      - {at: 66.1, text: "Then Pacquiao is the favourite. He wins {a_win_unread} fights in a hundred."}
+      - {at: 70.82, text: "But he does learn. So how long has Pacquiao got?"}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+# While we look through his eyes, we hear what he hears: himself first, and the crowd a long way off.
+sounds:
+  - {at: 0.0, sound: "crowd_murmur", take: 2, until: 39.8, level: 0.10}
+  - {at: 0.0, sound: "breath_calm", take: 1, until: 16.8, level: 0.42}
+  - {at: 0.0, sound: "footwork", take: 1, until: 5.0, level: 0.24}
+  - {at: 3.95, sound: "step_heavy", take: 1, level: 0.36}
+  - {at: 5.55, sound: "punch_head", take: 1, level: 0.80}
+  - {at: 5.75, sound: "crowd_gasp", take: 2, until: 7.6, level: 0.22}
+  - {at: 7.95, sound: "step_heavy", take: 1, level: 0.36}
+  - {at: 9.60, sound: "punch_head", take: 3, level: 0.80}
+  - {at: 9.80, sound: "crowd_gasp", take: 3, until: 11.8, level: 0.22}
+  # Three seconds, and it is not enough
+  - {at: 13.55, sound: "step_heavy", take: 1, level: 0.40}
+  - {at: 13.60, sound: "time_stops", take: 2, level: 0.28}
+  - {at: 13.80, sound: "heartbeat", take: 1, until: 17.2, level: 0.75}
+  - {at: 17.25, sound: "punch_body", take: 1, level: 1.0}
+  - {at: 17.35, sound: "exhale", take: 1, level: 0.35}
+  - {at: 17.60, sound: "breath_tired", take: 1, until: 22.0, level: 0.45}
+  # Look again
+  - {at: 21.75, sound: "rewind", take: 1, level: 0.35}
+  - {at: 22.6, sound: "heartbeat", take: 2, until: 30.4, level: 0.30}
+  - {at: 26.35, sound: "pencil", take: 1, until: 30.0, level: 0.30}
+  # Once more
+  - {at: 30.0, sound: "breath_calm", take: 2, until: 34.8, level: 0.50}
+  - {at: 32.55, sound: "step_heavy", take: 1, level: 0.40}
+  - {at: 32.60, sound: "time_stops", take: 2, level: 0.28}
+  - {at: 32.80, sound: "heartbeat", take: 1, until: 35.0, level: 0.70}
+  - {at: 35.15, sound: "punch_miss", take: 1, level: 0.75}
+  - {at: 35.40, sound: "crowd_swell", take: 2, until: 39.8, level: 0.30}
+  # For real
+  - {at: 39.6, sound: "projector", take: 2, until: 52.4, level: 0.35}
+  - {at: 39.8, sound: "crowd_murmur", take: 1, until: 45.2, level: 0.22}
+  - {at: 45.25, sound: "punch_head", take: 4, level: 0.75}
+  - {at: 46.40, sound: "punch_head", take: 2, level: 0.55}
+  - {at: 47.55, sound: "punch_head", take: 1, level: 0.60}
+  - {at: 45.35, sound: "crowd_roar", take: 1, until: 48.8, level: 0.34}
+  - {at: 50.45, sound: "punch_head", take: 3, level: 0.45}
+  - {at: 50.55, sound: "crowd_swell", take: 1, until: 53.4, level: 0.26}
+  # A hundred, round by round
+  - {at: 53.3, sound: "empty_room", take: 2, until: 74.4, level: 0.18}
+  - {at: 54.9, sound: "time_starts", take: 1, level: 0.25}
+  - {at: 66.6, sound: "time_starts", take: 2, level: 0.28}
+  - {at: 71.4, sound: "rewind", take: 2, level: 0.25}
+  - {at: 73.0, sound: "heartbeat", take: 1, until: 74.4, level: 0.45}
+
+real_fight:
+  opponent: "Juan Manuel Márquez"
+  date_label: "May 8, 2004"
+  round: 1
+  later: "Twelve rounds"
+  quote: "I attacked him before he could get set and stayed away from his left hand."
+  quoted: "Juan Manuel Márquez"
+  cards: ["115-110", "113-113", "110-115"]
+  cards_ref: "https://www.espn.com/blog/boxing/post/_/id/1638/pacquiao-marquez-i-behind-the-numbers"
+  verdict: "A split draw"
+  won_by: "draw"
+  note: "One judge admitted scoring round one wrongly. Scored correctly, Pacquiao wins."

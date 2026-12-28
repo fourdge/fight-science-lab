@@ -1,0 +1,2781 @@
+{
+  "metadata": {
+    "engine_version": "0.6.1",
+    "matchup_id": "pacquiao-mayweather",
+    "config_hash": "30f4b9a43d88",
+    "seed": 42,
+    "fights": 40000
+  },
+  "overall": {
+    "fights": 40000,
+    "a_win_pct": 43.7,
+    "a_stoppage_pct": 9.1,
+    "a_decision_pct": 34.6,
+    "draw_pct": 1.8,
+    "b_win_pct": 54.6,
+    "distance_pct": 81.2,
+    "decided_by_two_rounds_or_less_pct": 9.6,
+    "b_hurt_at_least_once_pct": 54.4,
+    "a_hurt_at_least_once_pct": 54.0
+  },
+  "measured": {
+    "a": {
+      "thrown_a_round": 63.4,
+      "hit_pct": 25.6
+    },
+    "b": {
+      "thrown_a_round": 42.7,
+      "hit_pct": 17.9
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "a_wins_round_pct": 49.5,
+      "b_wins_round_pct": 48.6,
+      "a_ahead_pct": 49.5,
+      "level_pct": 2.0,
+      "b_ahead_pct": 48.6
+    },
+    {
+      "round": 2,
+      "a_wins_round_pct": 45.8,
+      "b_wins_round_pct": 52.4,
+      "a_ahead_pct": 39.5,
+      "level_pct": 18.3,
+      "b_ahead_pct": 42.2
+    },
+    {
+      "round": 3,
+      "a_wins_round_pct": 43.9,
+      "b_wins_round_pct": 54.2,
+      "a_ahead_pct": 46.3,
+      "level_pct": 1.7,
+      "b_ahead_pct": 52.0
+    },
+    {
+      "round": 4,
+      "a_wins_round_pct": 42.9,
+      "b_wins_round_pct": 55.3,
+      "a_ahead_pct": 41.6,
+      "level_pct": 9.0,
+      "b_ahead_pct": 49.4
+    },
+    {
+      "round": 5,
+      "a_wins_round_pct": 42.6,
+      "b_wins_round_pct": 55.6,
+      "a_ahead_pct": 44.5,
+      "level_pct": 1.6,
+      "b_ahead_pct": 53.9
+    },
+    {
+      "round": 6,
+      "a_wins_round_pct": 42.5,
+      "b_wins_round_pct": 55.7,
+      "a_ahead_pct": 41.9,
+      "level_pct": 5.7,
+      "b_ahead_pct": 52.4
+    },
+    {
+      "round": 7,
+      "a_wins_round_pct": 42.3,
+      "b_wins_round_pct": 55.9,
+      "a_ahead_pct": 43.6,
+      "level_pct": 1.4,
+      "b_ahead_pct": 55.0
+    },
+    {
+      "round": 8,
+      "a_wins_round_pct": 42.9,
+      "b_wins_round_pct": 55.4,
+      "a_ahead_pct": 42.0,
+      "level_pct": 4.2,
+      "b_ahead_pct": 53.8
+    },
+    {
+      "round": 9,
+      "a_wins_round_pct": 42.8,
+      "b_wins_round_pct": 55.3,
+      "a_ahead_pct": 43.3,
+      "level_pct": 1.2,
+      "b_ahead_pct": 55.5
+    },
+    {
+      "round": 10,
+      "a_wins_round_pct": 42.7,
+      "b_wins_round_pct": 55.5,
+      "a_ahead_pct": 42.2,
+      "level_pct": 3.2,
+      "b_ahead_pct": 54.6
+    },
+    {
+      "round": 11,
+      "a_wins_round_pct": 42.9,
+      "b_wins_round_pct": 55.3,
+      "a_ahead_pct": 43.1,
+      "level_pct": 1.2,
+      "b_ahead_pct": 55.8
+    },
+    {
+      "round": 12,
+      "a_wins_round_pct": 43.0,
+      "b_wins_round_pct": 55.2,
+      "a_ahead_pct": 42.3,
+      "level_pct": 2.5,
+      "b_ahead_pct": 55.2
+    }
+  ],
+  "late_fade": {
+    "a": {
+      "usual": 0.9,
+      "here": 0.92
+    },
+    "b": {
+      "usual": 0.98,
+      "here": 0.91
+    }
+  },
+  "mirror": {
+    "round_one_of_100": {
+      "a_win": 49,
+      "draw": 2,
+      "b_win": 49
+    },
+    "if_ordinary_of_100": {
+      "a_win": 43,
+      "draw": 2,
+      "b_win": 55
+    },
+    "fight_if_ordinary_of_100": {
+      "a_win": 37,
+      "a_decision": 30,
+      "a_stoppage": 7,
+      "draw": 2,
+      "b_win": 61
+    },
+    "if_our_guess_is_off": [
+      {
+        "opening": 0.5,
+        "a_win": 44,
+        "if_ordinary": 43
+      },
+      {
+        "opening": 1.5,
+        "a_win": 55,
+        "if_ordinary": 43
+      }
+    ],
+    "if_a_is_as_open_as_b": {
+      "a_win": 49,
+      "if_ordinary": 50
+    }
+  },
+  "reading": {
+    "rounds_of_100": [
+      {
+        "a_win": 49,
+        "draw": 2,
+        "b_win": 49
+      },
+      {
+        "a_win": 46,
+        "draw": 2,
+        "b_win": 52
+      },
+      {
+        "a_win": 44,
+        "draw": 2,
+        "b_win": 54
+      }
+    ],
+    "usual_of_100": {
+      "a_win": 44,
+      "a_decision": 35,
+      "a_stoppage": 9,
+      "draw": 2,
+      "b_win": 54
+    },
+    "b_never_learns_of_100": {
+      "a_win": 63,
+      "a_decision": 50,
+      "a_stoppage": 13,
+      "draw": 2,
+      "b_win": 35
+    }
+  },
+  "scare": {
+    "round": 4,
+    "knocked_down_pct": 34.8,
+    "survives_round_pct": 90.1,
+    "if_hurt": {
+      "fights": 38193,
+      "a_win_pct": 52.6,
+      "a_stoppage_pct": 16.8,
+      "a_decision_pct": 35.8,
+      "draw_pct": 1.7,
+      "b_win_pct": 45.7
+    },
+    "if_not": {
+      "fights": 38193,
+      "a_win_pct": 42.7,
+      "a_stoppage_pct": 6.3,
+      "a_decision_pct": 36.4,
+      "draw_pct": 1.9,
+      "b_win_pct": 55.4
+    },
+    "if_hurt_of_100": {
+      "a_win": 52,
+      "a_decision": 35,
+      "a_stoppage": 17,
+      "draw": 2,
+      "b_win": 46
+    },
+    "if_not_of_100": {
+      "a_win": 43,
+      "a_decision": 37,
+      "a_stoppage": 6,
+      "draw": 2,
+      "b_win": 55
+    },
+    "if_he_lasts_of_100": {
+      "a_win": 48,
+      "a_decision": 40,
+      "a_stoppage": 8,
+      "draw": 2,
+      "b_win": 50
+    },
+    "stopped_there_pct": 9.1,
+    "chance_pct": 7.8
+  },
+  "corner": {
+    "after_round": 4,
+    "plans": {
+      "hold": {
+        "of_100": {
+          "a_win": 48,
+          "a_decision": 41,
+          "a_stoppage": 7,
+          "draw": 2,
+          "b_win": 50
+        },
+        "close_range_pct": 12.1,
+        "clinch_pct": 20.8
+      },
+      "fight_back": {
+        "of_100": {
+          "a_win": 50,
+          "a_decision": 40,
+          "a_stoppage": 10,
+          "draw": 2,
+          "b_win": 48
+        },
+        "close_range_pct": 24.0,
+        "clinch_pct": 14.0
+      },
+      "hands_high": {
+        "of_100": {
+          "a_win": 43,
+          "a_decision": 36,
+          "a_stoppage": 7,
+          "draw": 2,
+          "b_win": 55
+        },
+        "close_range_pct": 13.6,
+        "clinch_pct": 14.5
+      }
+    },
+    "if_our_guess_is_off": [
+      {
+        "opening": 0.5,
+        "b_win": {
+          "hold": 56,
+          "fight_back": 54,
+          "hands_high": 57
+        }
+      },
+      {
+        "opening": 1.5,
+        "b_win": {
+          "hold": 45,
+          "fight_back": 43,
+          "hands_high": 53
+        }
+      }
+    ]
+  },
+  "bill": {
+    "a": {
+      "body_shots_usual": 30,
+      "body_shots_here": 32,
+      "pace_usual": [
+        67.7,
+        66.2,
+        65.2,
+        63.7,
+        63.0,
+        61.9,
+        60.9,
+        60.0,
+        58.9,
+        57.6,
+        56.7,
+        56.0
+      ],
+      "pace_here": [
+        56.5,
+        55.9,
+        55.9,
+        55.4,
+        55.1,
+        54.3,
+        53.7,
+        53.1,
+        52.4,
+        51.4,
+        50.8,
+        50.3
+      ],
+      "late_drop_usual": 8,
+      "late_drop_here": 5
+    },
+    "b": {
+      "body_shots_usual": 21,
+      "body_shots_here": 36,
+      "pace_usual": [
+        43.3,
+        43.0,
+        42.7,
+        42.3,
+        42.4,
+        42.2,
+        42.1,
+        41.8,
+        41.6,
+        41.2,
+        41.2,
+        41.2
+      ],
+      "pace_here": [
+        39.8,
+        39.4,
+        39.2,
+        38.8,
+        38.4,
+        37.9,
+        37.5,
+        37.0,
+        36.5,
+        35.8,
+        35.6,
+        35.4
+      ],
+      "late_drop_usual": 2,
+      "late_drop_here": 3,
+      "late_pace_if_usual_body_shots": 0.99
+    },
+    "if_our_guess_is_off": [
+      {
+        "cost": 0.5,
+        "b_body_shots": 35.6,
+        "b_late_pace": 0.947
+      },
+      {
+        "cost": 1.5,
+        "b_body_shots": 35.5,
+        "b_late_pace": 0.88
+      }
+    ]
+  },
+  "ahead_of_100": [
+    {
+      "round": 1,
+      "a_win": 50,
+      "draw": 2,
+      "b_win": 48
+    },
+    {
+      "round": 2,
+      "a_win": 40,
+      "draw": 18,
+      "b_win": 42
+    },
+    {
+      "round": 3,
+      "a_win": 46,
+      "draw": 2,
+      "b_win": 52
+    },
+    {
+      "round": 4,
+      "a_win": 42,
+      "draw": 9,
+      "b_win": 49
+    },
+    {
+      "round": 5,
+      "a_win": 44,
+      "draw": 2,
+      "b_win": 54
+    },
+    {
+      "round": 6,
+      "a_win": 42,
+      "draw": 6,
+      "b_win": 52
+    },
+    {
+      "round": 7,
+      "a_win": 44,
+      "draw": 1,
+      "b_win": 55
+    },
+    {
+      "round": 8,
+      "a_win": 42,
+      "draw": 4,
+      "b_win": 54
+    },
+    {
+      "round": 9,
+      "a_win": 43,
+      "draw": 1,
+      "b_win": 56
+    },
+    {
+      "round": 10,
+      "a_win": 42,
+      "draw": 3,
+      "b_win": 55
+    },
+    {
+      "round": 11,
+      "a_win": 43,
+      "draw": 1,
+      "b_win": 56
+    },
+    {
+      "round": 12,
+      "a_win": 42,
+      "draw": 3,
+      "b_win": 55
+    }
+  ],
+  "scare_by_round": [
+    {
+      "round": 1,
+      "if_hurt_of_100": {
+        "a_win": 52,
+        "a_decision": 35,
+        "a_stoppage": 17,
+        "draw": 2,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 35,
+        "a_stoppage": 8,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 9.4
+    },
+    {
+      "round": 2,
+      "if_hurt_of_100": {
+        "a_win": 52,
+        "a_decision": 35,
+        "a_stoppage": 17,
+        "draw": 2,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 35,
+        "a_stoppage": 8,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 8.5
+    },
+    {
+      "round": 3,
+      "if_hurt_of_100": {
+        "a_win": 53,
+        "a_decision": 36,
+        "a_stoppage": 17,
+        "draw": 1,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 36,
+        "a_stoppage": 7,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 8.0
+    },
+    {
+      "round": 4,
+      "if_hurt_of_100": {
+        "a_win": 52,
+        "a_decision": 35,
+        "a_stoppage": 17,
+        "draw": 2,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 37,
+        "a_stoppage": 6,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 7.8
+    },
+    {
+      "round": 5,
+      "if_hurt_of_100": {
+        "a_win": 53,
+        "a_decision": 36,
+        "a_stoppage": 17,
+        "draw": 2,
+        "b_win": 45
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 37,
+        "a_stoppage": 6,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 7.3
+    },
+    {
+      "round": 6,
+      "if_hurt_of_100": {
+        "a_win": 53,
+        "a_decision": 37,
+        "a_stoppage": 16,
+        "draw": 2,
+        "b_win": 45
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 38,
+        "a_stoppage": 5,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 7.0
+    },
+    {
+      "round": 7,
+      "if_hurt_of_100": {
+        "a_win": 53,
+        "a_decision": 37,
+        "a_stoppage": 16,
+        "draw": 2,
+        "b_win": 45
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 39,
+        "a_stoppage": 4,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 6.7
+    },
+    {
+      "round": 8,
+      "if_hurt_of_100": {
+        "a_win": 52,
+        "a_decision": 37,
+        "a_stoppage": 15,
+        "draw": 2,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 39,
+        "a_stoppage": 4,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 6.8
+    },
+    {
+      "round": 9,
+      "if_hurt_of_100": {
+        "a_win": 52,
+        "a_decision": 38,
+        "a_stoppage": 14,
+        "draw": 2,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 40,
+        "a_stoppage": 3,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 6.5
+    },
+    {
+      "round": 10,
+      "if_hurt_of_100": {
+        "a_win": 52,
+        "a_decision": 38,
+        "a_stoppage": 14,
+        "draw": 2,
+        "b_win": 46
+      },
+      "if_not_of_100": {
+        "a_win": 43,
+        "a_decision": 41,
+        "a_stoppage": 2,
+        "draw": 2,
+        "b_win": 55
+      },
+      "chance_pct": 6.4
+    },
+    {
+      "round": 11,
+      "if_hurt_of_100": {
+        "a_win": 51,
+        "a_decision": 38,
+        "a_stoppage": 13,
+        "draw": 2,
+        "b_win": 47
+      },
+      "if_not_of_100": {
+        "a_win": 42,
+        "a_decision": 41,
+        "a_stoppage": 1,
+        "draw": 2,
+        "b_win": 56
+      },
+      "chance_pct": 6.3
+    },
+    {
+      "round": 12,
+      "if_hurt_of_100": {
+        "a_win": 50,
+        "a_decision": 38,
+        "a_stoppage": 12,
+        "draw": 2,
+        "b_win": 48
+      },
+      "if_not_of_100": {
+        "a_win": 42,
+        "a_decision": 42,
+        "a_stoppage": 0,
+        "draw": 2,
+        "b_win": 56
+      },
+      "chance_pct": 6.4
+    }
+  ],
+  "guard": {
+    "low_all_night_of_100": {
+      "a_win": 53,
+      "a_decision": 41,
+      "a_stoppage": 12,
+      "draw": 2,
+      "b_win": 45
+    },
+    "high_all_night_of_100": {
+      "a_win": 36,
+      "a_decision": 29,
+      "a_stoppage": 7,
+      "draw": 2,
+      "b_win": 62
+    }
+  },
+  "tape": {
+    "frames": 240,
+    "rounds": [
+      {
+        "round": 1,
+        "high": 3,
+        "middle": 6,
+        "low": 2,
+        "unclear": 9
+      },
+      {
+        "round": 2,
+        "high": 2,
+        "middle": 8,
+        "low": 3,
+        "unclear": 7
+      },
+      {
+        "round": 3,
+        "high": 4,
+        "middle": 6,
+        "low": 4,
+        "unclear": 6
+      },
+      {
+        "round": 4,
+        "high": 5,
+        "middle": 5,
+        "low": 2,
+        "unclear": 8
+      },
+      {
+        "round": 5,
+        "high": 1,
+        "middle": 6,
+        "low": 2,
+        "unclear": 11
+      },
+      {
+        "round": 6,
+        "high": 9,
+        "middle": 3,
+        "low": 2,
+        "unclear": 6
+      },
+      {
+        "round": 7,
+        "high": 2,
+        "middle": 6,
+        "low": 3,
+        "unclear": 9
+      },
+      {
+        "round": 8,
+        "high": 1,
+        "middle": 3,
+        "low": 3,
+        "unclear": 13
+      },
+      {
+        "round": 9,
+        "high": 1,
+        "middle": 4,
+        "low": 2,
+        "unclear": 13
+      },
+      {
+        "round": 10,
+        "high": 4,
+        "middle": 2,
+        "low": 3,
+        "unclear": 11
+      },
+      {
+        "round": 11,
+        "high": 2,
+        "middle": 3,
+        "low": 3,
+        "unclear": 12
+      },
+      {
+        "round": 12,
+        "high": 2,
+        "middle": 4,
+        "low": 3,
+        "unclear": 11
+      }
+    ],
+    "high_of_100": {
+      "first_count": {
+        "early": 28,
+        "late": 30
+      },
+      "second_count": {
+        "early": 42,
+        "late": 35
+      }
+    },
+    "counts_agree_of_100": 86
+  },
+  "solving": {
+    "rounds_late": 4,
+    "on_time": {
+      "fights": 40000,
+      "a_win_pct": 43.7,
+      "a_stoppage_pct": 9.1,
+      "a_decision_pct": 34.6,
+      "draw_pct": 1.8,
+      "b_win_pct": 54.6
+    },
+    "late": {
+      "fights": 40000,
+      "a_win_pct": 53.4,
+      "a_stoppage_pct": 11.1,
+      "a_decision_pct": 42.3,
+      "draw_pct": 1.9,
+      "b_win_pct": 44.7
+    },
+    "his_wins_run_late": {
+      "fights": 21822,
+      "a_win_pct": 15.0,
+      "a_stoppage_pct": 1.6,
+      "a_decision_pct": 13.4,
+      "draw_pct": 3.3,
+      "b_win_pct": 81.6
+    },
+    "his_wins_run_late_of_100": {
+      "a_win": 15,
+      "a_decision": 13,
+      "a_stoppage": 2,
+      "draw": 3,
+      "b_win": 82
+    },
+    "late_helped_him_pct": 0.2,
+    "by_rounds_late": [
+      {
+        "rounds": 0,
+        "a_win": 44,
+        "a_decision": 35,
+        "a_stoppage": 9,
+        "draw": 2,
+        "b_win": 54
+      },
+      {
+        "rounds": 1,
+        "a_win": 46,
+        "a_decision": 36,
+        "a_stoppage": 10,
+        "draw": 2,
+        "b_win": 52
+      },
+      {
+        "rounds": 2,
+        "a_win": 49,
+        "a_decision": 39,
+        "a_stoppage": 10,
+        "draw": 2,
+        "b_win": 49
+      },
+      {
+        "rounds": 3,
+        "a_win": 51,
+        "a_decision": 40,
+        "a_stoppage": 11,
+        "draw": 2,
+        "b_win": 47
+      },
+      {
+        "rounds": 4,
+        "a_win": 53,
+        "a_decision": 42,
+        "a_stoppage": 11,
+        "draw": 2,
+        "b_win": 45
+      },
+      {
+        "rounds": 5,
+        "a_win": 55,
+        "a_decision": 44,
+        "a_stoppage": 11,
+        "draw": 2,
+        "b_win": 43
+      },
+      {
+        "rounds": 6,
+        "a_win": 57,
+        "a_decision": 45,
+        "a_stoppage": 12,
+        "draw": 2,
+        "b_win": 41
+      }
+    ],
+    "a_gains_each_round": [
+      2.5,
+      2.6,
+      2.3,
+      2.3,
+      2.1,
+      1.8
+    ],
+    "a_draws_level_at": 2,
+    "a_is_favourite_from": 3
+  },
+  "nights": {
+    "rematch": {
+      "man": "maidana",
+      "other": "mayweather",
+      "nights": [
+        {
+          "bout_id": "mayweather_vs_maidana_1_2014",
+          "date": "2014-05-03",
+          "thrown": 858,
+          "landed": 221,
+          "other_landed": 230
+        },
+        {
+          "bout_id": "mayweather_vs_maidana_2_2014",
+          "date": "2014-09-13",
+          "thrown": 572,
+          "landed": 128,
+          "other_landed": 166
+        }
+      ]
+    },
+    "his_rates_come_from": {
+      "a": 5,
+      "b": 10
+    },
+    "sized_from_fights": 25,
+    "result_changes_of_100": 44,
+    "result_changes_if_only_ring_luck_of_100": 21
+  },
+  "in_his_head": {
+    "of_100": {
+      "a_win": 65,
+      "a_decision": 55,
+      "a_stoppage": 10,
+      "draw": 2,
+      "b_win": 33
+    },
+    "a_little_off_of_100": {
+      "a_win": 50,
+      "a_decision": 40,
+      "a_stoppage": 10,
+      "draw": 2,
+      "b_win": 48
+    },
+    "one_in_ten_of_100": {
+      "a_win": 80,
+      "a_decision": 70,
+      "a_stoppage": 10,
+      "draw": 1,
+      "b_win": 19
+    },
+    "if_it_was_a_instead_of_100": {
+      "a_win": 24,
+      "a_decision": 18,
+      "a_stoppage": 6,
+      "draw": 1,
+      "b_win": 75
+    },
+    "spreads_below_usual": 0.674,
+    "b_throws_less_pct": 14.9,
+    "b_lands_of_100": {
+      "usual": 42.4,
+      "here": 36.2
+    },
+    "a_little_off_pct": 3
+  },
+  "twins": {
+    "rule": "The rounds the film is written to: Slot A leads by one after nine and Slot B takes the last three. Run again with Slot B solving him later, only rounds five and six change, and Slot A wins. Slot B is hurt in round four, the only time either man is hurt. Nobody goes down, and both go to the cards. Both times all three judges have Slot A ahead after nine, and Slot B only just outlands him in round nine. Of those, the fight where the three judges' cards are nearest the rounds shown. Chosen because being late decides it; see `solving` for how often it does.",
+    "fights_searched": 40000000,
+    "fits_the_rule": 1,
+    "on_time": {
+      "fight_number": 27513375,
+      "winner": "b",
+      "cards_a_b": [
+        [
+          113,
+          115
+        ],
+        [
+          113,
+          115
+        ],
+        [
+          114,
+          114
+        ]
+      ],
+      "cards_after_nine": [
+        [
+          86,
+          85
+        ],
+        [
+          86,
+          85
+        ],
+        [
+          87,
+          84
+        ]
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "won_by": "a",
+          "a_landed": 11.3,
+          "a_thrown": 57.1,
+          "b_landed": 10.1,
+          "b_thrown": 34.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.5,
+          "clinch_share": 0.3
+        },
+        {
+          "round": 2,
+          "won_by": "b",
+          "a_landed": 9.9,
+          "a_thrown": 49.5,
+          "b_landed": 13.2,
+          "b_thrown": 33.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.1
+        },
+        {
+          "round": 3,
+          "won_by": "a",
+          "a_landed": 15.1,
+          "a_thrown": 70.1,
+          "b_landed": 11.0,
+          "b_thrown": 38.2,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.5,
+          "clinch_share": 0.0
+        },
+        {
+          "round": 4,
+          "won_by": "a",
+          "a_landed": 11.7,
+          "a_thrown": 56.3,
+          "b_landed": 13.2,
+          "b_thrown": 36.0,
+          "a_hurt": false,
+          "b_hurt": true,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.2,
+          "clinch_share": 0.1
+        },
+        {
+          "round": 5,
+          "won_by": "b",
+          "a_landed": 9.0,
+          "a_thrown": 49.7,
+          "b_landed": 11.9,
+          "b_thrown": 35.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.1
+        },
+        {
+          "round": 6,
+          "won_by": "b",
+          "a_landed": 7.5,
+          "a_thrown": 47.0,
+          "b_landed": 11.3,
+          "b_thrown": 34.6,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 7,
+          "won_by": "a",
+          "a_landed": 10.4,
+          "a_thrown": 55.8,
+          "b_landed": 10.5,
+          "b_thrown": 33.9,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.3,
+          "clinch_share": 0.3
+        },
+        {
+          "round": 8,
+          "won_by": "a",
+          "a_landed": 10.6,
+          "a_thrown": 52.2,
+          "b_landed": 9.7,
+          "b_thrown": 30.7,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.0,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 9,
+          "won_by": "b",
+          "a_landed": 11.3,
+          "a_thrown": 55.8,
+          "b_landed": 13.2,
+          "b_thrown": 38.1,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 10,
+          "won_by": "b",
+          "a_landed": 7.6,
+          "a_thrown": 47.4,
+          "b_landed": 9.6,
+          "b_thrown": 32.5,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 11,
+          "won_by": "b",
+          "a_landed": 10.6,
+          "a_thrown": 54.7,
+          "b_landed": 15.6,
+          "b_thrown": 38.3,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.0
+        },
+        {
+          "round": 12,
+          "won_by": "b",
+          "a_landed": 10.9,
+          "a_thrown": 54.3,
+          "b_landed": 11.6,
+          "b_thrown": 32.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.3
+        }
+      ]
+    },
+    "late": {
+      "fight_number": 27513375,
+      "winner": "a",
+      "cards_a_b": [
+        [
+          115,
+          113
+        ],
+        [
+          116,
+          112
+        ],
+        [
+          114,
+          114
+        ]
+      ],
+      "cards_after_nine": [
+        [
+          88,
+          83
+        ],
+        [
+          88,
+          83
+        ],
+        [
+          87,
+          84
+        ]
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "won_by": "a",
+          "a_landed": 11.3,
+          "a_thrown": 57.1,
+          "b_landed": 10.1,
+          "b_thrown": 34.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.5,
+          "clinch_share": 0.3
+        },
+        {
+          "round": 2,
+          "won_by": "b",
+          "a_landed": 10.6,
+          "a_thrown": 49.5,
+          "b_landed": 12.6,
+          "b_thrown": 33.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.1
+        },
+        {
+          "round": 3,
+          "won_by": "a",
+          "a_landed": 16.7,
+          "a_thrown": 70.2,
+          "b_landed": 9.9,
+          "b_thrown": 38.1,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.5,
+          "clinch_share": 0.0
+        },
+        {
+          "round": 4,
+          "won_by": "a",
+          "a_landed": 13.7,
+          "a_thrown": 57.8,
+          "b_landed": 11.9,
+          "b_thrown": 36.7,
+          "a_hurt": false,
+          "b_hurt": true,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.2,
+          "clinch_share": 0.1
+        },
+        {
+          "round": 5,
+          "won_by": "a",
+          "a_landed": 10.6,
+          "a_thrown": 49.9,
+          "b_landed": 10.5,
+          "b_thrown": 35.4,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.1
+        },
+        {
+          "round": 6,
+          "won_by": "a",
+          "a_landed": 8.5,
+          "a_thrown": 45.8,
+          "b_landed": 10.3,
+          "b_thrown": 35.5,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 7,
+          "won_by": "a",
+          "a_landed": 11.5,
+          "a_thrown": 54.8,
+          "b_landed": 9.8,
+          "b_thrown": 34.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.3,
+          "clinch_share": 0.3
+        },
+        {
+          "round": 8,
+          "won_by": "a",
+          "a_landed": 12.1,
+          "a_thrown": 53.5,
+          "b_landed": 9.5,
+          "b_thrown": 32.7,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 9,
+          "won_by": "b",
+          "a_landed": 12.0,
+          "a_thrown": 55.6,
+          "b_landed": 12.5,
+          "b_thrown": 37.8,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 10,
+          "won_by": "b",
+          "a_landed": 7.9,
+          "a_thrown": 46.5,
+          "b_landed": 9.1,
+          "b_thrown": 33.0,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.2
+        },
+        {
+          "round": 11,
+          "won_by": "b",
+          "a_landed": 11.2,
+          "a_thrown": 53.2,
+          "b_landed": 15.1,
+          "b_thrown": 39.4,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.0
+        },
+        {
+          "round": 12,
+          "won_by": "b",
+          "a_landed": 11.4,
+          "a_thrown": 52.2,
+          "b_landed": 11.2,
+          "b_thrown": 34.2,
+          "a_hurt": false,
+          "b_hurt": false,
+          "a_down": 0,
+          "b_down": 0,
+          "pocket_share": 0.1,
+          "clinch_share": 0.3
+        }
+      ]
+    }
+  },
+  "how_sure": {
+    "worlds": 200,
+    "assumed_errors": "punch and knockdown rates and stoppage settings from what the real fights allow, body-shot share, late pace and power accuracy 10%, traits 0.08 (one standard deviation), levers from their stated ranges, guards, stances and the cost of a body shot 50% (8 in 10)",
+    "a_win_pct_p10_p50_p90": [
+      25.1,
+      45.1,
+      63.8
+    ],
+    "a_wins_more_than_b_pct": 40.5,
+    "a_win_pct_p10_p50_p90_if_only": {
+      "punch_stats": [
+        26.4,
+        42.1,
+        58.0
+      ],
+      "knockdowns": [
+        39.0,
+        41.9,
+        45.9
+      ],
+      "traits": [
+        39.7,
+        41.7,
+        43.9
+      ],
+      "theories": [
+        39.8,
+        42.1,
+        44.5
+      ],
+      "stoppages": [
+        41.1,
+        41.6,
+        42.9
+      ],
+      "guards": [
+        35.1,
+        41.1,
+        49.5
+      ],
+      "body_shots": [
+        40.2,
+        41.4,
+        43.1
+      ]
+    },
+    "each_world": [
+      {
+        "a_win_pct": 49.1,
+        "b_win_pct": 49.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 59.9,
+        "b_win_pct": 39.0,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 36.1,
+        "b_win_pct": 62.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 59.1,
+        "b_win_pct": 40.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 52.0,
+        "b_win_pct": 46.7,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 52.2,
+        "b_win_pct": 46.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 35.5,
+        "b_win_pct": 62.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 56.5,
+        "b_win_pct": 42.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.7,
+        "b_win_pct": 67.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 52.3,
+        "b_win_pct": 45.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.8,
+        "b_win_pct": 50.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 38.7,
+        "b_win_pct": 59.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 15.6,
+        "b_win_pct": 82.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 69.9,
+        "b_win_pct": 28.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.9,
+        "b_win_pct": 67.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 41.9,
+        "b_win_pct": 56.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 35.4,
+        "b_win_pct": 61.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 44.7,
+        "b_win_pct": 52.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 31.6,
+        "b_win_pct": 66.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.3,
+        "b_win_pct": 45.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 48.7,
+        "b_win_pct": 50.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.1,
+        "b_win_pct": 67.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 58.7,
+        "b_win_pct": 39.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 38.1,
+        "b_win_pct": 59.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 46.5,
+        "b_win_pct": 51.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 43.7,
+        "b_win_pct": 54.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 67.4,
+        "b_win_pct": 31.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 17.7,
+        "b_win_pct": 81.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 36.0,
+        "b_win_pct": 62.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 49.5,
+        "b_win_pct": 48.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 60.2,
+        "b_win_pct": 38.9,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.2,
+        "b_win_pct": 67.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 80.3,
+        "b_win_pct": 18.9,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 12.9,
+        "b_win_pct": 86.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 35.8,
+        "b_win_pct": 61.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 53.1,
+        "b_win_pct": 45.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 31.4,
+        "b_win_pct": 67.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 56.7,
+        "b_win_pct": 41.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 23.4,
+        "b_win_pct": 74.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 58.9,
+        "b_win_pct": 40.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 33.7,
+        "b_win_pct": 63.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 46.2,
+        "b_win_pct": 51.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 58.9,
+        "b_win_pct": 39.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 28.6,
+        "b_win_pct": 69.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 44.1,
+        "b_win_pct": 52.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 42.0,
+        "b_win_pct": 55.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 28.1,
+        "b_win_pct": 69.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 54.6,
+        "b_win_pct": 43.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 49.1,
+        "b_win_pct": 48.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 37.5,
+        "b_win_pct": 59.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 45.6,
+        "b_win_pct": 51.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 34.7,
+        "b_win_pct": 62.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 53.3,
+        "b_win_pct": 46.1,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 28.8,
+        "b_win_pct": 68.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 62.9,
+        "b_win_pct": 36.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 24.9,
+        "b_win_pct": 73.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 70.3,
+        "b_win_pct": 28.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 19.3,
+        "b_win_pct": 79.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 62.3,
+        "b_win_pct": 36.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 22.5,
+        "b_win_pct": 75.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 31.8,
+        "b_win_pct": 65.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 58.1,
+        "b_win_pct": 40.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 65.1,
+        "b_win_pct": 32.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 20.0,
+        "b_win_pct": 78.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 41.1,
+        "b_win_pct": 57.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 54.4,
+        "b_win_pct": 43.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 43.3,
+        "b_win_pct": 55.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 40.5,
+        "b_win_pct": 57.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 54.9,
+        "b_win_pct": 42.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 37.0,
+        "b_win_pct": 60.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.9,
+        "b_win_pct": 45.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 33.5,
+        "b_win_pct": 64.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 35.5,
+        "b_win_pct": 62.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 39.1,
+        "b_win_pct": 59.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 64.1,
+        "b_win_pct": 34.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 21.1,
+        "b_win_pct": 77.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 50.3,
+        "b_win_pct": 47.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 36.4,
+        "b_win_pct": 60.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 39.7,
+        "b_win_pct": 58.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 45.7,
+        "b_win_pct": 52.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 53.5,
+        "b_win_pct": 45.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 33.3,
+        "b_win_pct": 64.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 29.4,
+        "b_win_pct": 68.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 77.1,
+        "b_win_pct": 22.5,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 57.5,
+        "b_win_pct": 41.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 27.1,
+        "b_win_pct": 71.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 39.1,
+        "b_win_pct": 60.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 53.8,
+        "b_win_pct": 44.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 44.0,
+        "b_win_pct": 53.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 46.1,
+        "b_win_pct": 52.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 59.5,
+        "b_win_pct": 38.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 27.2,
+        "b_win_pct": 71.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 40.9,
+        "b_win_pct": 57.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 42.8,
+        "b_win_pct": 55.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 62.5,
+        "b_win_pct": 36.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 27.9,
+        "b_win_pct": 70.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 41.1,
+        "b_win_pct": 55.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.4,
+        "b_win_pct": 47.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 46.1,
+        "b_win_pct": 52.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 41.5,
+        "b_win_pct": 56.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 55.2,
+        "b_win_pct": 43.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 33.2,
+        "b_win_pct": 65.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 66.8,
+        "b_win_pct": 31.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 19.9,
+        "b_win_pct": 78.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 25.3,
+        "b_win_pct": 73.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 74.5,
+        "b_win_pct": 23.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 44.4,
+        "b_win_pct": 53.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 43.5,
+        "b_win_pct": 54.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 24.0,
+        "b_win_pct": 74.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 62.1,
+        "b_win_pct": 36.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 42.1,
+        "b_win_pct": 56.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.0,
+        "b_win_pct": 51.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 28.9,
+        "b_win_pct": 70.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 61.8,
+        "b_win_pct": 36.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 62.9,
+        "b_win_pct": 35.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 25.5,
+        "b_win_pct": 73.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.5,
+        "b_win_pct": 46.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 39.2,
+        "b_win_pct": 59.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 66.0,
+        "b_win_pct": 33.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 18.8,
+        "b_win_pct": 79.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 56.9,
+        "b_win_pct": 40.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 45.3,
+        "b_win_pct": 53.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 56.5,
+        "b_win_pct": 41.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 27.8,
+        "b_win_pct": 70.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 21.7,
+        "b_win_pct": 76.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 53.5,
+        "b_win_pct": 43.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 50.0,
+        "b_win_pct": 48.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 34.5,
+        "b_win_pct": 62.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 66.4,
+        "b_win_pct": 32.5,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 37.9,
+        "b_win_pct": 60.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 34.9,
+        "b_win_pct": 63.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 48.0,
+        "b_win_pct": 49.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 35.6,
+        "b_win_pct": 63.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 56.7,
+        "b_win_pct": 40.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 46.9,
+        "b_win_pct": 50.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 34.0,
+        "b_win_pct": 64.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.5,
+        "b_win_pct": 68.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 57.9,
+        "b_win_pct": 40.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 63.7,
+        "b_win_pct": 35.7,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.3,
+        "b_win_pct": 50.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 44.9,
+        "b_win_pct": 53.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.6,
+        "b_win_pct": 47.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.7,
+        "b_win_pct": 50.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.1,
+        "b_win_pct": 46.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 68.2,
+        "b_win_pct": 30.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 29.5,
+        "b_win_pct": 68.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 26.0,
+        "b_win_pct": 72.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 60.0,
+        "b_win_pct": 37.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 21.4,
+        "b_win_pct": 77.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 63.7,
+        "b_win_pct": 35.1,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 68.5,
+        "b_win_pct": 30.6,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 18.5,
+        "b_win_pct": 80.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 64.2,
+        "b_win_pct": 33.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 37.9,
+        "b_win_pct": 61.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 55.3,
+        "b_win_pct": 43.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 35.5,
+        "b_win_pct": 63.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 54.2,
+        "b_win_pct": 44.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 34.1,
+        "b_win_pct": 63.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 60.3,
+        "b_win_pct": 37.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 24.7,
+        "b_win_pct": 73.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 38.3,
+        "b_win_pct": 60.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.9,
+        "b_win_pct": 50.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.2,
+        "b_win_pct": 68.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 60.9,
+        "b_win_pct": 37.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.7,
+        "b_win_pct": 46.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 28.9,
+        "b_win_pct": 69.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 42.7,
+        "b_win_pct": 55.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 45.8,
+        "b_win_pct": 52.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 55.2,
+        "b_win_pct": 42.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 31.0,
+        "b_win_pct": 67.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 27.3,
+        "b_win_pct": 71.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 62.3,
+        "b_win_pct": 36.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 50.9,
+        "b_win_pct": 47.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 51.7,
+        "b_win_pct": 46.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 71.5,
+        "b_win_pct": 27.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 20.9,
+        "b_win_pct": 77.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 54.9,
+        "b_win_pct": 43.4,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 36.0,
+        "b_win_pct": 63.2,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.1,
+        "b_win_pct": 50.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 37.9,
+        "b_win_pct": 59.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 70.3,
+        "b_win_pct": 27.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 30.1,
+        "b_win_pct": 67.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 31.4,
+        "b_win_pct": 67.1,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 57.7,
+        "b_win_pct": 40.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 86.4,
+        "b_win_pct": 12.9,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 11.9,
+        "b_win_pct": 87.8,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 38.7,
+        "b_win_pct": 58.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 69.7,
+        "b_win_pct": 29.3,
+        "goes_the_distance": false,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 50.6,
+        "b_win_pct": 47.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 25.1,
+        "b_win_pct": 73.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 20.9,
+        "b_win_pct": 77.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 66.0,
+        "b_win_pct": 32.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 47.3,
+        "b_win_pct": 50.0,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 38.6,
+        "b_win_pct": 59.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 45.9,
+        "b_win_pct": 52.7,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 50.5,
+        "b_win_pct": 47.3,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 59.7,
+        "b_win_pct": 38.9,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 31.5,
+        "b_win_pct": 66.5,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 25.0,
+        "b_win_pct": 73.6,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      },
+      {
+        "a_win_pct": 69.9,
+        "b_win_pct": 28.2,
+        "goes_the_distance": true,
+        "late_helps_a": true
+      }
+    ],
+    "a_round_one_gain_from_stance_p10_p50_p90": [
+      0.5,
+      5.4,
+      11.7
+    ],
+    "a_win_pct_if_b_never_learns_p10_p50_p90": [
+      43.0,
+      63.4,
+      77.9
+    ],
+    "a_gain_if_b_keeps_hands_low_p10_p50_p90": [
+      2.7,
+      8.3,
+      16.5
+    ],
+    "a_gain_if_b_is_late_p10_p50_p90": [
+      5.5,
+      8.8,
+      10.9
+    ],
+    "result_changes_on_another_night_p10_p50_p90": [
+      31.1,
+      41.9,
+      48.9
+    ],
+    "b_wins_lost_of_100_if_he_is_late_p10_p50_p90": [
+      10.1,
+      16.7,
+      24.6
+    ],
+    "holds_in_pct_of_worlds": {
+      "most_fights_go_the_distance": 93.5,
+      "a_does_better_early_than_late": 67.0,
+      "a_wins_most_early_rounds": 40.5,
+      "a_wins_round_one_more_often_than_not": 45.5,
+      "a_stance_helps_him_in_round_one": 93.0,
+      "a_wins_round_three_less_than_round_one": 88.0,
+      "a_wins_most_fights_if_b_never_learns": 79.5,
+      "b_learning_costs_a_fights": 100.0,
+      "b_wins_most_late_rounds": 66.0,
+      "hands_high_beats_holding_or_fighting_back": 91.5,
+      "a_slows_more_than_usual": 6.0,
+      "b_slows_more_than_usual": 83.5,
+      "b_takes_more_body_shots_than_usual": 100.0,
+      "b_ahead_after_eight_more_often_than_a": 64.0,
+      "a_lead_shrinks_from_round_three_to_eight": 86.5,
+      "hurting_b_in_round_four_helps_a": 100.0,
+      "most_of_that_is_stoppages": 100.0,
+      "b_solving_him_later_helps_a": 100.0,
+      "a_throws_more_than_b": 100.0,
+      "b_is_harder_to_hit_than_a": 100.0
+    }
+  },
+  "final_test": {
+    "status": "FAIL",
+    "run_on": "2026-12-26",
+    "met": {
+      "winners": true,
+      "rounds": true,
+      "landed": true,
+      "thrown": false,
+      "worst_fight": false,
+      "levers": false
+    },
+    "fights": [
+      {
+        "winner": "b",
+        "opponent": "De La Hoya",
+        "year": 2007,
+        "gave_of_100": 89
+      },
+      {
+        "winner": "b",
+        "opponent": "Hatton",
+        "year": 2007,
+        "gave_of_100": 87
+      },
+      {
+        "winner": "a",
+        "opponent": "Clottey",
+        "year": 2010,
+        "gave_of_100": 83
+      },
+      {
+        "winner": "a",
+        "opponent": "Margarito",
+        "year": 2010,
+        "gave_of_100": 80
+      }
+    ],
+    "settings": 7,
+    "round_error": {
+      "ours": 0.314,
+      "without": 0.312
+    }
+  },
+  "facts": {
+    "a_pace": 63,
+    "b_pace": 43,
+    "a_hit": 26,
+    "b_hit": 18,
+    "round_one": 49,
+    "round_two": 46,
+    "round_three": 44,
+    "a_win_fight": 44,
+    "b_win_fight": 54,
+    "a_win_in_his_head": 65,
+    "b_win_in_his_head": 33,
+    "fights": "40 million",
+    "held_out": "four",
+    "worlds": 200,
+    "a_win_low": 25,
+    "a_win_high": 64,
+    "a_win_hands_low": 53,
+    "a_win_hands_high": 36,
+    "a_win_unread": 63,
+    "b_win_hold": 50,
+    "b_win_fight_back": 48,
+    "b_win_hands_high": 55,
+    "b_body_usual": 21,
+    "b_body_here": 36,
+    "b_late_drop": "three",
+    "a_ahead_after_three": 46,
+    "a_ahead_after_eight": 42,
+    "b_ahead_after_eight": 54,
+    "a_landed_round_nine": 11,
+    "b_landed_round_nine": 13,
+    "a_win_unhurt": 43,
+    "a_win_hurt": 52,
+    "a_win_extra": "nine",
+    "a_win_if_he_lasts": 48,
+    "b_win_if_he_lasts": 50,
+    "survives": 90,
+    "rounds_left": 8,
+    "nine_a": "five",
+    "nine_b": "four",
+    "late": "four",
+    "rounds_changed": "two",
+    "early_match": "Six",
+    "wins_kept": 82,
+    "wins_lost": 18,
+    "each_round_late": "two or three",
+    "late_level": "Two",
+    "late_enough": "Three",
+    "runs_a_ahead": 81,
+    "rematch_first": 221,
+    "rematch_second": 128,
+    "other_night": 44,
+    "other_luck": 21,
+    "night_fights": 25,
+    "a_fights": "five",
+    "b_fights": "ten",
+    "tape_frames": 240,
+    "tape_unread": 116,
+    "tape_high_early": 28,
+    "tape_high_late": 30
+  }
+}

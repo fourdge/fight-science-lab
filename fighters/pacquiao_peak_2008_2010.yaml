@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "pacquiao_peak_2008_2010"
+full_name: "Manny Pacquiao"
+short_name: "PACQUIAO"
+era_label: "Peak Pacquiao (2008-2010)"
+era_start_year: 2008
+era_end_year: 2010
+stance: "southpaw"
+default_tactical_mode: "roach_two_handed_southpaw"
+open_stance_switch_mode: null
+tactical_archetype: "Multi-angle kinetic volume & Roach-era two-handed southpaw pressure fighter"
+
+biometrics:
+  height_cm:
+    value: 169.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.philstar.com/sports/2010/07/31/598065/manny-wary-margarito"
+    verification_note: "5-6 1/2 (168.9 cm), July 2010. CBS and the AP print the same that November. Later profiles say 5-5 1/2."
+  reach_cm:
+    value: 170.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.philstar.com/sports/2010/07/31/598065/manny-wary-margarito"
+    verification_note: "Six inches less than Margarito's 73, so 67 in (170.2 cm)."
+  matchup_weight_lb:
+    value: 147.0
+    unit: "lb"
+    evidence_tier: "tier_3_modeled_prior"
+    status: "modeled_prior"
+    provenance_url: null
+    verification_note: "Standardized welterweight championship limit (147 lb)."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 63.4
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  total_connect_pct:
+    value: 36.0
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  power_connect_pct:
+    value: 49.6
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_connect_pct:
+    value: 25.6
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_punches_thrown_per_round:
+    value: 49.0
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  body_shot_share_of_landed:
+    value: 0.24
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder. Two of five fights: 108 of 246 landed on Clottey and 73 of 474 on Margarito, 25% together. See docs/reviews/fighter_stat_sources.md."
+  late_round_output_retention_ratio:
+    value: 0.90
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder, and probably a little low. CompuBox subtotals show no clear fade against Cotto, Clottey or Margarito. See docs/reviews/fighter_stat_sources.md."
+  knockdown_rate_per_12_rounds:
+    value: 1.03
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. Raw average: 5 in 45.3 rounds, 1.32. Likely range 0.56 to 1.88."
+
+tactical_traits:
+  feint_branch_complexity: 5.4
+  perceptual_download_skill: 0.50
+  guard_entropy_filter: 0.44
+  crisis_composure: 0.72
+  durability_index: 1.06
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Bounded tactical profile for Peak 2008-2010 Pacquiao; refine feint count from R1-R4 film audit."

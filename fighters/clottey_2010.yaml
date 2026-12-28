@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "clottey_2010"
+full_name: "Joshua Clottey"
+short_name: "CLOTTEY"
+era_label: "Clottey (2010)"
+era_start_year: 2010
+era_end_year: 2010
+stance: "orthodox"
+default_tactical_mode: "pressure_orthodox"
+open_stance_switch_mode: null
+tactical_archetype: "Held-out opponent of Pacquiao. Style and traits are the same neutral values for all four, frozen in validation.yaml"
+
+biometrics:
+  height_cm:
+    value: 173.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.philstar.com/sports/2010/03/10/556269/clottey-durable-nelson-allotey"
+    verification_note: "5-8 (172.7 cm) in a preview of the March 2010 fight. The same page also says 5-7, about an earlier fight."
+  reach_cm:
+    value: 178.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.philstar.com/sports/2010/03/10/556269/clottey-durable-nelson-allotey"
+    verification_note: "70 in (177.8 cm) in the same preview."
+  matchup_weight_lb:
+    value: 147.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.gmanetwork.com/news/sports/boxing/186031/pacquiao-clottey-bout-all-set-challenger-makes-weight-limit/story/"
+    verification_note: "Weighed in at exactly 147 lb for the March 2010 fight."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 47.7
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  total_connect_pct:
+    value: 31.7
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  power_connect_pct:
+    value: 39.7
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  opponent_connect_pct:
+    value: 25.8
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  opponent_punches_thrown_per_round:
+    value: 64.0
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight."
+  body_shot_share_of_landed:
+    value: 0.21
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "The average man's value, used for all four held-out opponents. Placeholder: we found no body-shot count for his earlier fights."
+  late_round_output_retention_ratio:
+    value: 0.86
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "The average man's value, used for all four held-out opponents. Placeholder: it needs round-by-round counts."
+  knockdown_rate_per_12_rounds:
+    value: 0.38
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. It includes the held-out fight; the held-out test fits it again without that fight. Raw average of his earlier window: 0 in 20.4 rounds, 0.00. Likely range 0.18 to 0.79."
+
+tactical_traits:
+  feint_branch_complexity: 3.5
+  perceptual_download_skill: 0.54
+  guard_entropy_filter: 0.53
+  crisis_composure: 0.71
+  durability_index: 1.02
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Frozen by holdout_opponent_policy in validation.yaml: the mean of the seven earlier fighter files. Do not tune."

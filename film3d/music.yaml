@@ -1,0 +1,40 @@
+# The music in the 3D film: what it is, where it came from, and the words its licence asks us to print.
+# The files are film3d/music/<id>.mp3 and never go in Git: the composer lets anyone use the music inside a film, and asks
+# that it isn't handed out on its own. To get them back, download each `file` and save it under its id.
+#
+# Rules. Every piece used in a scene is credited in the YouTube description before the film is uploaded: the music is
+# registered with YouTube, which reads the description and leaves a credited film alone. `make launch` writes the credits.
+# Which stretch of a piece plays, and when, is `music` in each scene file.
+licence: "https://creativecommons.org/licenses/by/4.0/"
+terms: "https://www.scottbuckley.com.au/library/using-this-music/"
+read_on: "2026-12-28"
+tracks:
+  - id: "adrift"
+    title: "Adrift Among Infinite Stars"
+    by: "Scott Buckley"
+    credit: "'Adrift Among Infinite Stars' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+    file: "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/02/AdriftAmongInfiniteStars.mp3"
+    sha256: "e26744726c5677f915d91e7d0784767a293f76ecd2ad7d4db3118c076aa12a28"
+    seconds: 405.2
+  - id: "intervention"
+    title: "Intervention"
+    version: "No Melody Alt Mix"
+    by: "Scott Buckley"
+    credit: "'Intervention' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+    file: "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/01/sb_intervention_nomelody.mp3"
+    sha256: "decafaf069940c9e0038c54d707a7dd27903ec91e661c1b46dbbb705c44e934c"
+    seconds: 258.4
+  - id: "omega"
+    title: "Omega"
+    by: "Scott Buckley"
+    credit: "'Omega' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+    file: "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/08/sb_omega.mp3"
+    sha256: "ec56d1dd6c9a7a4610b4d2c62babdc8b4056de28f0d00e8a5fd5266088dab9db"
+    seconds: 245.2
+  - id: "simulacra"
+    title: "Simulacra"
+    by: "Scott Buckley"
+    credit: "'Simulacra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+    file: "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/03/Simulacra.mp3"
+    sha256: "f65439c7685594e63a9e1d586dc9487b5ac231b3e210e0f5c39c7ee7ddd1a794"
+    seconds: 234.3

@@ -1,0 +1,41 @@
+name: Challenge Shared Lever (SHELF P10/P50/P90 PR)
+description: Propose a SHELF [p10, p50, p90] update to one of the 7 shared levers in matchups/<slug>/parameters.yaml
+title: "[SHELF Lever]: "
+labels: ["parameter-challenge", "shelf-prior", "needs-simulation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fight Science Lab enforces a **SHELF `[p10, p50, p90]` quantile protocol** across **at most 7 shared independent levers** (never fighter-specific buffs).
+        The engine samples `p10` and `p90` as true 10th/90th quantiles of a split-normal distribution clipped to `[domain_min, domain_max]`.
+        Every PR must pass all override-free historical backtests (`make backtest`).
+  - type: input
+    id: lever_id
+    attributes:
+      label: Shared Lever ID
+      description: Exact lever key in matchups/<slug>/parameters.yaml (e.g. adaptation_learning_slope)
+      placeholder: adaptation_learning_slope
+    validations:
+      required: true
+  - type: input
+    id: shelf_quantiles
+    attributes:
+      label: Proposed SHELF [p10, p50, p90] Quantiles
+      description: Provide true 10th percentile (p10), median (p50), and 90th percentile (p90) inside [domain_min, domain_max]
+      placeholder: "p10: 0.18, p50: 0.34, p90: 0.52"
+    validations:
+      required: true
+  - type: textarea
+    id: primary_evidence
+    attributes:
+      label: Tier 1 / Tier 2 Primary Evidence (DOIs, CompuBox, Film, or Editorial URLs)
+      description: Cite verifiable https:// DOIs or primary records. Zero fabricated DOIs or unsourced stats.
+    validations:
+      required: true
+  - type: textarea
+    id: backtest_and_ablation_impact
+    attributes:
+      label: Expected 4-Zone, Backtest & Ablation Impact
+      description: How do the 4 override-free historical backtests and the leave-one-out ablation report respond?
+    validations:
+      required: true

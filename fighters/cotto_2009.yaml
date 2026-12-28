@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "cotto_2009"
+full_name: "Miguel Cotto"
+short_name: "COTTO"
+era_label: "Cotto (2009)"
+era_start_year: 2009
+era_end_year: 2009
+stance: "orthodox"
+default_tactical_mode: "pressure_orthodox"
+open_stance_switch_mode: null
+tactical_archetype: "Heavy-handed orthodox boxer-puncher with stiff jab and left hook to the body"
+
+biometrics:
+  height_cm:
+    value: 170.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.si.com/boxing/2008/07/24/antonio-margarito"
+    verification_note: "5-foot-7 (170.2 cm), July 2008."
+  reach_cm:
+    value: 170.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.si.com/boxing/2008/07/24/antonio-margarito"
+    verification_note: "67 in (170.2 cm), July 2008."
+  matchup_weight_lb:
+    value: 145.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.gmanetwork.com/news/sports/content/176987/pacquiao-at-his-heaviest-ever-cotto-lightest-in-two-years/story/"
+    verification_note: "Weigh-in, November 13, 2009."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 53.6
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  total_connect_pct:
+    value: 32.8
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  power_connect_pct:
+    value: 37.5
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_connect_pct:
+    value: 28.4
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_punches_thrown_per_round:
+    value: 61.6
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  body_shot_share_of_landed:
+    value: 0.30
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending CompuBox body-shot split."
+  late_round_output_retention_ratio:
+    value: 0.82
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder. CompuBox subtotals for the Clottey fight point to about 0.80. See docs/reviews/fighter_stat_sources.md."
+  knockdown_rate_per_12_rounds:
+    value: 0.54
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. Raw average: 4 in 28.2 rounds, 1.70, three of them against Jennings. Likely range 0.28 to 1.04."
+
+tactical_traits:
+  feint_branch_complexity: 3.1
+  perceptual_download_skill: 0.44
+  guard_entropy_filter: 0.38
+  crisis_composure: 0.56
+  durability_index: 0.88
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Modeled tactical profile for Cotto (2009) used in the override-free Cotto backtest."

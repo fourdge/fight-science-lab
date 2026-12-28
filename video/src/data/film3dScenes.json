@@ -1,0 +1,6010 @@
+[
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "nine_rounds_gone",
+    "title": "Nine Rounds Gone",
+    "question": "Why can't anyone call it?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 60.0,
+    "audio_filename": "scene3d_nine_rounds_gone.m4a",
+    "beats": [
+      {
+        "beat_id": "the_stools",
+        "start_sec": 0.0,
+        "end_sec": 14.0,
+        "shows": "simulated",
+        "idea": "Two exhausted men, and almost nothing between them.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 3.6,
+            "text": "Nine rounds gone."
+          },
+          {
+            "at": 6.6,
+            "text": "One round between them."
+          },
+          {
+            "at": 10.0,
+            "text": "And still, nobody can tell you who wins."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_sky",
+        "start_sec": 14.0,
+        "end_sec": 24.0,
+        "shows": "simulated",
+        "idea": "This is a fight nobody has ever seen, and there are millions of it.",
+        "note": "Each light is a fight. Movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 15.6,
+            "text": "This fight never happened."
+          },
+          {
+            "at": 18.9,
+            "text": "So we simulated it 40 million times. This is one of them."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "four_reasons",
+        "start_sec": 24.0,
+        "end_sec": 53.0,
+        "shows": "simulated",
+        "idea": "Each man has a way to win, and a way to lose.",
+        "note": "Punch counts and model results, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 24.7,
+            "text": "Pacquiao could win because he throws 63 punches a round, to Mayweather's 43."
+          },
+          {
+            "at": 31.2,
+            "text": "He could lose because the longer it goes, the better Mayweather reads him."
+          },
+          {
+            "at": 37.7,
+            "text": "Mayweather could win because he's so hard to hit. Only 18 punches in a hundred land."
+          },
+          {
+            "at": 45.0,
+            "text": "And he could lose if he's slow to read him."
+          },
+          {
+            "at": 48.2,
+            "text": "For every extra round he takes, Pacquiao wins two or three more in a hundred."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "go_back",
+        "start_sec": 53.0,
+        "end_sec": 60.0,
+        "shows": "simulated",
+        "idea": "The answer is in the rounds we have not seen yet.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 53.5,
+            "text": "To see why it's this close, we have to go back."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "breath_tired",
+        "take": 1,
+        "until": 9.5,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 1.2,
+        "sound": "breath_tired",
+        "take": 2,
+        "until": 13.6,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 2.4,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 14.6,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 5.6,
+        "sound": "water",
+        "take": 1,
+        "until": null,
+        "level": 0.12,
+        "pan": 0.0
+      },
+      {
+        "at": 13.0,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 16.0,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 13.2,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 15.4,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 53.0,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 23.5,
+        "sound": "time_starts",
+        "take": 2,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 25.7,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 26.15,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 26.75,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 27.4,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 28.08,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 28.55,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 29.0,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 29.62,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 30.0,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 32.0,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 33.7,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 35.3,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 35.62,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 36.5,
+        "sound": "time_starts",
+        "take": 2,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 38.7,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 39.8,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 40.7,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 41.6,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 42.6,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 43.6,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 47.6,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 47.65,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 47.9,
+        "sound": "time_stops",
+        "take": 2,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 48.4,
+        "sound": "heartbeat",
+        "take": 2,
+        "until": 52.6,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 52.2,
+        "sound": "rewind",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 53.9,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 60.0,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 54.2,
+        "sound": "rewind",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 57.2,
+        "sound": "bell",
+        "take": 4,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": null,
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": "The Unsolved Fight",
+    "page_address": null,
+    "music": [
+      {
+        "at": 14.0,
+        "until": 60.0,
+        "track": "adrift",
+        "start": 11.4,
+        "level": 0.38,
+        "grows_from": 1.0,
+        "fade_in": 2.0,
+        "fade_out": 3.2
+      }
+    ],
+    "other_fighter_file": null,
+    "other_stance": null,
+    "shots": [
+      "the_stools",
+      "the_sky",
+      "four_reasons",
+      "go_back"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "too_late",
+    "title": "Too Late",
+    "question": "Didn't they already fight?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 53.0,
+    "audio_filename": "scene3d_too_late.m4a",
+    "beats": [
+      {
+        "beat_id": "they_met",
+        "start_sec": 0.0,
+        "end_sec": 9.7,
+        "shows": "real_fight",
+        "idea": "They fought once, and it settled nothing.",
+        "note": "Movement is drawn, and so is the page",
+        "lines": [
+          {
+            "at": 0.9,
+            "text": "They did fight. In 2015."
+          },
+          {
+            "at": 3.9,
+            "text": "Mayweather won clearly."
+          },
+          {
+            "at": 6.7,
+            "text": "But it was five years late."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Drawn from the Associated Press report, on CBS News",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.cbsnews.com/sacramento/news/mayweather-wins-bout-with-pacquiao-in-unanimous-decision/",
+          "more_refs": [
+            "https://foxnews.com/sports/floyd-mayweather-jr-defeats-manny-pacquiao-by-unanimous-decision-remains-unbeaten.amp"
+          ]
+        }
+      },
+      {
+        "beat_id": "the_first_date",
+        "start_sec": 9.7,
+        "end_sec": 20.9,
+        "shows": "real_fight",
+        "idea": "The argument that stopped it is not what this film is about.",
+        "note": "Pacquiao denied using banned drugs, and had never failed a test",
+        "lines": [
+          {
+            "at": 10.6,
+            "text": "The first date was March 13th, 2010."
+          },
+          {
+            "at": 14.0,
+            "text": "It fell apart in an argument over blood tests."
+          },
+          {
+            "at": 17.4,
+            "text": "We're leaving that argument out, on purpose, until the very end."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "From ESPN",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.espn.com/sports/boxing/news/story?id=4803490",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "the_years_between",
+        "start_sec": 20.9,
+        "end_sec": 36.4,
+        "shows": "real_fight",
+        "idea": "Same two names in 2015. Not the same two fighters.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 22.0,
+            "text": "In the two years before it, Pacquiao had stopped four men in a row."
+          },
+          {
+            "at": 26.8,
+            "text": "In the five years after it, he stopped nobody."
+          },
+          {
+            "at": 30.3,
+            "text": "And once, he was knocked out himself."
+          },
+          {
+            "at": 33.5,
+            "text": "Mayweather just kept winning."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Both fight records from ESPN",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.espn.in/boxing/story/_/id/45619360/manny-pacquiao-biography-record-fights-more",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "the_one_they_missed",
+        "start_sec": 36.4,
+        "end_sec": 53.0,
+        "shows": "illustrated",
+        "idea": "This is the fight the film is about, with both men at their best and the argument gone.",
+        "note": null,
+        "lines": [
+          {
+            "at": 36.9,
+            "text": "Fans are still arguing about these two."
+          },
+          {
+            "at": 40.2,
+            "text": "What they want to know is who'd have won in 2010."
+          },
+          {
+            "at": 43.9,
+            "text": "So here, both men turn up."
+          },
+          {
+            "at": 46.7,
+            "text": "At their best, with their best teams, under the same rules."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "press",
+        "take": 2,
+        "until": 3.4,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 1.3,
+        "sound": "projector",
+        "take": 1,
+        "until": 9.0,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 1.3,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 9.2,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 3.45,
+        "sound": "punch_jab",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 4.75,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 5.9,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 6.0,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 9.2,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 8.05,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 8.95,
+        "sound": "press",
+        "take": 1,
+        "until": 10.6,
+        "level": 0.85,
+        "pan": 0.0
+      },
+      {
+        "at": 9.05,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 9.45,
+        "sound": "page",
+        "take": 2,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 10.0,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 10.6,
+        "sound": "empty_room",
+        "take": 2,
+        "until": 21.2,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 17.6,
+        "sound": "pencil",
+        "take": 1,
+        "until": 19.8,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 21.0,
+        "sound": "projector",
+        "take": 2,
+        "until": 36.0,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 23.45,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 24.15,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.44,
+        "pan": 0.0
+      },
+      {
+        "at": 24.85,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.46,
+        "pan": 0.0
+      },
+      {
+        "at": 25.55,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 25.65,
+        "sound": "crowd_roar",
+        "take": 1,
+        "until": 28.2,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 28.2,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 33.0,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 31.95,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 32.05,
+        "sound": "crowd_gasp",
+        "take": 2,
+        "until": 34.4,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 33.7,
+        "sound": "crowd_applause",
+        "take": 1,
+        "until": 36.6,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 37.3,
+        "sound": "page",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 40.55,
+        "sound": "ropes",
+        "take": 1,
+        "until": 42.6,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 41.6,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 47.0,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 42.75,
+        "sound": "lights",
+        "take": 1,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 43.3,
+        "sound": "lights",
+        "take": 2,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 44.0,
+        "sound": "footwork",
+        "take": 1,
+        "until": 48.0,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 45.8,
+        "sound": "crowd_swell",
+        "take": 2,
+        "until": 52.9,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 50.7,
+        "sound": "clapper",
+        "take": 1,
+        "until": null,
+        "level": 0.24,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": {
+      "opponent": "Mayweather vs. Pacquiao",
+      "date_label": "May 2, 2015",
+      "round": 12,
+      "moment": "Twelve rounds",
+      "later": null,
+      "quote": "…five years ago, when both men were in their undisputed prime.",
+      "quoted": "Associated Press",
+      "cards": [
+        "118-110",
+        "116-112",
+        "116-112"
+      ],
+      "cards_ref": null,
+      "verdict": "Mayweather, by unanimous decision",
+      "won_by": "b",
+      "note": "Pacquiao's camp said he had hurt his shoulder in training. The commission's chairman said he had seen no proof."
+    },
+    "timeline": {
+      "from_year": 2008,
+      "planned": "2010-03-13",
+      "fought": "2015-05-02",
+      "a": {
+        "source_ref": "https://www.espn.in/boxing/story/_/id/45619360/manny-pacquiao-biography-record-fights-more",
+        "bouts": [
+          {
+            "date": "2008-03-15",
+            "opponent": "Juan Manuel Márquez",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2008-06-28",
+            "opponent": "David Díaz",
+            "result": "win",
+            "how": "stoppage",
+            "ended": {
+              "left_him": "face_down",
+              "source_ref": "https://archives-new.honoluluadvertiser.com/article/2008/Jun/28/br/hawaii80628051.html"
+            }
+          },
+          {
+            "date": "2008-12-06",
+            "opponent": "Oscar De La Hoya",
+            "result": "win",
+            "how": "stoppage",
+            "ended": {
+              "left_him": "on_his_stool",
+              "source_ref": "https://www.taipeitimes.com/News/sport/archives/2008/12/08/2003430617"
+            }
+          },
+          {
+            "date": "2009-05-02",
+            "opponent": "Ricky Hatton",
+            "result": "win",
+            "how": "stoppage",
+            "ended": {
+              "left_him": "flat_out",
+              "source_ref": "https://africa.espn.com/sports/boxing/news/story?id=4129461"
+            }
+          },
+          {
+            "date": "2009-11-14",
+            "opponent": "Miguel Cotto",
+            "result": "win",
+            "how": "stoppage",
+            "ended": {
+              "left_him": "under_fire",
+              "source_ref": "https://mobile.jamaica-gleaner.com/20091116/sports/sports8.php"
+            }
+          },
+          {
+            "date": "2010-03-13",
+            "opponent": "Joshua Clottey",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2010-11-13",
+            "opponent": "Antonio Margarito",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2011-05-07",
+            "opponent": "Shane Mosley",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2011-11-12",
+            "opponent": "Juan Manuel Márquez",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2012-06-09",
+            "opponent": "Timothy Bradley",
+            "result": "loss",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2012-12-08",
+            "opponent": "Juan Manuel Márquez",
+            "result": "loss",
+            "how": "stoppage",
+            "ended": null
+          },
+          {
+            "date": "2013-11-24",
+            "opponent": "Brandon Ríos",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2014-04-12",
+            "opponent": "Timothy Bradley",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2014-11-23",
+            "opponent": "Chris Algieri",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2015-05-02",
+            "opponent": "Floyd Mayweather Jr.",
+            "result": "loss",
+            "how": "decision",
+            "ended": null
+          }
+        ]
+      },
+      "b": {
+        "source_ref": "https://africa.espn.com/boxing/story/_/id/48045642/floyd-mayweather-jr-biography-record-fights-more",
+        "bouts": [
+          {
+            "date": "2009-09-19",
+            "opponent": "Juan Manuel Márquez",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2010-05-01",
+            "opponent": "Shane Mosley",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2011-09-17",
+            "opponent": "Victor Ortiz",
+            "result": "win",
+            "how": "stoppage",
+            "ended": null
+          },
+          {
+            "date": "2012-05-05",
+            "opponent": "Miguel Cotto",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2013-05-04",
+            "opponent": "Robert Guerrero",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2013-09-14",
+            "opponent": "Saúl Álvarez",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2014-05-03",
+            "opponent": "Marcos Maidana",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2014-09-13",
+            "opponent": "Marcos Maidana",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          },
+          {
+            "date": "2015-05-02",
+            "opponent": "Manny Pacquiao",
+            "result": "win",
+            "how": "decision",
+            "ended": null
+          }
+        ]
+      }
+    },
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [],
+    "other_fighter_file": null,
+    "other_stance": "orthodox",
+    "shots": [
+      "they_met",
+      "the_years_between",
+      "the_one_they_missed"
+    ],
+    "flat": [
+      "the_first_date"
+    ]
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "the_mirror",
+    "title": "The Mirror",
+    "question": "Does his stance win fights?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 64.0,
+    "audio_filename": "scene3d_the_mirror.m4a",
+    "beats": [
+      {
+        "beat_id": "first_bell",
+        "start_sec": 0.0,
+        "end_sec": 5.2,
+        "shows": "illustrated",
+        "idea": "Something is odd about their feet.",
+        "note": null,
+        "lines": [
+          {
+            "at": 1.0,
+            "text": "Round one. Watch their feet, not their hands."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_mirror",
+        "start_sec": 5.2,
+        "end_sec": 16.0,
+        "shows": "illustrated",
+        "idea": "A mirror image wants the same patch of floor.",
+        "note": null,
+        "lines": [
+          {
+            "at": 5.7,
+            "text": "Most boxers stand with their left foot in front."
+          },
+          {
+            "at": 9.1,
+            "text": "Pacquiao stands the other way round. A southpaw."
+          },
+          {
+            "at": 12.9,
+            "text": "So both men want the same patch of floor."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_prize",
+        "start_sec": 16.0,
+        "end_sec": 26.6,
+        "shows": "illustrated",
+        "idea": "The patch is worth having because of what it opens, for either man.",
+        "note": null,
+        "lines": [
+          {
+            "at": 16.5,
+            "text": "Get your front foot outside his, and your back hand usually has a clear shot."
+          },
+          {
+            "at": 22.5,
+            "text": "If he gets there first, the clear shot is his."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "met_before",
+        "start_sec": 26.6,
+        "end_sec": 41.2,
+        "shows": "real_fight",
+        "idea": "A fast southpaw has troubled him before, for a while.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 27.1,
+            "text": "Mayweather had met this before. Zab Judah, 2006."
+          },
+          {
+            "at": 31.9,
+            "text": "In round two, his glove touched the canvas. It was called a slip."
+          },
+          {
+            "at": 36.9,
+            "text": "From round five, Mayweather took over, and won clearly."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Drawn from PA Media's account",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://sports.yahoo.com/day-2006-floyd-mayweather-zab-050000001.html",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "southpaw_records",
+        "start_sec": 41.2,
+        "end_sec": 57.4,
+        "shows": "real_study",
+        "idea": "Everyone says southpaws have an edge. Counted, it is tiny.",
+        "note": null,
+        "lines": [
+          {
+            "at": 41.7,
+            "text": "So does standing that way win fights?"
+          },
+          {
+            "at": 45.0,
+            "text": "Researchers compared more than ten thousand boxers."
+          },
+          {
+            "at": 48.9,
+            "text": "Pick one of each, and the southpaw has the better record 52 times in a hundred."
+          },
+          {
+            "at": 54.8,
+            "text": "Barely more than a coin toss."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Richardson and Gilman, Scientific Reports, 2019",
+          "evidence_tier": "tier_1_empirical",
+          "status": "verified",
+          "citation_ref": "https://doi.org/10.1038/s41598-019-51975-3",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "reading_him",
+        "start_sec": 57.4,
+        "end_sec": 64.0,
+        "shows": "simulated",
+        "idea": "The stance is not the story. Being read is.",
+        "note": "What matters more is our model's answer. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 57.9,
+            "text": "A small edge, then."
+          },
+          {
+            "at": 60.0,
+            "text": "What matters more is how fast Mayweather reads him."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "crowd_roar",
+        "take": 2,
+        "until": 2.6,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 0.35,
+        "sound": "bell",
+        "take": 2,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 1.6,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 26.8,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 2.6,
+        "sound": "footwork",
+        "take": 1,
+        "until": 8.4,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 4.62,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 8.55,
+        "sound": "step_heavy",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 8.7,
+        "sound": "footwork",
+        "take": 2,
+        "until": 14.6,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 12.45,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 15.75,
+        "sound": "step_heavy",
+        "take": 2,
+        "until": null,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 17.75,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 20.75,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 20.85,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 23.4,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 23.25,
+        "sound": "step_heavy",
+        "take": 2,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 25.05,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 26.6,
+        "sound": "projector",
+        "take": 1,
+        "until": 39.6,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 29.65,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 33.2,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 33.75,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 33.85,
+        "sound": "crowd_gasp",
+        "take": 1,
+        "until": 36.8,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 39.05,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 41.2,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 41.3,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 57.6,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 48.6,
+        "sound": "footwork",
+        "take": 1,
+        "until": 53.6,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 53.7,
+        "sound": "ropes",
+        "take": 1,
+        "until": 56.6,
+        "level": 0.24,
+        "pan": 0.0
+      },
+      {
+        "at": 57.4,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 63.9,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 58.0,
+        "sound": "footwork",
+        "take": 2,
+        "until": 61.5,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 60.3,
+        "sound": "breath_calm",
+        "take": 2,
+        "until": 63.9,
+        "level": 0.4,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": {
+      "opponent": "Zab Judah",
+      "date_label": "April 8, 2006",
+      "round": 2,
+      "moment": null,
+      "later": "Round 5 on",
+      "quote": "…more than matching Mayweather for pace in the opening two rounds…",
+      "quoted": "Mark Staniforth, PA Media",
+      "cards": [
+        "116-112",
+        "117-111",
+        "119-109"
+      ],
+      "cards_ref": "https://www.dawn.com/news/187154",
+      "verdict": "Mayweather, by unanimous decision",
+      "won_by": "b",
+      "note": null
+    },
+    "timeline": null,
+    "tape": null,
+    "study": {
+      "boxers": 10445,
+      "southpaws": 1779,
+      "who": "male professionals, compared by stance",
+      "southpaw_better_pct": 52.4
+    },
+    "title_card": null,
+    "page_address": null,
+    "music": [],
+    "other_fighter_file": "fighters/judah_2006.yaml",
+    "other_stance": null,
+    "shots": [
+      "first_bell",
+      "met_before",
+      "southpaw_records",
+      "reading_him"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "no_time_to_think",
+    "title": "No Time to Think",
+    "question": "How long before Mayweather can read him?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 74.5,
+    "audio_filename": "scene3d_no_time_to_think.m4a",
+    "beats": [
+      {
+        "beat_id": "his_eyes",
+        "start_sec": 0.0,
+        "end_sec": 11.0,
+        "shows": "illustrated",
+        "idea": "The same step brings different punches.",
+        "note": "Movement is drawn, slower and larger than life",
+        "lines": [
+          {
+            "at": 0.9,
+            "text": "This is what Mayweather sees."
+          },
+          {
+            "at": 3.3,
+            "text": "He steps in, and throws the left hand."
+          },
+          {
+            "at": 7.2,
+            "text": "He takes the same step, and throws the right."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "your_turn",
+        "start_sec": 11.0,
+        "end_sec": 22.2,
+        "shows": "illustrated",
+        "idea": "The viewer tries it, and it is hard.",
+        "note": "Movement is drawn, slower and larger than life",
+        "lines": [
+          {
+            "at": 11.3,
+            "text": "Your turn. Which punch is coming?"
+          },
+          {
+            "at": 18.3,
+            "text": "You had three seconds. He gets a fraction of one."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_tell",
+        "start_sec": 22.2,
+        "end_sec": 30.3,
+        "shows": "illustrated",
+        "idea": "The answer was there, in the wrong place.",
+        "note": "Drawn larger than life",
+        "lines": [
+          {
+            "at": 22.7,
+            "text": "Look again, but not at his gloves."
+          },
+          {
+            "at": 25.5,
+            "text": "Watch his shoulders. They move first."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Elite boxers mostly watch the head and trunk (Limballe et al., 2024)",
+          "evidence_tier": "tier_1_empirical",
+          "status": "verified",
+          "citation_ref": "https://doi.org/10.3389/fspor.2024.1430719",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "once_more",
+        "start_sec": 30.3,
+        "end_sec": 39.6,
+        "shows": "illustrated",
+        "idea": "Now the viewer can do it, and so can he.",
+        "note": "Movement is drawn, slower and larger than life",
+        "lines": [
+          {
+            "at": 30.6,
+            "text": "Once more. Which punch?"
+          },
+          {
+            "at": 36.6,
+            "text": "You're starting to read him. So is Mayweather."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "it_was_done",
+        "start_sec": 39.6,
+        "end_sec": 53.3,
+        "shows": "real_fight",
+        "idea": "It has been done, by one man, after a terrible start.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 40.0,
+            "text": "It can be done. Juan Manuel Márquez, 2004."
+          },
+          {
+            "at": 44.4,
+            "text": "Pacquiao put him down three times in round one."
+          },
+          {
+            "at": 48.6,
+            "text": "Then Márquez worked him out. After twelve rounds, a draw."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Drawn from both fighters' accounts, ESPN",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.espn.ph/boxing/story/_/id/8655048/manny-pacquiao-juan-manuel-marquez-i",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "the_clock",
+        "start_sec": 53.3,
+        "end_sec": 74.5,
+        "shows": "simulated",
+        "idea": "Reading him is the whole fight, so the question is how long it takes.",
+        "note": "Each light is a round, then a fight. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 53.7,
+            "text": "So watch Pacquiao's rounds. He wins the first 49 times in a hundred."
+          },
+          {
+            "at": 58.7,
+            "text": "He wins the second 46 times, and the third 44."
+          },
+          {
+            "at": 62.95,
+            "text": "Now imagine a Mayweather who never learns."
+          },
+          {
+            "at": 66.1,
+            "text": "Then Pacquiao is the favourite. He wins 63 fights in a hundred."
+          },
+          {
+            "at": 70.82,
+            "text": "But he does learn. So how long has Pacquiao got?"
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 39.8,
+        "level": 0.1,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "breath_calm",
+        "take": 1,
+        "until": 16.8,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "footwork",
+        "take": 1,
+        "until": 5.0,
+        "level": 0.24,
+        "pan": 0.0
+      },
+      {
+        "at": 3.95,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 5.55,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 5.75,
+        "sound": "crowd_gasp",
+        "take": 2,
+        "until": 7.6,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 7.95,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 9.6,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 9.8,
+        "sound": "crowd_gasp",
+        "take": 3,
+        "until": 11.8,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 13.55,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 13.6,
+        "sound": "time_stops",
+        "take": 2,
+        "until": null,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 13.8,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 17.2,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 17.25,
+        "sound": "punch_body",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 17.35,
+        "sound": "exhale",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 17.6,
+        "sound": "breath_tired",
+        "take": 1,
+        "until": 22.0,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 21.75,
+        "sound": "rewind",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 22.6,
+        "sound": "heartbeat",
+        "take": 2,
+        "until": 30.4,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 26.35,
+        "sound": "pencil",
+        "take": 1,
+        "until": 30.0,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 30.0,
+        "sound": "breath_calm",
+        "take": 2,
+        "until": 34.8,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 32.55,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 32.6,
+        "sound": "time_stops",
+        "take": 2,
+        "until": null,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 32.8,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 35.0,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 35.15,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 35.4,
+        "sound": "crowd_swell",
+        "take": 2,
+        "until": 39.8,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 39.6,
+        "sound": "projector",
+        "take": 2,
+        "until": 52.4,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 39.8,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 45.2,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 45.25,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 46.4,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 47.55,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 45.35,
+        "sound": "crowd_roar",
+        "take": 1,
+        "until": 48.8,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 50.45,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 50.55,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 53.4,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 53.3,
+        "sound": "empty_room",
+        "take": 2,
+        "until": 74.4,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 54.9,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 66.6,
+        "sound": "time_starts",
+        "take": 2,
+        "until": null,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 71.4,
+        "sound": "rewind",
+        "take": 2,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 73.0,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 74.4,
+        "level": 0.45,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": {
+      "opponent": "Juan Manuel Márquez",
+      "date_label": "May 8, 2004",
+      "round": 1,
+      "moment": null,
+      "later": "Twelve rounds",
+      "quote": "I attacked him before he could get set and stayed away from his left hand.",
+      "quoted": "Juan Manuel Márquez",
+      "cards": [
+        "115-110",
+        "113-113",
+        "110-115"
+      ],
+      "cards_ref": "https://www.espn.com/blog/boxing/post/_/id/1638/pacquiao-marquez-i-behind-the-numbers",
+      "verdict": "A split draw",
+      "won_by": "draw",
+      "note": "One judge admitted scoring round one wrongly. Scored correctly, Pacquiao wins."
+    },
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [],
+    "other_fighter_file": null,
+    "other_stance": "orthodox",
+    "shots": [
+      "his_eyes",
+      "your_turn",
+      "the_tell",
+      "once_more",
+      "it_was_done",
+      "the_clock"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "the_scare",
+    "title": "The Scare",
+    "question": "What does it cost Mayweather to get hurt?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 69.4,
+    "audio_filename": "scene3d_the_scare.m4a",
+    "beats": [
+      {
+        "beat_id": "the_punch",
+        "start_sec": 0.0,
+        "end_sec": 12.2,
+        "shows": "illustrated",
+        "idea": "Something goes wrong for the man who never gets hit.",
+        "note": null,
+        "lines": [
+          {
+            "at": 0.7,
+            "text": "Round four. Mayweather is starting to read him."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_lane",
+        "start_sec": 12.2,
+        "end_sec": 22.6,
+        "shows": "illustrated",
+        "idea": "The punch landed because of where the feet were.",
+        "note": null,
+        "lines": [
+          {
+            "at": 12.5,
+            "text": "From above, it's simple."
+          },
+          {
+            "at": 15.0,
+            "text": "Pacquiao steps outside the front foot."
+          },
+          {
+            "at": 17.8,
+            "text": "Now nothing stands between his left hand and the chin."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_hold",
+        "start_sec": 22.6,
+        "end_sec": 34.0,
+        "shows": "simulated",
+        "idea": "The skill is what he does while hurt.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 23.1,
+            "text": "His legs are gone. But look what he does next."
+          },
+          {
+            "at": 26.55,
+            "text": "He doesn't swing back. He grabs on, and holds."
+          },
+          {
+            "at": 30.4,
+            "text": "90 times in a hundred, he makes it to the bell."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "it_happened",
+        "start_sec": 34.0,
+        "end_sec": 44.4,
+        "shows": "real_fight",
+        "idea": "This is not a computer's invention.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 34.4,
+            "text": "It has happened for real."
+          },
+          {
+            "at": 36.5,
+            "text": "Shane Mosley, 2010, round two."
+          },
+          {
+            "at": 39.9,
+            "text": "Mayweather held on, changed his approach, and won easily."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Drawn from Shane Mosley's account, ESPN",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://africa.espn.com/boxing/story/_/id/29105881/shane-mosley-day-almost-kod-floyd-mayweather",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "the_cost",
+        "start_sec": 44.4,
+        "end_sec": 64.4,
+        "shows": "simulated",
+        "idea": "The punch wins fights by ending them. If he survives it, nobody is far ahead.",
+        "note": "The same fights, with and without one punch. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 44.9,
+            "text": "But this is Pacquiao. Without that punch, he wins 43 fights in a hundred."
+          },
+          {
+            "at": 50.4,
+            "text": "Land it, and he wins 52."
+          },
+          {
+            "at": 53.1,
+            "text": "The extra wins are all stoppages. With the judges, he does no better than before."
+          },
+          {
+            "at": 58.2,
+            "text": "So if Mayweather makes it to the bell, it's still a close fight."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_bell",
+        "start_sec": 64.4,
+        "end_sec": 69.4,
+        "shows": "illustrated",
+        "idea": "The clock is now the opponent.",
+        "note": null,
+        "lines": [
+          {
+            "at": 65.4,
+            "text": "Eight rounds left. Sixty seconds to fix it."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 6.75,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "footwork",
+        "take": 1,
+        "until": 6.0,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 1.95,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 3.4,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 5.75,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 6.55,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 6.6,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 6.65,
+        "sound": "crowd_gasp",
+        "take": 3,
+        "until": 7.6,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 6.9,
+        "sound": "time_stops",
+        "take": 2,
+        "until": null,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 7.4,
+        "sound": "ear_ring",
+        "take": 1,
+        "until": 12.4,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 8.2,
+        "sound": "heartbeat",
+        "take": 2,
+        "until": 14.0,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 13.75,
+        "sound": "rewind",
+        "take": 1,
+        "until": null,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 16.2,
+        "sound": "step_heavy",
+        "take": 2,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 18.3,
+        "sound": "pencil",
+        "take": 2,
+        "until": 20.4,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 21.6,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 21.65,
+        "sound": "crowd_roar",
+        "take": 2,
+        "until": 24.2,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 22.6,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 32.4,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 22.6,
+        "sound": "ear_ring",
+        "take": 2,
+        "until": 28.4,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 23.9,
+        "sound": "crowd_swell",
+        "take": 2,
+        "until": 31.5,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 24.4,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 25.6,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 28.35,
+        "sound": "clinch",
+        "take": 1,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 28.6,
+        "sound": "breath_tired",
+        "take": 1,
+        "until": 33.8,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 34.0,
+        "sound": "projector",
+        "take": 1,
+        "until": 41.9,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 35.95,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 36.0,
+        "sound": "crowd_gasp",
+        "take": 2,
+        "until": 39.0,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 44.4,
+        "sound": "page",
+        "take": 2,
+        "until": null,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 44.8,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 64.2,
+        "level": 0.12,
+        "pan": 0.0
+      },
+      {
+        "at": 50.5,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 64.5,
+        "sound": "bell",
+        "take": 4,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 64.5,
+        "sound": "crowd_applause",
+        "take": 1,
+        "until": 69.4,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 65.6,
+        "sound": "corner_voices",
+        "take": 2,
+        "until": 69.4,
+        "level": 0.3,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": {
+      "opponent": "Shane Mosley",
+      "date_label": "May 1, 2010",
+      "round": 2,
+      "moment": null,
+      "later": null,
+      "quote": "He changed his pattern and started being more cautious…",
+      "quoted": "Shane Mosley",
+      "cards": [
+        "119-109",
+        "119-109",
+        "118-110"
+      ],
+      "cards_ref": null,
+      "verdict": "Mayweather, by unanimous decision",
+      "won_by": "b",
+      "note": null
+    },
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [],
+    "other_fighter_file": "fighters/mosley_2010.yaml",
+    "other_stance": null,
+    "shots": [
+      "the_punch",
+      "the_hold",
+      "it_happened",
+      "the_bell"
+    ],
+    "flat": [
+      "the_cost"
+    ]
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "sixty_seconds",
+    "title": "Sixty Seconds",
+    "question": "What would you tell him?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 73.2,
+    "audio_filename": "scene3d_sixty_seconds.m4a",
+    "beats": [
+      {
+        "beat_id": "the_stool",
+        "start_sec": 0.0,
+        "end_sec": 12.0,
+        "shows": "illustrated",
+        "idea": "One real minute, and he is not all right.",
+        "note": null,
+        "lines": [
+          {
+            "at": 1.7,
+            "text": "This clock is real. One minute is all he gets."
+          },
+          {
+            "at": 6.4,
+            "text": "His legs aren't back. And Pacquiao will come straight out again."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "one_minute",
+        "start_sec": 12.0,
+        "end_sec": 28.0,
+        "shows": "real_fight",
+        "idea": "One minute on a stool has turned a fight before.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 12.6,
+            "text": "A minute can turn a fight. Sugar Ray Leonard, 1981."
+          },
+          {
+            "at": 17.4,
+            "text": "He was losing. His trainer told him he was blowing it."
+          },
+          {
+            "at": 21.4,
+            "text": "He hurt Thomas Hearns in the next round, and stopped him in the one after."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Drawn from ESPN's account",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.espn.com/boxing/story/_/id/29218877",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "your_call",
+        "start_sec": 28.0,
+        "end_sec": 47.2,
+        "shows": "illustrated",
+        "idea": "The viewer has to choose before we say anything.",
+        "note": null,
+        "lines": [
+          {
+            "at": 28.7,
+            "text": "So what would you tell Mayweather?"
+          },
+          {
+            "at": 32.8,
+            "text": "One. Keep holding, and get through it."
+          },
+          {
+            "at": 37.3,
+            "text": "Two. Fight back, and make Pacquiao pay."
+          },
+          {
+            "at": 42.0,
+            "text": "Three. Both hands up, and leave them there."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "pick_one",
+        "start_sec": 47.2,
+        "end_sec": 60.0,
+        "shows": "illustrated",
+        "idea": "Nobody speaks. The clock, his heart, and his eyes coming back.",
+        "note": null,
+        "lines": [
+          {
+            "at": 47.5,
+            "text": "Pick one."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "two_doors",
+        "start_sec": 60.0,
+        "end_sec": 73.2,
+        "shows": "simulated",
+        "idea": "Courage and patience both leave it a coin toss, because neither fixes the problem.",
+        "note": "How open his guard is to this punch is our estimate. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 61.2,
+            "text": "If he holds on all night, he wins 50 in a hundred."
+          },
+          {
+            "at": 64.9,
+            "text": "If he fights back, 48."
+          },
+          {
+            "at": 67.5,
+            "text": "Either way, he's still open to that left hand."
+          },
+          {
+            "at": 71.2,
+            "text": "That leaves one."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "bell",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 12.2,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 0.95,
+        "sound": "stool",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 1.3,
+        "sound": "breath_recovers",
+        "take": 2,
+        "until": 12.0,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 1.5,
+        "sound": "corner_voices",
+        "take": 1,
+        "until": 12.0,
+        "level": 0.24,
+        "pan": 0.0
+      },
+      {
+        "at": 5.2,
+        "sound": "water",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 8.0,
+        "sound": "ice",
+        "take": 1,
+        "until": 11.6,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 12.0,
+        "sound": "projector",
+        "take": 1,
+        "until": 27.9,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 12.0,
+        "sound": "corner_voices",
+        "take": 3,
+        "until": 20.9,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 12.2,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 21.6,
+        "level": 0.24,
+        "pan": 0.0
+      },
+      {
+        "at": 20.7,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 22.45,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 22.55,
+        "sound": "crowd_roar",
+        "take": 1,
+        "until": 28.0,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 24.15,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 24.5,
+        "sound": "punch_body",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 24.85,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 28.0,
+        "sound": "breath_recovers",
+        "take": 1,
+        "until": 47.4,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 28.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 47.6,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 32.4,
+        "sound": "pencil",
+        "take": 1,
+        "until": 34.2,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 36.9,
+        "sound": "pencil",
+        "take": 2,
+        "until": 38.7,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 41.6,
+        "sound": "pencil",
+        "take": 1,
+        "until": 43.4,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 47.6,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 60.0,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 48.0,
+        "sound": "tick",
+        "take": 1,
+        "until": 59.9,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 48.3,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 59.9,
+        "level": 0.85,
+        "pan": 0.0
+      },
+      {
+        "at": 50.0,
+        "sound": "clapper",
+        "take": 1,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 51.0,
+        "sound": "breath_calm",
+        "take": 2,
+        "until": 59.8,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 60.0,
+        "sound": "bell",
+        "take": 2,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 60.1,
+        "sound": "crowd_roar",
+        "take": 3,
+        "until": 64.6,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 60.9,
+        "sound": "stool",
+        "take": 2,
+        "until": null,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 64.2,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 73.0,
+        "level": 0.24,
+        "pan": 0.0
+      },
+      {
+        "at": 69.0,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.65,
+        "pan": 0.0
+      },
+      {
+        "at": 71.4,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": {
+      "opponent": "Leonard vs. Hearns",
+      "date_label": "September 16, 1981",
+      "round": 12,
+      "moment": "After round 12",
+      "later": null,
+      "quote": "You've got nine minutes. You're blowing it, now, son.",
+      "quoted": "Angelo Dundee, Leonard's trainer",
+      "cards": [
+        "116-112",
+        "117-111",
+        "117-112"
+      ],
+      "cards_ref": null,
+      "verdict": "Hearns ahead on every card. Leonard stopped him in round 14.",
+      "won_by": "neither",
+      "note": null
+    },
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [],
+    "other_fighter_file": null,
+    "other_stance": "orthodox",
+    "shots": [
+      "the_stool",
+      "one_minute",
+      "your_call",
+      "two_doors"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "we_got_it_wrong",
+    "title": "We Got It Wrong",
+    "question": "Did he really do that?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 73.0,
+    "audio_filename": "scene3d_we_got_it_wrong.m4a",
+    "beats": [
+      {
+        "beat_id": "answer_three",
+        "start_sec": 0.0,
+        "end_sec": 8.4,
+        "shows": "illustrated",
+        "idea": "The advice works on the punch that hurt him.",
+        "note": "This is the advice, not our fight. Movement is drawn",
+        "lines": [
+          {
+            "at": 0.6,
+            "text": "Answer three was both hands up."
+          },
+          {
+            "at": 3.7,
+            "text": "It's the same left hand, but this time it hits a glove."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "best_answer",
+        "start_sec": 8.4,
+        "end_sec": 14.6,
+        "shows": "simulated",
+        "idea": "The advice is good enough to win with. So did he ever really do it?",
+        "note": "How open his guard is to this punch is our estimate. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 8.9,
+            "text": "If he does that from here on, he wins 55 in a hundred. The best of the three."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "we_were_sure",
+        "start_sec": 14.6,
+        "end_sec": 28.6,
+        "shows": "illustrated",
+        "idea": "The viewer sees exactly what we expected, so they can judge the count.",
+        "note": "Our theory, before we checked it",
+        "lines": [
+          {
+            "at": 15.1,
+            "text": "And we were sure he'd really done this, against southpaws."
+          },
+          {
+            "at": 19.4,
+            "text": "Hands low for four rounds. Then up they go."
+          },
+          {
+            "at": 23.3,
+            "text": "It was built into every fight we ran. Then we checked."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_count",
+        "start_sec": 28.6,
+        "end_sec": 50.4,
+        "shows": "real_fight",
+        "idea": "The tape is allowed to say no.",
+        "note": "Every frame was read by AI, not by a person",
+        "lines": [
+          {
+            "at": 29.1,
+            "text": "So we went back to the Judah fight, this time on tape."
+          },
+          {
+            "at": 32.9,
+            "text": "We froze it 240 times, at random."
+          },
+          {
+            "at": 36.9,
+            "text": "An AI read his hands. In 116 of them, it couldn't tell."
+          },
+          {
+            "at": 42.4,
+            "text": "His hands were high 28 times in a hundred early, and 30 late."
+          },
+          {
+            "at": 47.4,
+            "text": "It isn't there. We were wrong to build it in."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Our own count, from Top Rank's video of the fight",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.youtube.com/watch?v=Hivpd15aiQ4",
+          "more_refs": []
+        }
+      },
+      {
+        "beat_id": "we_took_it_out",
+        "start_sec": 50.4,
+        "end_sec": 64.6,
+        "shows": "simulated",
+        "idea": "Being wrong moved the answer, so it matters that we checked.",
+        "note": "What each guard is worth is our estimate. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 50.9,
+            "text": "So we took it out. And it matters."
+          },
+          {
+            "at": 54.1,
+            "text": "Hands high from the first bell, and Pacquiao wins 36."
+          },
+          {
+            "at": 58.7,
+            "text": "Hands low, 53. The way we counted them, 44."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "same_hands",
+        "start_sec": 64.6,
+        "end_sec": 73.0,
+        "shows": "simulated",
+        "idea": "It was never the guard. It is the reading.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 65.0,
+            "text": "So it isn't his guard that turns our fight around."
+          },
+          {
+            "at": 68.0,
+            "text": "He's just seen that left before."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 8.6,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 1.15,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 1.75,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 5.6,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 6.25,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 6.3,
+        "sound": "time_stops",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 8.4,
+        "sound": "empty_room",
+        "take": 2,
+        "until": 14.6,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 14.6,
+        "sound": "pencil",
+        "take": 1,
+        "until": 18.9,
+        "level": 0.38,
+        "pan": 0.0
+      },
+      {
+        "at": 14.6,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 28.6,
+        "level": 0.1,
+        "pan": 0.0
+      },
+      {
+        "at": 21.4,
+        "sound": "breath_calm",
+        "take": 1,
+        "until": 23.2,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 25.9,
+        "sound": "crack",
+        "take": 1,
+        "until": null,
+        "level": 0.62,
+        "pan": 0.0
+      },
+      {
+        "at": 27.0,
+        "sound": "crack",
+        "take": 2,
+        "until": 28.6,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 28.6,
+        "sound": "projector",
+        "take": 1,
+        "until": 33.3,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 28.6,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 33.3,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 30.2,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 31.3,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 32.4,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 33.3,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 33.75,
+        "sound": "shutter",
+        "take": 2,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 34.1,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.46,
+        "pan": 0.0
+      },
+      {
+        "at": 34.36,
+        "sound": "shutter",
+        "take": 2,
+        "until": null,
+        "level": 0.44,
+        "pan": -0.4
+      },
+      {
+        "at": 34.56,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.5
+      },
+      {
+        "at": 34.72,
+        "sound": "shutter",
+        "take": 2,
+        "until": null,
+        "level": 0.4,
+        "pan": -0.6
+      },
+      {
+        "at": 34.85,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.3
+      },
+      {
+        "at": 34.96,
+        "sound": "shutter",
+        "take": 2,
+        "until": null,
+        "level": 0.38,
+        "pan": 0.7
+      },
+      {
+        "at": 35.06,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.36,
+        "pan": -0.7
+      },
+      {
+        "at": 35.16,
+        "sound": "shutter",
+        "take": 2,
+        "until": null,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 35.26,
+        "sound": "shutter",
+        "take": 1,
+        "until": null,
+        "level": 0.32,
+        "pan": 0.6
+      },
+      {
+        "at": 33.3,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 50.4,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 36.9,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 37.6,
+        "sound": "page",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 41.0,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 42.3,
+        "sound": "page",
+        "take": 2,
+        "until": null,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 48.9,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 50.5,
+        "sound": "tear",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 52.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 66.0,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 64.6,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 73.0,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 66.9,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 69.35,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 70.0,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 71.0,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 71.1,
+        "sound": "crowd_gasp",
+        "take": 1,
+        "until": null,
+        "level": 0.26,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": null,
+    "timeline": null,
+    "tape": {
+      "log": "docs/reviews/judah_2006_guard_log.csv",
+      "expected_from_round": 5,
+      "coders": "Both counts were made by AI, not by boxing historians."
+    },
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [
+      {
+        "at": 14.6,
+        "until": 47.3,
+        "track": "intervention",
+        "start": 5.0,
+        "level": 0.32,
+        "grows_from": 1.0,
+        "fade_in": 2.0,
+        "fade_out": 1.6
+      },
+      {
+        "at": 50.5,
+        "until": 65.0,
+        "track": "intervention",
+        "start": 40.9,
+        "level": 0.32,
+        "grows_from": 1.0,
+        "fade_in": 1.2,
+        "fade_out": 3.0
+      }
+    ],
+    "other_fighter_file": "fighters/judah_2006.yaml",
+    "other_stance": null,
+    "shots": [
+      "answer_three",
+      "best_answer",
+      "we_were_sure",
+      "the_count",
+      "we_took_it_out"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "the_bill",
+    "title": "The Bill",
+    "question": "What is it costing him?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 54.0,
+    "audio_filename": "scene3d_the_bill.m4a",
+    "beats": [
+      {
+        "beat_id": "closing_in",
+        "start_sec": 0.0,
+        "end_sec": 11.0,
+        "shows": "simulated",
+        "idea": "Mayweather had come back, and Pacquiao goes to work on his body.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 0.8,
+            "text": "Mayweather took rounds five and six to draw level."
+          },
+          {
+            "at": 4.2,
+            "text": "But Pacquiao wins seven, and eight."
+          },
+          {
+            "at": 7.2,
+            "text": "So Mayweather is two rounds behind again."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "body_shots",
+        "start_sec": 11.0,
+        "end_sec": 32.2,
+        "shows": "simulated",
+        "idea": "It looks like the reason he is losing. It isn't: the bill is real, and he can pay it.",
+        "note": "What a body shot takes out of a man is our estimate. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 11.8,
+            "text": "On a normal night, Mayweather takes about 21 body shots."
+          },
+          {
+            "at": 17.1,
+            "text": "Tonight he takes 36."
+          },
+          {
+            "at": 20.5,
+            "text": "They're meant to slow a man down, and they do."
+          },
+          {
+            "at": 24.0,
+            "text": "But not by much."
+          },
+          {
+            "at": 26.2,
+            "text": "By the end, he throws about three fewer punches a round."
+          },
+          {
+            "at": 30.3,
+            "text": "He can afford that."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "it_wore_him_down",
+        "start_sec": 32.2,
+        "end_sec": 43.4,
+        "shows": "real_fight",
+        "idea": "The same pressure broke one very good man, and Mayweather outlasted that man too.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 32.3,
+            "text": "Not everyone can. Miguel Cotto, 2009."
+          },
+          {
+            "at": 36.8,
+            "text": "Pacquiao kept throwing until Cotto slowed down."
+          },
+          {
+            "at": 40.3,
+            "text": "In round twelve, the referee stopped it."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Drawn from Associated Press reports, in The Gleaner and on Fox News",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://mobile.jamaica-gleaner.com/20091116/sports/sports8.php",
+          "more_refs": [
+            "https://www.foxnews.com/sports/mayweather-wins-unanimously-over-cotto.print"
+          ]
+        }
+      },
+      {
+        "beat_id": "round_nine",
+        "start_sec": 43.4,
+        "end_sec": 54.0,
+        "shows": "simulated",
+        "idea": "A close round goes against him, and his lead is down to one.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 44.3,
+            "text": "Round nine goes to Mayweather."
+          },
+          {
+            "at": 48.7,
+            "text": "One round between them."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 11.4,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "footwork",
+        "take": 1,
+        "until": 7.6,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "breath_tired",
+        "take": 1,
+        "until": 2.9,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 1.3,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 2.7,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 4.3,
+        "sound": "punch_body",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 4.37,
+        "sound": "exhale",
+        "take": 2,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 4.55,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 7.4,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 4.95,
+        "sound": "breath_tired",
+        "take": 2,
+        "until": 7.1,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 6.15,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 7.2,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 7.27,
+        "sound": "exhale",
+        "take": 1,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 7.4,
+        "sound": "crowd_roar",
+        "take": 2,
+        "until": 10.4,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 7.85,
+        "sound": "breath_tired",
+        "take": 1,
+        "until": 10.9,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 11.0,
+        "sound": "empty_room",
+        "take": 2,
+        "until": 32.4,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 13.4,
+        "sound": "punch_body",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 14.1,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 14.8,
+        "sound": "punch_body",
+        "take": 3,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 17.75,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 18.25,
+        "sound": "punch_body",
+        "take": 4,
+        "until": null,
+        "level": 0.72,
+        "pan": 0.0
+      },
+      {
+        "at": 19.0,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 26.0,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 26.3,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 26.75,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 27.2,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 28.35,
+        "sound": "time_stops",
+        "take": 1,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 30.95,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 31.0,
+        "sound": "exhale",
+        "take": 2,
+        "until": null,
+        "level": 0.38,
+        "pan": 0.0
+      },
+      {
+        "at": 32.1,
+        "sound": "projector",
+        "take": 1,
+        "until": 43.2,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 32.3,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 40.8,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 33.85,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 34.45,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 35.05,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.46,
+        "pan": 0.0
+      },
+      {
+        "at": 37.65,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 38.15,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 38.65,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 39.15,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 40.6,
+        "sound": "crowd_roar",
+        "take": 1,
+        "until": 43.8,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 43.3,
+        "sound": "crowd_swell",
+        "take": 2,
+        "until": 48.6,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 43.4,
+        "sound": "footwork",
+        "take": 1,
+        "until": 47.0,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 43.6,
+        "sound": "breath_tired",
+        "take": 2,
+        "until": 46.9,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 45.6,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 47.1,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 0.85,
+        "pan": 0.0
+      },
+      {
+        "at": 47.25,
+        "sound": "crowd_gasp",
+        "take": 1,
+        "until": 50.2,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 50.35,
+        "sound": "bell",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 50.6,
+        "sound": "crowd_applause",
+        "take": 1,
+        "until": 53.9,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 51.2,
+        "sound": "breath_recovers",
+        "take": 1,
+        "until": 53.8,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 51.9,
+        "sound": "stool",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 52.15,
+        "sound": "stool",
+        "take": 2,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": {
+      "opponent": "Miguel Cotto",
+      "date_label": "November 14, 2009",
+      "round": 12,
+      "moment": null,
+      "later": null,
+      "quote": "…until Cotto began to slow down, and then pursuing him relentlessly until the fight finally ended.",
+      "quoted": "Associated Press",
+      "cards": [
+        "109-99",
+        "108-99",
+        "108-100"
+      ],
+      "cards_ref": "https://en.wikipedia.org/wiki/Manny_Pacquiao_vs._Miguel_Cotto",
+      "verdict": "Pacquiao, by stoppage in round 12",
+      "won_by": "a",
+      "note": "Mayweather beat Cotto on May 5, 2012, and “seemed to wear him down in the final rounds” (Associated Press)."
+    },
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [],
+    "other_fighter_file": "fighters/cotto_2009.yaml",
+    "other_stance": null,
+    "shots": [
+      "closing_in",
+      "body_shots",
+      "it_wore_him_down",
+      "round_nine"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "two_endings",
+    "title": "Two Endings",
+    "question": "Same fight, two winners. What changed?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 96.0,
+    "audio_filename": "scene3d_two_endings.m4a",
+    "beats": [
+      {
+        "beat_id": "nine_gone",
+        "start_sec": 0.0,
+        "end_sec": 9.0,
+        "shows": "simulated",
+        "idea": "The opening again. Now we know how they got here.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 0.9,
+            "text": "This is where we came in. Pacquiao leads, five rounds to four."
+          },
+          {
+            "at": 5.7,
+            "text": "To win, Mayweather needs all three."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "last_three",
+        "start_sec": 9.0,
+        "end_sec": 27.0,
+        "shows": "simulated",
+        "idea": "Two copies of one fight, and the last three rounds go the same way in both.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 9.4,
+            "text": "Now watch the same fight twice."
+          },
+          {
+            "at": 12.0,
+            "text": "It's the same men, with the same luck. We changed one thing, rounds ago."
+          },
+          {
+            "at": 17.2,
+            "text": "Mayweather wins round ten, both times."
+          },
+          {
+            "at": 20.9,
+            "text": "He wins eleven, both times."
+          },
+          {
+            "at": 23.9,
+            "text": "And he wins twelve, both times."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "decision",
+        "start_sec": 27.0,
+        "end_sec": 36.0,
+        "shows": "simulated",
+        "idea": "And yet a different arm goes up on each side.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 27.6,
+            "text": "It goes to the judges."
+          },
+          {
+            "at": 30.0,
+            "text": "On the left, they give it to Mayweather."
+          },
+          {
+            "at": 32.8,
+            "text": "On the right, they give it to Pacquiao."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "where",
+        "start_sec": 36.0,
+        "end_sec": 44.0,
+        "shows": "simulated",
+        "idea": "The difference was made long before the end.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 36.5,
+            "text": "So let's go back to where they split."
+          },
+          {
+            "at": 41.2,
+            "text": "Only these two rounds are different."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "round_five",
+        "start_sec": 44.0,
+        "end_sec": 63.0,
+        "shows": "simulated",
+        "idea": "One left hand, thrown the same way twice. Only the man in front of it is different.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 44.5,
+            "text": "Round five. On the left, Mayweather has had four rounds to read him."
+          },
+          {
+            "at": 49.6,
+            "text": "Pacquiao throws the left hand, and misses."
+          },
+          {
+            "at": 54.0,
+            "text": "On the right, he started reading him late. The same left hand lands."
+          },
+          {
+            "at": 59.3,
+            "text": "He reads him no better than he did in round one."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "how_often",
+        "start_sec": 63.0,
+        "end_sec": 75.0,
+        "shows": "simulated",
+        "idea": "We picked this fight. Most of the time, being late does not change who wins.",
+        "note": "Each light is a fight. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 63.4,
+            "text": "We chose a fight where being late decides it. It doesn't always."
+          },
+          {
+            "at": 68.2,
+            "text": "Most of the fights Mayweather wins, he still wins starting four rounds late."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "every_round",
+        "start_sec": 75.0,
+        "end_sec": 90.0,
+        "shows": "simulated",
+        "idea": "The later he starts, the redder it gets.",
+        "note": "Each light is a fight. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 75.4,
+            "text": "So how long does Pacquiao need?"
+          },
+          {
+            "at": 78.2,
+            "text": "Every round Mayweather is late, Pacquiao wins two or three more in a hundred."
+          },
+          {
+            "at": 84.0,
+            "text": "On time, Mayweather is ahead."
+          },
+          {
+            "at": 86.3,
+            "text": "Two rounds late, it's level. Three, and it's Pacquiao."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "too_late",
+        "start_sec": 90.0,
+        "end_sec": 96.0,
+        "shows": "simulated",
+        "idea": "He always works him out. The only question is when.",
+        "note": "Model result, movement drawn. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 90.5,
+            "text": "He works Pacquiao out both times."
+          },
+          {
+            "at": 93.1,
+            "text": "On the right, it just takes him too long."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "breath_recovers",
+        "take": 1,
+        "until": 8.8,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 0.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 9.4,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 9.3,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 10.0,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 18.0,
+        "level": 0.45,
+        "pan": -0.85
+      },
+      {
+        "at": 10.3,
+        "sound": "crowd_swell",
+        "take": 2,
+        "until": 18.3,
+        "level": 0.45,
+        "pan": 0.85
+      },
+      {
+        "at": 12.9,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 14.4,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 15.7,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 17.55,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 17.88,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 17.95,
+        "sound": "crowd_gasp",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": -0.85
+      },
+      {
+        "at": 18.05,
+        "sound": "crowd_gasp",
+        "take": 2,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.85
+      },
+      {
+        "at": 21.1,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 21.38,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 21.45,
+        "sound": "crowd_gasp",
+        "take": 3,
+        "until": null,
+        "level": 0.45,
+        "pan": -0.85
+      },
+      {
+        "at": 21.55,
+        "sound": "crowd_gasp",
+        "take": 4,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.85
+      },
+      {
+        "at": 24.05,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.25,
+        "pan": 0.0
+      },
+      {
+        "at": 24.38,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 24.45,
+        "sound": "crowd_roar",
+        "take": 1,
+        "until": 28.4,
+        "level": 0.45,
+        "pan": -0.85
+      },
+      {
+        "at": 24.55,
+        "sound": "crowd_roar",
+        "take": 2,
+        "until": 28.6,
+        "level": 0.45,
+        "pan": 0.85
+      },
+      {
+        "at": 26.1,
+        "sound": "bell",
+        "take": 1,
+        "until": null,
+        "level": 0.45,
+        "pan": 0.0
+      },
+      {
+        "at": 28.0,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 36.4,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 31.35,
+        "sound": "crowd_roar",
+        "take": 3,
+        "until": 34.2,
+        "level": 0.72,
+        "pan": -1.0
+      },
+      {
+        "at": 34.4,
+        "sound": "crowd_roar",
+        "take": 4,
+        "until": 37.4,
+        "level": 0.8,
+        "pan": 1.0
+      },
+      {
+        "at": 37.0,
+        "sound": "rewind",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 38.6,
+        "sound": "rewind",
+        "take": 2,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 40.2,
+        "sound": "rewind",
+        "take": 1,
+        "until": null,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 43.6,
+        "sound": "time_starts",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 44.0,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 52.4,
+        "level": 0.45,
+        "pan": -0.7
+      },
+      {
+        "at": 46.2,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 48.3,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 50.6,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 50.75,
+        "sound": "time_stops",
+        "take": 2,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 52.5,
+        "sound": "rewind",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 54.2,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 58.2,
+        "level": 0.45,
+        "pan": 0.7
+      },
+      {
+        "at": 56.9,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 56.95,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 57.05,
+        "sound": "crowd_gasp",
+        "take": 1,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.6
+      },
+      {
+        "at": 57.3,
+        "sound": "time_stops",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 58.2,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 63.0,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 62.8,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 90.2,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 67.4,
+        "sound": "time_starts",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 78.3,
+        "sound": "time_starts",
+        "take": 2,
+        "until": null,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 90.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 95.6,
+        "level": 0.32,
+        "pan": -0.85
+      },
+      {
+        "at": 90.0,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 95.6,
+        "level": 0.32,
+        "pan": 0.85
+      },
+      {
+        "at": 90.2,
+        "sound": "breath_calm",
+        "take": 1,
+        "until": 95.4,
+        "level": 0.35,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": null,
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": null,
+    "music": [
+      {
+        "at": 36.0,
+        "until": 96.0,
+        "track": "omega",
+        "start": 136.7,
+        "level": 0.38,
+        "grows_from": 0.6,
+        "fade_in": 2.5,
+        "fade_out": 1.8
+      }
+    ],
+    "other_fighter_file": null,
+    "other_stance": null,
+    "shots": [
+      "nine_gone",
+      "last_three",
+      "decision",
+      "round_five",
+      "how_often",
+      "too_late"
+    ],
+    "flat": []
+  },
+  {
+    "schema_version": "0.3.0",
+    "scene_id": "what_we_know",
+    "title": "What We Know",
+    "question": "So who wins?",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_sec": 154.4,
+    "audio_filename": "scene3d_what_we_know.m4a",
+    "beats": [
+      {
+        "beat_id": "who_wins",
+        "start_sec": 0.0,
+        "end_sec": 9.4,
+        "shows": "simulated",
+        "idea": "The honest answer is a lean, not a pick.",
+        "note": "His guard is taken from one fight on tape. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 0.9,
+            "text": "So who wins?"
+          },
+          {
+            "at": 3.1,
+            "text": "With our best numbers, Mayweather wins 54 in a hundred. Pacquiao, 44."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "first_night",
+        "start_sec": 9.4,
+        "end_sec": 31.4,
+        "shows": "imagined",
+        "idea": "One night it could have been, made only of things these two men have really done.",
+        "note": null,
+        "lines": [],
+        "moves": [
+          {
+            "at": 10.9,
+            "by": "b",
+            "move": "Straight right",
+            "fight": "Judah, 2006",
+            "source_ref": "https://www.irishexaminer.com/sport/othersport/arid-30675458.html"
+          },
+          {
+            "at": 13.1,
+            "by": "a",
+            "move": "Double jab, then the left to the body",
+            "fight": "De La Hoya, 2008, round 2",
+            "source_ref": "https://www.philstar.com/headlines/2008/12/08/421874/mismatch-century"
+          },
+          {
+            "at": 16.45,
+            "by": "b",
+            "move": "Leans back from the jab, then the right",
+            "fight": "Mosley, 2010",
+            "source_ref": "https://mmasucka.com/news/the-floyd-mayweather-style-guide-part-1-offensive-variety/"
+          },
+          {
+            "at": 18.7,
+            "by": "a",
+            "move": "Punches on the ropes",
+            "fight": "De La Hoya, 2008, round 7",
+            "source_ref": "https://www.philstar.com/headlines/2008/12/08/421874/mismatch-century"
+          },
+          {
+            "at": 21.15,
+            "by": "b",
+            "move": "Holds on",
+            "fight": "Mosley, 2010, round 2",
+            "source_ref": "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"
+          },
+          {
+            "at": 23.7,
+            "by": "b",
+            "move": "Check hook",
+            "fight": "Hatton, 2007, round 10",
+            "source_ref": "https://www.skysports.com/boxing/news/2956082/rickys-dream-ruined"
+          },
+          {
+            "at": 26.9,
+            "by": "b",
+            "move": "Hard right hands",
+            "fight": "Mosley, 2010, rounds 6 and 7",
+            "source_ref": "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"
+          },
+          {
+            "at": 28.35,
+            "by": "a",
+            "move": "Waves him in",
+            "fight": "Cotto, 2009, round 3",
+            "source_ref": "https://www.si.com/more-sports/2009/11/15/pacquiao-cottoblog"
+          }
+        ],
+        "source": null
+      },
+      {
+        "beat_id": "dont_bet",
+        "start_sec": 31.4,
+        "end_sec": 36.0,
+        "shows": "illustrated",
+        "idea": "What we have just watched is a drawing, not a prediction.",
+        "note": "One night we imagined. In a hundred, he wins 54, and Pacquiao 44",
+        "lines": [
+          {
+            "at": 32.3,
+            "text": "Mayweather has a slight edge, but we wouldn't bet on it."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "two_nights",
+        "start_sec": 36.0,
+        "end_sec": 48.0,
+        "shows": "real_fight",
+        "idea": "Two men who had just met can have a very different night the next time.",
+        "note": "Movement is drawn, not recorded",
+        "lines": [
+          {
+            "at": 36.4,
+            "text": "Because no fighter has the same night twice."
+          },
+          {
+            "at": 39.6,
+            "text": "Marcos Maidana fought Mayweather twice in 2014."
+          },
+          {
+            "at": 43.3,
+            "text": "He landed 221 punches. Then 128."
+          }
+        ],
+        "moves": [],
+        "source": {
+          "source_label": "Punch counts as printed by CBS Philadelphia and Fox Sports",
+          "evidence_tier": "tier_2_editorial_record",
+          "status": "verified",
+          "citation_ref": "https://www.cbsnews.com/philadelphia/news/floyd-mayweather-jr-wins-tough-fight/",
+          "more_refs": [
+            "https://www.foxsports.com/stories/boxing/mayweather-overcomes-apparent-bite-to-get-win-over-maidana"
+          ]
+        }
+      },
+      {
+        "beat_id": "another_night",
+        "start_sec": 48.0,
+        "end_sec": 56.8,
+        "shows": "simulated",
+        "idea": "Who turns up on the night can change the result.",
+        "note": "Set by how far 25 real fights strayed from what each man usually does. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 48.6,
+            "text": "So we gave every fight a different night, and changed nothing else."
+          },
+          {
+            "at": 52.9,
+            "text": "44 times in a hundred, the result changed."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "wrong_numbers",
+        "start_sec": 56.8,
+        "end_sec": 72.4,
+        "shows": "simulated",
+        "idea": "We can't name a winner, and neither can anyone else.",
+        "note": "How far off each number could be: from the real fights where we can, our guess where we can't",
+        "lines": [
+          {
+            "at": 57.3,
+            "text": "And our numbers could be wrong. So we changed them all a little, 200 times."
+          },
+          {
+            "at": 62.7,
+            "text": "Eight times in ten, Pacquiao came out between 25 and 64 in a hundred."
+          },
+          {
+            "at": 68.2,
+            "text": "So anyone who says they know is guessing, and that includes us."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "the_judges",
+        "start_sec": 72.4,
+        "end_sec": 77.7,
+        "shows": "simulated",
+        "idea": "Some things stay true however wrong we are.",
+        "note": "Out of the same 200 re-runs. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 73.0,
+            "text": "But some things hardly moved. It usually goes to the judges."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "final_test",
+        "start_sec": 77.7,
+        "end_sec": 92.4,
+        "shows": "simulated",
+        "idea": "We tested ourselves on real fights, and we failed.",
+        "note": "The pass marks were fixed before we counted any punches. Fighter stats not yet verified",
+        "lines": [
+          {
+            "at": 77.9,
+            "text": "We kept four real fights back, and tested ourselves on them once."
+          },
+          {
+            "at": 82.0,
+            "text": "We picked all four winners."
+          },
+          {
+            "at": 84.2,
+            "text": "But we missed three of our six marks, so we failed."
+          },
+          {
+            "at": 88.3,
+            "text": "And our ideas, including how fast he reads him, didn't help us call the rounds."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "our_opinion",
+        "start_sec": 92.4,
+        "end_sec": 107.2,
+        "shows": "illustrated",
+        "idea": "We have an opinion about the drama, and it is only that.",
+        "note": "Our opinion, not a finding. Mayweather said he had offered a fair compromise",
+        "lines": [
+          {
+            "at": 93.56,
+            "text": "We left the drama out on purpose."
+          },
+          {
+            "at": 95.9,
+            "text": "But we do have an opinion about it."
+          },
+          {
+            "at": 98.4,
+            "text": "A fighter who's happy with a fight doesn't keep finding problems with it."
+          },
+          {
+            "at": 102.4,
+            "text": "We think this one was in Mayweather's head."
+          },
+          {
+            "at": 105.2,
+            "text": "Nobody can measure that."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "suppose",
+        "start_sec": 107.2,
+        "end_sec": 116.8,
+        "shows": "simulated",
+        "idea": "If the fight was in Mayweather's head, it is Pacquiao's fight.",
+        "note": "What if. Our opinion, not a finding. Mayweather said he had offered a fair compromise. Stats not yet verified",
+        "lines": [
+          {
+            "at": 107.7,
+            "text": "So suppose it's true, and it gives him a typical bad night."
+          },
+          {
+            "at": 111.4,
+            "text": "Then Pacquiao wins 65 in a hundred. Mayweather, 33."
+          }
+        ],
+        "moves": [],
+        "source": null
+      },
+      {
+        "beat_id": "second_night",
+        "start_sec": 116.8,
+        "end_sec": 138.8,
+        "shows": "imagined",
+        "idea": "The other night it could have been.",
+        "note": null,
+        "lines": [],
+        "moves": [
+          {
+            "at": 117.1,
+            "by": "a",
+            "move": "Taps his gloves together",
+            "fight": "Cotto, 2009, round 11",
+            "source_ref": "https://www.si.com/more-sports/2009/11/15/pacquiao-cottoblog"
+          },
+          {
+            "at": 118.1,
+            "by": "a",
+            "move": "In and out, quick lefts",
+            "fight": "De La Hoya, 2008, round 1",
+            "source_ref": "https://philboxing.com/story-20792"
+          },
+          {
+            "at": 120.7,
+            "by": "a",
+            "move": "Right hook round the guard",
+            "fight": "Hatton, 2009, round 1",
+            "source_ref": "https://www.si.com/more-sports/2009/05/04/04-0manny-pacquiao-kos-ricky-hatton"
+          },
+          {
+            "at": 124.25,
+            "by": "b",
+            "move": "Steps back, counter right",
+            "fight": "Mosley, 2010, round 5",
+            "source_ref": "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"
+          },
+          {
+            "at": 126.1,
+            "by": "a",
+            "move": "On the ropes, taking it",
+            "fight": "Cotto, 2009, round 4",
+            "source_ref": "https://www.boxinginsider.com/headlines/pacquiao-defeats-miguel-cotto-with-a-tko-in-12/"
+          },
+          {
+            "at": 127.85,
+            "by": "a",
+            "move": "Fires back from every side",
+            "fight": "Cotto, 2009, round 7",
+            "source_ref": "https://www.si.com/more-sports/2009/11/15/pacquiao-cottoblog"
+          },
+          {
+            "at": 130.9,
+            "by": "a",
+            "move": "Big left hand",
+            "fight": "Cotto, 2009, round 4",
+            "source_ref": "https://www.boxinginsider.com/headlines/pacquiao-defeats-miguel-cotto-with-a-tko-in-12/"
+          },
+          {
+            "at": 132.7,
+            "by": "b",
+            "move": "Holds on",
+            "fight": "Mosley, 2010, round 2",
+            "source_ref": "https://www.si.com/more-sports/2010/05/02/mosley-mayweatherblog"
+          },
+          {
+            "at": 134.0,
+            "by": "a",
+            "move": "Punch after punch in the corner",
+            "fight": "De La Hoya, 2008, round 7",
+            "source_ref": "https://philboxing.com/story-20792"
+          }
+        ],
+        "source": null
+      },
+      {
+        "beat_id": "how_long",
+        "start_sec": 138.8,
+        "end_sec": 154.4,
+        "shows": "simulated",
+        "idea": "The film's whole argument, in two lines, and an invitation.",
+        "note": "Every simulated number in this film rests on figures we still have to check",
+        "lines": [
+          {
+            "at": 140.9,
+            "text": "In our model, it comes down to how fast Mayweather reads him."
+          },
+          {
+            "at": 144.47,
+            "text": "Real fights haven't backed that up, so it's still an open question."
+          },
+          {
+            "at": 149.1,
+            "text": "If you can prove us wrong, please do."
+          }
+        ],
+        "moves": [],
+        "source": null
+      }
+    ],
+    "sounds": [
+      {
+        "at": 0.0,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 9.6,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 0.3,
+        "sound": "heartbeat",
+        "take": 1,
+        "until": 9.3,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 8.75,
+        "sound": "time_starts",
+        "take": 1,
+        "until": 9.5,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 9.4,
+        "sound": "bell",
+        "take": 1,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 9.4,
+        "sound": "crowd_surge",
+        "take": 1,
+        "until": 24.0,
+        "level": 0.62,
+        "pan": 0.0
+      },
+      {
+        "at": 9.5,
+        "sound": "footwork",
+        "take": 1,
+        "until": 15.4,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 10.35,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 10.9,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 11.05,
+        "sound": "crowd_ooh",
+        "take": 1,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 13.1,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.62,
+        "pan": 0.0
+      },
+      {
+        "at": 13.48,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.66,
+        "pan": 0.0
+      },
+      {
+        "at": 14.15,
+        "sound": "punch_body",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 14.22,
+        "sound": "exhale",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 16.15,
+        "sound": "time_stops",
+        "take": 1,
+        "until": 17.3,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 16.45,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 17.4,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 17.55,
+        "sound": "crowd_ooh",
+        "take": 2,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 18.4,
+        "sound": "ropes",
+        "take": 1,
+        "until": 21.2,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 19.3,
+        "sound": "crowd_swell",
+        "take": 1,
+        "until": 23.8,
+        "level": 0.5,
+        "pan": 0.0
+      },
+      {
+        "at": 18.7,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 18.98,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 19.3,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.92,
+        "pan": 0.0
+      },
+      {
+        "at": 19.62,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.72,
+        "pan": 0.0
+      },
+      {
+        "at": 19.94,
+        "sound": "punch_body",
+        "take": 3,
+        "until": null,
+        "level": 0.92,
+        "pan": 0.0
+      },
+      {
+        "at": 20.28,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 20.6,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 21.15,
+        "sound": "clinch",
+        "take": 1,
+        "until": 22.4,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 22.4,
+        "sound": "footwork",
+        "take": 2,
+        "until": 23.7,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 23.7,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 23.78,
+        "sound": "time_stops",
+        "take": 2,
+        "until": 25.0,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 25.0,
+        "sound": "crowd_gasp",
+        "take": 1,
+        "until": 28.4,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 25.2,
+        "sound": "crowd_surge",
+        "take": 2,
+        "until": 31.5,
+        "level": 0.66,
+        "pan": 0.0
+      },
+      {
+        "at": 25.62,
+        "sound": "ropes",
+        "take": 2,
+        "until": 26.5,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 25.66,
+        "sound": "step_heavy",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 26.9,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 27.62,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 27.75,
+        "sound": "crowd_ooh",
+        "take": 3,
+        "until": null,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 29.6,
+        "sound": "crowd_roar",
+        "take": 2,
+        "until": 31.5,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 28.35,
+        "sound": "exhale",
+        "take": 1,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 29.56,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 29.82,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.9,
+        "pan": 0.0
+      },
+      {
+        "at": 30.08,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.9,
+        "pan": 0.0
+      },
+      {
+        "at": 30.34,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 30.75,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 30.75,
+        "sound": "bell",
+        "take": 2,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 31.2,
+        "sound": "pencil",
+        "take": 1,
+        "until": 34.2,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 31.4,
+        "sound": "empty_room",
+        "take": 2,
+        "until": 36.2,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 35.8,
+        "sound": "projector",
+        "take": 1,
+        "until": 48.0,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 36.0,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 48.2,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 37.2,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.3,
+        "pan": -0.5
+      },
+      {
+        "at": 37.72,
+        "sound": "punch_body",
+        "take": 3,
+        "until": null,
+        "level": 0.32,
+        "pan": -0.5
+      },
+      {
+        "at": 39.1,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.3,
+        "pan": -0.5
+      },
+      {
+        "at": 40.6,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.36,
+        "pan": -0.5
+      },
+      {
+        "at": 41.0,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.4,
+        "pan": -0.5
+      },
+      {
+        "at": 41.45,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.4,
+        "pan": -0.5
+      },
+      {
+        "at": 42.1,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.36,
+        "pan": 0.5
+      },
+      {
+        "at": 43.6,
+        "sound": "pencil",
+        "take": 2,
+        "until": 45.2,
+        "level": 0.34,
+        "pan": -0.4
+      },
+      {
+        "at": 45.6,
+        "sound": "pencil",
+        "take": 1,
+        "until": 46.6,
+        "level": 0.34,
+        "pan": 0.4
+      },
+      {
+        "at": 46.2,
+        "sound": "punch_miss",
+        "take": 2,
+        "until": null,
+        "level": 0.36,
+        "pan": 0.5
+      },
+      {
+        "at": 47.9,
+        "sound": "time_starts",
+        "take": 2,
+        "until": 49.4,
+        "level": 0.24,
+        "pan": 0.0
+      },
+      {
+        "at": 48.2,
+        "sound": "crowd_murmur",
+        "take": 2,
+        "until": 57.2,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 53.0,
+        "sound": "tick",
+        "take": 1,
+        "until": 55.4,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 56.9,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 72.6,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 59.9,
+        "sound": "tick",
+        "take": 2,
+        "until": 62.2,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 62.9,
+        "sound": "time_stops",
+        "take": 1,
+        "until": 65.6,
+        "level": 0.2,
+        "pan": 0.0
+      },
+      {
+        "at": 67.9,
+        "sound": "time_starts",
+        "take": 1,
+        "until": 69.6,
+        "level": 0.18,
+        "pan": 0.0
+      },
+      {
+        "at": 72.4,
+        "sound": "empty_room",
+        "take": 2,
+        "until": 92.6,
+        "level": 0.14,
+        "pan": 0.0
+      },
+      {
+        "at": 73.4,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 74.05,
+        "sound": "page",
+        "take": 2,
+        "until": null,
+        "level": 0.36,
+        "pan": 0.0
+      },
+      {
+        "at": 74.75,
+        "sound": "page",
+        "take": 1,
+        "until": null,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 79.2,
+        "sound": "pencil",
+        "take": 1,
+        "until": 81.4,
+        "level": 0.3,
+        "pan": 0.0
+      },
+      {
+        "at": 82.1,
+        "sound": "pencil",
+        "take": 2,
+        "until": 83.9,
+        "level": 0.4,
+        "pan": 0.0
+      },
+      {
+        "at": 84.45,
+        "sound": "pencil",
+        "take": 1,
+        "until": 86.2,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 86.95,
+        "sound": "step_heavy",
+        "take": 1,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 86.95,
+        "sound": "clapper",
+        "take": 2,
+        "until": 87.35,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 89.4,
+        "sound": "pencil",
+        "take": 1,
+        "until": 91.4,
+        "level": 0.28,
+        "pan": 0.0
+      },
+      {
+        "at": 92.4,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 107.4,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 92.7,
+        "sound": "lights",
+        "take": 2,
+        "until": null,
+        "level": 0.26,
+        "pan": 0.0
+      },
+      {
+        "at": 106.9,
+        "sound": "time_starts",
+        "take": 2,
+        "until": 108.2,
+        "level": 0.22,
+        "pan": 0.0
+      },
+      {
+        "at": 107.2,
+        "sound": "crowd_murmur",
+        "take": 1,
+        "until": 116.6,
+        "level": 0.16,
+        "pan": 0.0
+      },
+      {
+        "at": 112.3,
+        "sound": "tick",
+        "take": 1,
+        "until": 114.8,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 116.15,
+        "sound": "time_starts",
+        "take": 1,
+        "until": 116.9,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 116.8,
+        "sound": "bell",
+        "take": 1,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 116.8,
+        "sound": "crowd_surge",
+        "take": 2,
+        "until": 121.0,
+        "level": 0.62,
+        "pan": 0.0
+      },
+      {
+        "at": 116.9,
+        "sound": "footwork",
+        "take": 2,
+        "until": 120.4,
+        "level": 0.42,
+        "pan": 0.0
+      },
+      {
+        "at": 117.1,
+        "sound": "punch_jab",
+        "take": 1,
+        "until": null,
+        "level": 0.62,
+        "pan": 0.0
+      },
+      {
+        "at": 117.4,
+        "sound": "punch_jab",
+        "take": 2,
+        "until": null,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 118.1,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 118.9,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 119.05,
+        "sound": "crowd_ooh",
+        "take": 2,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 120.7,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 120.78,
+        "sound": "time_stops",
+        "take": 1,
+        "until": 122.0,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 122.0,
+        "sound": "crowd_gasp",
+        "take": 2,
+        "until": 125.4,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 122.0,
+        "sound": "crowd_surge",
+        "take": 1,
+        "until": 130.4,
+        "level": 0.64,
+        "pan": 0.0
+      },
+      {
+        "at": 123.9,
+        "sound": "punch_miss",
+        "take": 1,
+        "until": null,
+        "level": 0.35,
+        "pan": 0.0
+      },
+      {
+        "at": 124.25,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 124.4,
+        "sound": "crowd_ooh",
+        "take": 1,
+        "until": null,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 127.9,
+        "sound": "crowd_roar",
+        "take": 3,
+        "until": 130.4,
+        "level": 0.55,
+        "pan": 0.0
+      },
+      {
+        "at": 125.8,
+        "sound": "ropes",
+        "take": 1,
+        "until": 128.0,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 126.1,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.72,
+        "pan": 0.0
+      },
+      {
+        "at": 126.42,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.88,
+        "pan": 0.0
+      },
+      {
+        "at": 126.78,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.72,
+        "pan": 0.0
+      },
+      {
+        "at": 127.12,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.92,
+        "pan": 0.0
+      },
+      {
+        "at": 127.85,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 128.12,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 128.4,
+        "sound": "punch_body",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 128.74,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 129.06,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 130.2,
+        "sound": "time_stops",
+        "take": 2,
+        "until": 131.6,
+        "level": 0.32,
+        "pan": 0.0
+      },
+      {
+        "at": 130.9,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 131.1,
+        "sound": "crowd_gasp",
+        "take": 3,
+        "until": 134.2,
+        "level": 0.7,
+        "pan": 0.0
+      },
+      {
+        "at": 131.9,
+        "sound": "crowd_surge",
+        "take": 2,
+        "until": 139.2,
+        "level": 0.68,
+        "pan": 0.0
+      },
+      {
+        "at": 131.2,
+        "sound": "ear_ring",
+        "take": 1,
+        "until": 133.0,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 132.7,
+        "sound": "clinch",
+        "take": 2,
+        "until": 133.8,
+        "level": 0.6,
+        "pan": 0.0
+      },
+      {
+        "at": 135.8,
+        "sound": "crowd_roar",
+        "take": 4,
+        "until": 139.8,
+        "level": 0.62,
+        "pan": 0.0
+      },
+      {
+        "at": 134.0,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 134.28,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 134.58,
+        "sound": "punch_body",
+        "take": 2,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 134.9,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.95,
+        "pan": 0.0
+      },
+      {
+        "at": 135.2,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 135.48,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 135.8,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 136.1,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 136.38,
+        "sound": "punch_blocked",
+        "take": 2,
+        "until": null,
+        "level": 0.75,
+        "pan": 0.0
+      },
+      {
+        "at": 136.92,
+        "sound": "punch_head",
+        "take": 3,
+        "until": null,
+        "level": 0.92,
+        "pan": 0.0
+      },
+      {
+        "at": 137.2,
+        "sound": "punch_blocked",
+        "take": 1,
+        "until": null,
+        "level": 0.72,
+        "pan": 0.0
+      },
+      {
+        "at": 137.47,
+        "sound": "punch_head",
+        "take": 1,
+        "until": null,
+        "level": 0.92,
+        "pan": 0.0
+      },
+      {
+        "at": 137.74,
+        "sound": "punch_head",
+        "take": 4,
+        "until": null,
+        "level": 0.92,
+        "pan": 0.0
+      },
+      {
+        "at": 138.15,
+        "sound": "punch_head",
+        "take": 2,
+        "until": null,
+        "level": 1.0,
+        "pan": 0.0
+      },
+      {
+        "at": 138.15,
+        "sound": "bell",
+        "take": 2,
+        "until": null,
+        "level": 0.8,
+        "pan": 0.0
+      },
+      {
+        "at": 138.6,
+        "sound": "crowd_applause",
+        "take": 1,
+        "until": 144.6,
+        "level": 0.34,
+        "pan": 0.0
+      },
+      {
+        "at": 143.0,
+        "sound": "empty_room",
+        "take": 1,
+        "until": 154.3,
+        "level": 0.12,
+        "pan": 0.0
+      }
+    ],
+    "real_fight": null,
+    "timeline": null,
+    "tape": null,
+    "study": null,
+    "title_card": null,
+    "page_address": "toolate.fourdge.com",
+    "music": [
+      {
+        "at": 9.4,
+        "until": 31.6,
+        "track": "simulacra",
+        "start": 208.44,
+        "level": 0.8,
+        "grows_from": 1.0,
+        "fade_in": 0.02,
+        "fade_out": 0.5
+      },
+      {
+        "at": 116.8,
+        "until": 139.0,
+        "track": "simulacra",
+        "start": 208.44,
+        "level": 0.8,
+        "grows_from": 1.0,
+        "fade_in": 0.02,
+        "fade_out": 0.5
+      },
+      {
+        "at": 139.0,
+        "until": 154.4,
+        "track": "adrift",
+        "start": 377.2,
+        "level": 0.38,
+        "grows_from": 1.0,
+        "fade_in": 1.2,
+        "fade_out": 1.6
+      }
+    ],
+    "other_fighter_file": null,
+    "other_stance": "orthodox",
+    "shots": [
+      "who_wins",
+      "first_night",
+      "dont_bet",
+      "two_nights",
+      "another_night",
+      "wrong_numbers",
+      "the_judges",
+      "our_opinion",
+      "suppose",
+      "second_night"
+    ],
+    "flat": []
+  }
+]

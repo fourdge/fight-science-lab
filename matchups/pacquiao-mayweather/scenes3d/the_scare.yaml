@@ -1,0 +1,138 @@
+schema_version: "0.3.0"
+scene_id: "the_scare"
+title: "The Scare"
+question: "What does it cost Mayweather to get hurt?"
+fps: 30
+width: 1920
+height: 1080
+duration_sec: 69.4
+audio_filename: "scene3d_the_scare.m4a"
+other_fighter_file: "fighters/mosley_2010.yaml"
+shots: ["the_punch", "the_hold", "it_happened", "the_bell"]
+flat: ["the_cost"]
+
+# Scene 5 of the 3D film, from SCRIPT_3D.md. The camera work is in
+# film3d/shots/the_scare.py and takes every time from this file, so a blow is seen when it is heard.
+#
+# {names} in braces are filled in from artifacts/story.json. Never type a simulated number here.
+# `at` is seconds from the start of the scene.
+#
+# The cost is cause and effect: every fight that reaches round four is run with the punch and without it, on
+# the same luck. Never compare fights where it happened to land with fights where it did not.
+beats:
+  - beat_id: "the_punch"
+    start_sec: 0.0
+    end_sec: 12.2
+    shows: "illustrated"
+    idea: "Something goes wrong for the man who never gets hit."
+    lines:
+      - {at: 0.7, text: "Round four. Mayweather is starting to read him."}
+
+  - beat_id: "the_lane"
+    start_sec: 12.2
+    end_sec: 22.6
+    shows: "illustrated"
+    idea: "The punch landed because of where the feet were."
+    lines:
+      - {at: 12.5, text: "From above, it's simple."}
+      - {at: 15.0, text: "Pacquiao steps outside the front foot."}
+      - {at: 17.8, text: "Now nothing stands between his left hand and the chin."}
+
+  - beat_id: "the_hold"
+    start_sec: 22.6
+    end_sec: 34.0
+    shows: "simulated"
+    note: "Model result, movement drawn. Fighter stats not yet verified"
+    idea: "The skill is what he does while hurt."
+    lines:
+      - {at: 23.1, text: "His legs are gone. But look what he does next."}
+      - {at: 26.55, text: "He doesn't swing back. He grabs on, and holds."}
+      - {at: 30.4, text: "{survives} times in a hundred, he makes it to the bell."}
+
+  - beat_id: "it_happened"
+    start_sec: 34.0
+    end_sec: 44.4
+    shows: "real_fight"
+    note: "Movement is drawn, not recorded"
+    idea: "This is not a computer's invention."
+    lines:
+      - {at: 34.4, text: "It has happened for real."}
+      - {at: 36.5, text: "Shane Mosley, 2010, round two."}
+      - {at: 39.9, text: "Mayweather held on, changed his approach, and won easily."}
+    source:
+      source_label: "Drawn from Shane Mosley's account, ESPN"
+      evidence_tier: "tier_2_editorial_record"
+      status: "verified"
+      citation_ref: "https://africa.espn.com/boxing/story/_/id/29105881/shane-mosley-day-almost-kod-floyd-mayweather"
+
+  - beat_id: "the_cost"
+    start_sec: 44.4
+    end_sec: 64.4
+    shows: "simulated"
+    note: "The same fights, with and without one punch. Fighter stats not yet verified"
+    idea: "The punch wins fights by ending them. If he survives it, nobody is far ahead."
+    lines:
+      - {at: 44.9, text: "But this is Pacquiao. Without that punch, he wins {a_win_unhurt} fights in a hundred."}
+      - {at: 50.4, text: "Land it, and he wins {a_win_hurt}."}
+      - {at: 53.1, text: "The extra wins are all stoppages. With the judges, he does no better than before."}
+      - {at: 58.2, text: "So if Mayweather makes it to the bell, it's still a close fight."}
+
+  - beat_id: "the_bell"
+    start_sec: 64.4
+    end_sec: 69.4
+    shows: "illustrated"
+    idea: "The clock is now the opponent."
+    lines:
+      - {at: 65.4, text: "Eight rounds left. Sixty seconds to fix it."}
+
+# Each id is a sound in film3d/sounds.yaml. `take` is which recording of it, `until` cuts it off.
+sounds:
+  # The exchange
+  - {at: 0.0, sound: "crowd_murmur", take: 1, until: 6.75, level: 0.55}
+  - {at: 0.0, sound: "footwork", take: 1, until: 6.0, level: 0.45}
+  - {at: 1.95, sound: "punch_miss", take: 1, level: 0.20}
+  - {at: 3.40, sound: "punch_blocked", take: 1, level: 0.30}
+  - {at: 5.75, sound: "step_heavy", take: 1, level: 0.25}
+  # It lands, and time stops
+  - {at: 6.55, sound: "punch_head", take: 1, level: 1.0}
+  - {at: 6.60, sound: "punch_body", take: 2, level: 0.80}
+  - {at: 6.65, sound: "crowd_gasp", take: 3, until: 7.6, level: 0.50}
+  - {at: 6.90, sound: "time_stops", take: 2, level: 0.32}
+  - {at: 7.40, sound: "ear_ring", take: 1, until: 12.4, level: 0.30}
+  - {at: 8.20, sound: "heartbeat", take: 2, until: 14.0, level: 0.55}
+  # From above, and back again
+  - {at: 13.75, sound: "rewind", take: 1, level: 0.32}
+  - {at: 16.20, sound: "step_heavy", take: 2, level: 0.22}
+  - {at: 18.30, sound: "pencil", take: 2, until: 20.4, level: 0.35}
+  - {at: 21.60, sound: "punch_head", take: 2, level: 0.75}
+  - {at: 21.65, sound: "crowd_roar", take: 2, until: 24.2, level: 0.55}
+  # The hold
+  - {at: 22.6, sound: "heartbeat", take: 1, until: 32.4, level: 0.50}
+  - {at: 22.6, sound: "ear_ring", take: 2, until: 28.4, level: 0.18}
+  - {at: 23.9, sound: "crowd_swell", take: 2, until: 31.5, level: 0.30}
+  - {at: 24.4, sound: "punch_blocked", take: 2, level: 0.30}
+  - {at: 25.6, sound: "punch_miss", take: 2, level: 0.20}
+  - {at: 28.35, sound: "clinch", take: 1, level: 0.60}
+  - {at: 28.6, sound: "breath_tired", take: 1, until: 33.8, level: 0.60}
+  # For real
+  - {at: 34.0, sound: "projector", take: 1, until: 41.9, level: 0.35}
+  - {at: 35.95, sound: "punch_head", take: 3, level: 0.50}
+  - {at: 36.0, sound: "crowd_gasp", take: 2, until: 39.0, level: 0.35}
+  # The count
+  - {at: 44.4, sound: "page", take: 2, level: 0.20}
+  - {at: 44.8, sound: "crowd_murmur", take: 2, until: 64.2, level: 0.12}
+  - {at: 50.5, sound: "punch_head", take: 4, level: 0.32}
+  # The bell
+  - {at: 64.5, sound: "bell", take: 4, level: 0.35}
+  - {at: 64.5, sound: "crowd_applause", take: 1, until: 69.4, level: 0.30}
+  - {at: 65.6, sound: "corner_voices", take: 2, until: 69.4, level: 0.30}
+
+real_fight:
+  opponent: "Shane Mosley"
+  date_label: "May 1, 2010"
+  round: 2
+  quote: "He changed his pattern and started being more cautious…"
+  quoted: "Shane Mosley"
+  cards: ["119-109", "119-109", "118-110"]
+  verdict: "Mayweather, by unanimous decision"
+  won_by: "b"

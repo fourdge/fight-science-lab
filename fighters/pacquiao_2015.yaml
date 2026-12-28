@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "pacquiao_2015"
+full_name: "Manny Pacquiao (2015)"
+short_name: "PAC 2015"
+era_label: "Pacquiao (2015 Bout)"
+era_start_year: 2015
+era_end_year: 2015
+stance: "southpaw"
+default_tactical_mode: "diminished_2015_southpaw"
+open_stance_switch_mode: null
+tactical_archetype: "Post-peak southpaw with aging velocity decay"
+
+biometrics:
+  height_cm:
+    value: 169.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.boxinginsider.com/columns/floyd-mayweather-vs-manny-pacquiao-the-big-fight-by-the-numbers/"
+    verification_note: "5'6.5\" (168.9 cm). Fox Sports says he was officially 1 1/2 inches shorter than Mayweather's 5-8."
+  reach_cm:
+    value: 170.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.boxinginsider.com/columns/floyd-mayweather-vs-manny-pacquiao-the-big-fight-by-the-numbers/"
+    verification_note: "67 in (170.2 cm) in the same table."
+  matchup_weight_lb:
+    value: 145.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.foxsports.com/stories/boxing/floyd-mayweather-manny-pacquiao-hit-mark-at-weigh-in-for-historic-fight"
+    verification_note: "Weigh-in, May 1, 2015."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 63.4
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  total_connect_pct:
+    value: 33.6
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  power_connect_pct:
+    value: 43.0
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_connect_pct:
+    value: 24.9
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_punches_thrown_per_round:
+    value: 49.0
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  body_shot_share_of_landed:
+    value: 0.15
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Our estimate, not a published figure. 22 of 198 landed on Bradley, and about 43 of 229 on Algieri, from the fights around it. CompuBox's report on Broner (2019) caps the two at 16%. See docs/reviews/fighter_stat_sources.md."
+  late_round_output_retention_ratio:
+    value: 0.85
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending verified 2015 late-round output ratio."
+  knockdown_rate_per_12_rounds:
+    value: 0.93
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. Same as his peak file: a separate 2015 value forecast no better. Raw average: 6 in 24 rounds, 3.00, all six against Algieri."
+
+tactical_traits:
+  feint_branch_complexity: 3.0
+  perceptual_download_skill: 0.45
+  guard_entropy_filter: 0.42
+  crisis_composure: 0.72
+  durability_index: 1.00
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Models Pacquiao at 36. No injury handicap: how much the shoulder cost him is not known from anything but the fight itself."

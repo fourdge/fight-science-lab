@@ -1,0 +1,406 @@
+{
+  "$defs": {
+    "BoxingEngineConstants": {
+      "additionalProperties": false,
+      "description": "Shared sport-level physical constants used identically across headline & backtests.",
+      "properties": {
+        "exchanges_per_round": {
+          "maximum": 20,
+          "minimum": 4,
+          "title": "Exchanges Per Round",
+          "type": "integer"
+        },
+        "open_stance_switch_threshold": {
+          "maximum": 0.9,
+          "minimum": 0.15,
+          "title": "Open Stance Switch Threshold",
+          "type": "number"
+        },
+        "open_stance_switch_min_round": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Open Stance Switch Min Round",
+          "type": "integer"
+        },
+        "body_shot_fatigue_weight": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Body Shot Fatigue Weight",
+          "type": "number"
+        },
+        "knockdown_carryover_decay": {
+          "maximum": 0.9,
+          "minimum": 0.1,
+          "title": "Knockdown Carryover Decay",
+          "type": "number"
+        },
+        "round_execution_sigma": {
+          "maximum": 0.6,
+          "minimum": 0.05,
+          "title": "Round Execution Sigma",
+          "type": "number"
+        },
+        "judge_observation_sigma": {
+          "maximum": 0.5,
+          "minimum": 0.05,
+          "title": "Judge Observation Sigma",
+          "type": "number"
+        },
+        "night_output_sigma": {
+          "maximum": 0.6,
+          "minimum": 0.0,
+          "title": "Night Output Sigma",
+          "type": "number"
+        },
+        "night_accuracy_sigma": {
+          "maximum": 0.8,
+          "minimum": 0.0,
+          "title": "Night Accuracy Sigma",
+          "type": "number"
+        },
+        "stoppage_per_knockdown": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Stoppage Per Knockdown",
+          "type": "number"
+        },
+        "stoppage_from_damage": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Stoppage From Damage",
+          "type": "number"
+        }
+      },
+      "required": [
+        "exchanges_per_round",
+        "open_stance_switch_threshold",
+        "open_stance_switch_min_round",
+        "body_shot_fatigue_weight",
+        "knockdown_carryover_decay",
+        "round_execution_sigma",
+        "judge_observation_sigma",
+        "night_output_sigma",
+        "night_accuracy_sigma",
+        "stoppage_per_knockdown",
+        "stoppage_from_damage"
+      ],
+      "title": "BoxingEngineConstants",
+      "type": "object"
+    },
+    "EvidenceTier": {
+      "description": "3-Tier Evidence Standard enforced across all datasets and CI.",
+      "enum": [
+        "tier_1_empirical",
+        "tier_2_editorial_record",
+        "tier_3_modeled_prior"
+      ],
+      "title": "EvidenceTier",
+      "type": "string"
+    },
+    "SpatialZoneSpec": {
+      "additionalProperties": false,
+      "description": "One state in the symmetric 4-Zone Stance & Range State Machine.",
+      "properties": {
+        "zone_id": {
+          "enum": [
+            "outer_range",
+            "entry_battle",
+            "mid_pocket",
+            "clinch_reset"
+          ],
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "archetype_edge": {
+          "enum": [
+            "outside_boxer",
+            "contested",
+            "pocket_pressure",
+            "clinch_controller"
+          ],
+          "title": "Archetype Edge",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "tactical_mechanics": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tactical Mechanics",
+          "type": "array"
+        },
+        "base_transition_probs": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "outer_range",
+              "entry_battle",
+              "mid_pocket",
+              "clinch_reset"
+            ]
+          },
+          "title": "Base Transition Probs",
+          "type": "object"
+        },
+        "mechanics": {
+          "$ref": "#/$defs/SymmetricZoneMechanics"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_3_modeled_prior"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "modeled_prior"
+        }
+      },
+      "required": [
+        "zone_id",
+        "label",
+        "archetype_edge",
+        "description",
+        "tactical_mechanics",
+        "base_transition_probs",
+        "mechanics"
+      ],
+      "title": "SpatialZoneSpec",
+      "type": "object"
+    },
+    "SymmetricZoneMechanics": {
+      "additionalProperties": false,
+      "description": "Slot-agnostic zone physics: favors reach/counter vs. pressure/pocket symmetrically.",
+      "properties": {
+        "volume_mult": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 2.5,
+          "title": "Volume Mult",
+          "type": "number"
+        },
+        "accuracy_mult": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 2.5,
+          "title": "Accuracy Mult",
+          "type": "number"
+        },
+        "power_shock_mult": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 2.5,
+          "title": "Power Shock Mult",
+          "type": "number"
+        },
+        "reach_advantage_weight": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Reach Advantage Weight",
+          "type": "number"
+        },
+        "pressure_advantage_weight": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Pressure Advantage Weight",
+          "type": "number"
+        },
+        "counter_advantage_weight": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Counter Advantage Weight",
+          "type": "number"
+        },
+        "exertion_mult": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 2.5,
+          "title": "Exertion Mult",
+          "type": "number"
+        }
+      },
+      "required": [
+        "volume_mult",
+        "accuracy_mult",
+        "power_shock_mult",
+        "reach_advantage_weight",
+        "pressure_advantage_weight",
+        "counter_advantage_weight",
+        "exertion_mult"
+      ],
+      "title": "SymmetricZoneMechanics",
+      "type": "object"
+    },
+    "TacticalModeSpec": {
+      "additionalProperties": false,
+      "description": "Slot-agnostic boxing guard/footwork mode (applicable to ANY fighter).",
+      "properties": {
+        "mode_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Mode Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "applicable_matchup": {
+          "enum": [
+            "open_stance",
+            "closed_stance",
+            "both"
+          ],
+          "title": "Applicable Matchup",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "pocket_entry_bias": {
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Pocket Entry Bias",
+          "type": "number"
+        },
+        "outer_range_bias": {
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Outer Range Bias",
+          "type": "number"
+        },
+        "clinch_reset_bias": {
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Clinch Reset Bias",
+          "type": "number"
+        },
+        "open_stance_straight_exposure": {
+          "maximum": 0.5,
+          "minimum": 0.0,
+          "title": "Open Stance Straight Exposure",
+          "type": "number"
+        },
+        "counter_precision_bonus": {
+          "maximum": 0.4,
+          "minimum": -0.3,
+          "title": "Counter Precision Bonus",
+          "type": "number"
+        },
+        "pocket_power_bonus": {
+          "maximum": 0.4,
+          "minimum": -0.3,
+          "title": "Pocket Power Bonus",
+          "type": "number"
+        },
+        "evidence_tier": {
+          "$ref": "#/$defs/EvidenceTier",
+          "default": "tier_3_modeled_prior"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "modeled_prior"
+        },
+        "provenance_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Url"
+        },
+        "verification_note": {
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode_id",
+        "label",
+        "applicable_matchup",
+        "description",
+        "pocket_entry_bias",
+        "outer_range_bias",
+        "clinch_reset_bias",
+        "open_stance_straight_exposure",
+        "counter_precision_bonus",
+        "pocket_power_bonus",
+        "verification_note"
+      ],
+      "title": "TacticalModeSpec",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Explicit epistemic status attached to every empirical, editorial, or modeled entry.",
+      "enum": [
+        "verified",
+        "modeled_prior",
+        "placeholder_needs_citation"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Layer 2: Top-level schema for sports/boxing/stance_matrix.yaml.",
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sport": {
+      "const": "boxing",
+      "default": "boxing",
+      "title": "Sport",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "constants": {
+      "$ref": "#/$defs/BoxingEngineConstants"
+    },
+    "zones": {
+      "items": {
+        "$ref": "#/$defs/SpatialZoneSpec"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Zones",
+      "type": "array"
+    },
+    "tactical_modes": {
+      "items": {
+        "$ref": "#/$defs/TacticalModeSpec"
+      },
+      "minItems": 4,
+      "title": "Tactical Modes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "constants",
+    "zones",
+    "tactical_modes"
+  ],
+  "title": "StanceMatrixDataset",
+  "type": "object"
+}

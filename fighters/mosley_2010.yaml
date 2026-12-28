@@ -1,0 +1,103 @@
+schema_version: "0.3.0"
+fighter_id: "mosley_2010"
+full_name: "Shane Mosley"
+short_name: "MOSLEY"
+era_label: "Mosley (2010)"
+era_start_year: 2010
+era_end_year: 2010
+stance: "orthodox"
+default_tactical_mode: "pressure_orthodox"
+open_stance_switch_mode: null
+tactical_archetype: "Aging explosive orthodox power puncher with early right-hand danger and late stamina fade"
+
+biometrics:
+  height_cm:
+    value: 175.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.inquirer.com/philly/sports/boxing/20100501_Philadelphia_trainer_Richardson_shaped_boxer_Mosley.html"
+    verification_note: "5-9 (175.3 cm) in the tale of the tape for the May 2010 fight."
+  reach_cm:
+    value: 188.0
+    unit: "cm"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.inquirer.com/philly/sports/boxing/20100501_Philadelphia_trainer_Richardson_shaped_boxer_Mosley.html"
+    verification_note: "74 in (188.0 cm) in the same table."
+  matchup_weight_lb:
+    value: 147.0
+    unit: "lb"
+    evidence_tier: "tier_1_empirical"
+    status: "verified"
+    provenance_url: "https://www.inquirer.com/philly/sports/boxing/20100501_Philadelphia_trainer_Richardson_shaped_boxer_Mosley.html"
+    verification_note: "Weight printed in the same table."
+
+empirical_baselines:
+  punches_thrown_per_round:
+    value: 49.0
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches thrown a round against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  total_connect_pct:
+    value: 30.7
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches landed against average opposition. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  power_connect_pct:
+    value: 42.4
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Adjusted connect rate times how much better power punches land than punches overall. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_connect_pct:
+    value: 28.2
+    unit: "percent"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Share of punches an average man lands on him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  opponent_punches_thrown_per_round:
+    value: 51.0
+    unit: "punches_per_round"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Punches a round an average man throws at him. Fitted to published fight totals by engine/adjusted_rates.py, not round-by-round rows, so not verified."
+  body_shot_share_of_landed:
+    value: 0.22
+    unit: "fraction"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending CompuBox body-shot split."
+  late_round_output_retention_ratio:
+    value: 0.78
+    unit: "ratio_r9_12_over_r1_4"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Provisional placeholder pending verified late-round fade ratio."
+  knockdown_rate_per_12_rounds:
+    value: 0.45
+    unit: "knockdowns_per_12_rounds"
+    evidence_tier: "tier_1_empirical"
+    status: "placeholder_needs_citation"
+    provenance_url: null
+    verification_note: "Knockdowns scored per 12 rounds against an average opponent. Fitted to 51 fights' knockdown counts by engine/adjusted_rates.py, not round-by-round rows, so not verified. Raw average: 3 in 32.2 rounds, 1.12. Likely range 0.23 to 0.88."
+
+tactical_traits:
+  feint_branch_complexity: 2.4
+  perceptual_download_skill: 0.36
+  guard_entropy_filter: 0.42
+  crisis_composure: 0.68
+  durability_index: 1.12
+  injury_output_multiplier: 1.0
+  evidence_tier: "tier_3_modeled_prior"
+  status: "modeled_prior"
+  verification_note: "Modeled tactical profile for 38-year-old Mosley (2010) used in the Mosley R2 scenario backtest."
