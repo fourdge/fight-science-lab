@@ -42,11 +42,11 @@ $music
 | Setting | What to choose |
 |---|---|
 | Video file | `video/out/film3d_full_david.mp4`. Not `film_full.mp4`, which is the older, longer film |
-| Visibility | Unlisted first. Public once we have both checked it |
+| Visibility | Public, from the start, so that people can find it by searching. Never Unlisted or Private. Fill in everything else here first, because the film is live as soon as you publish |
 | Description | Paste all of it before you save the upload, music credits included. A credit added after a copyright claim does not remove the claim |
 | Thumbnail | `site/preview.jpg` |
 | Subtitles | Upload `docs/launch/captions.srt`, English, "with timing" |
-| Altered or synthetic content | Read YouTube's question and answer it truthfully: the voice and the sound effects are synthetic, the fight never happened, both men are drawn figures, and the thumbnail is a frame of the film |
+| Altered or synthetic content | Read YouTube's question and answer it truthfully: the voice and the sound effects are synthetic, the fight never happened, both men are drawn figures, and the thumbnail is a punch from the film, drawn from another angle |
 | Made for kids | No |
 | Category | Sports |
 

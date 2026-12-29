@@ -54,6 +54,7 @@ MUSCLE = (
     0.95,
     0.55,
 )  # how far the sculpted muscle is exaggerated: whole muscles, then the cuts between them
+CAP = (-0.09, 0.09)  # the shoulder bends from this far above its joint to this far down the arm
 NECK_CUT = 1.475  # above this, the head is a part of its own
 
 # What the pencil needs to know about a surface: attribute "ink" is (paint, dark, stripe).
@@ -182,12 +183,93 @@ def _body(name: str, rig: bpy.types.Object, detail: int) -> bpy.types.Object:
     _smooth(body.data, np.ones(len(co)), 80 if detail > 1 else 20)
     broad = _coords(body.data)
     trunk = (1 - _smoothstep(1.40, 1.46, co[:, 2])) * _smoothstep(0.10, 0.25, co[:, 2])
+    out = np.abs(co[:, 0])
+    # Less on the arms, where it turns an elbow into a step.
+    trunk *= 1 - 0.65 * _smoothstep(0.20, 0.24, out)
     _set_coords(
         body.data, co + trunk[:, None] * (MUSCLE[0] * (fine - broad) + MUSCLE[1] * (co - fine))
     )
+    # A round shoulder, not a square one.
+    corner = _smoothstep(0.12, 0.16, out) * _smoothstep(1.31, 1.35, co[:, 2])
+    _smooth(body.data, corner, 60 if detail > 1 else 15)
     _ink(body.data, SKIN)
+    _follow(body)
     _bend_with(body, rig)
+    # Skin slides over a joint. Bones alone would crease it where the shoulder swings across.
+    for where, rounds, kind in (("", 12, "LENGTH_WEIGHTED"), ("shoulders", 130, "SIMPLE")):
+        ease = body.modifiers.new(where or "ease", "CORRECTIVE_SMOOTH")
+        ease.factor, ease.iterations, ease.use_pin_boundary = 0.5, rounds, True
+        ease.smooth_type, ease.rest_source, ease.vertex_group = kind, "ORCO", where
     return body
+
+
+def _follow(body: bpy.types.Object) -> None:
+    """How much each point of skin follows each bone. Blender guesses this from distance, and guesses badly in three places:
+    the waist, the ribs beside a hanging arm, and the shoulder."""
+    mesh, names = body.data, [g.name for g in body.vertex_groups]
+    co, edges, row = _coords(mesh), _edges(mesh), {n: i for i, n in enumerate(names)}
+    follow = np.zeros((len(co), len(names)))
+    for v in mesh.vertices:
+        for g in v.groups:
+            follow[v.index, g.group] = g.weight
+    follow /= follow.sum(1, keepdims=True).clip(1e-6)
+    degree = np.bincount(edges.ravel(), minlength=len(co)).clip(1)[:, None]
+
+    def soften(values: np.ndarray, rounds: int, where: np.ndarray | float = 1.0) -> np.ndarray:
+        for _ in range(rounds):
+            total = np.zeros_like(values)
+            np.add.at(total, edges[:, 0], values[edges[:, 1]])
+            np.add.at(total, edges[:, 1], values[edges[:, 0]])
+            values = values + where * (total / degree - values) / 2
+        return values
+
+    def hand_over(giving: list[int], keep: np.ndarray, taking: dict[str, np.ndarray]) -> None:
+        moved = follow[:, giving].sum(1) * (1 - keep)
+        follow[:, giving] *= keep[:, None]
+        for name, share in taking.items():
+            follow[:, row[name]] += moved * share
+
+    x, z = np.abs(co[:, 0]), co[:, 2]
+    # The waistband rides on the hips. If a thigh pulls at it too, a long step drags the skin out over the shorts.
+    legs = [row[f"{b}.{side}"] for b in LEG_BONES for side in ("L", "R")]
+    hand_over(legs, _smoothstep(0.965, 0.90, z), {"pelvis": np.ones(len(co))})
+
+    # Skin on the ribs belongs to the trunk, or a raised arm pulls his side out like a sail. His armpit is at x 0.184,
+    # z 1.24. Below it the arm hangs clear; above it the line runs up over the shoulder.
+    outward = _normals(mesh)[:, 0] * np.sign(co[:, 0])
+    line = np.interp(z, [1.10, 1.18, 1.24, 1.42], [0.225, 0.200, 0.184, 0.150])
+    trunk = (x < line) & ((outward > -0.15) | (x < 0.165) | (z > 1.24))
+    arm = soften(1.0 - trunk[:, None], 30)[:, 0]
+    # The cap of the shoulder stays with the collarbone, and the arm swings under it.
+    top, elbow = np.array(ARM[1]), np.array(ARM[2])
+    down = (elbow - top) / np.linalg.norm(elbow - top)
+    along = (np.stack([x, co[:, 1], z], 1) - top) @ down
+    arm *= _smoothstep(CAP[0], CAP[1], along)
+    cap = _smoothstep(0.08, 0.15, x) * _smoothstep(1.24, 1.32, z)
+    high = _smoothstep(1.17, 1.30, z)
+    for side, mine in (("L", co[:, 0] >= 0), ("R", co[:, 0] < 0)):
+        bones = [row[f"{b}.{side}"] for b in ("upper_arm", "forearm", "hand")]
+        have = follow[:, bones].sum(1)
+        keep = np.where(mine & (z > 0.95), np.minimum(1, arm / have.clip(1e-6)), 1.0)
+        hand_over(bones, keep, {f"collar.{side}": cap, "upper_chest": (1 - cap) * high, "chest": (1 - cap) * (1 - high)})  # fmt: skip
+    near = _smoothstep(1.18, 1.26, z) * _smoothstep(1.50, 1.44, z) * _smoothstep(0.03, 0.08, x)
+    follow = soften(follow, 16, near[:, None])
+
+    body.vertex_groups.clear()
+    for n, name in enumerate(names):
+        group = body.vertex_groups.new(name=name)
+        for i in np.flatnonzero(follow[:, n] > 0.002).tolist():
+            group.add([i], float(follow[i, n]), "REPLACE")
+    # Where the skin is eased over a whole muscle, and not only at a crease.
+    loose = (
+        _smoothstep(1.20, 1.27, z)
+        * _smoothstep(1.47, 1.43, z)
+        * _smoothstep(0.06, 0.11, x)
+        * _smoothstep(0.31, 0.27, x)
+    )
+    group = body.vertex_groups.new(name="shoulders")
+    for i in np.flatnonzero(loose > 0.01).tolist():
+        group.add([i], float(loose[i]), "REPLACE")
 
 
 def _face_front(co: np.ndarray) -> np.ndarray:

@@ -141,6 +141,8 @@ class ThePunch(Shot):
         other = [replace(k, pose=up) if k.t == hit else k for k in self.b.keys]
         meets((A, his), (B, other), hit, "left")
         self.a_again, self.b_again = Track(his, w.scale("a")), Track(other, w.scale("b"))
+        # The thumbnail is this blow from the other side of the ring, where you can see all of the man who throws it.
+        self.cover_at, self.cover = hit + 0.95, view(200, 2.76, 1.12, (-0.07, 0.03, 1.29), 43)
         middle, face = (-0.02, 0.05, 0.98), (-0.30, 0.03, 1.30)
         above, down = (-0.06, 0.07, 0.30), 0.42
         self.path = CameraPath(

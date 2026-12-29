@@ -1,7 +1,7 @@
 """A fingerprint of what the camera is about to see, so that a changed shot only films the pictures that changed.
 
-It covers where every visible thing is, how every joint is bent, the shape and paint of every mesh, the lights and the
-camera. Two frames with the same fingerprint come out as the same picture. One changed blow shifts the footwork round it by a
+It covers where every visible thing is, how every joint is bent, the shape and paint of every mesh and how it follows the
+bones, the lights and the camera. Two frames with the same fingerprint come out as the same picture. One changed blow shifts the footwork round it by a
 hair, so where the men are is written down in pixels, and a move nobody could see doesn't count.
 """
 
@@ -28,6 +28,8 @@ def _mesh(mesh: bpy.types.Mesh) -> bytes:
         said.update(_numbers(paint.data, "vector", 3))
     if mesh.shape_keys:
         said.update(_numbers(mesh.shape_keys.key_blocks, "value", 1))
+    follows = [x for v in mesh.vertices for g in v.groups for x in (v.index, g.group, g.weight)]
+    said.update(np.array(follows, np.float32).tobytes())
     return said.digest()
 
 
@@ -55,6 +57,7 @@ def fingerprint() -> dict:
         if obj.hide_render or obj.type == "CAMERA":
             continue
         said.update(obj.name.split(".")[0].encode() + bytes([obj.pass_index % 251]))
+        said.update("".join(m.type for m in obj.modifiers).encode())
         if obj.type == "ARMATURE":
             if obj in shown:
                 for bone in obj.pose.bones:

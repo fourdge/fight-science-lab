@@ -4,6 +4,7 @@
     python film3d/film.py the_scare --shot the_hold --size 0.5 --step 2     a quick look
     python film3d/film.py the_scare --shot the_hold --sheet 12              twelve stills on one page
     python film3d/film.py the_scare --redo                only the frames that would look different from the clips we have
+    python film3d/film.py the_scare --shot the_punch --cover     the picture for the thumbnail: that moment, from its own angle
 
 Clips go to video/public/clips/<scene>_<shot>.mp4, which is not in Git, with a note beside each of what every frame
 showed (prints.py). Nothing here is simulated: a shot takes its times from the scene file and its men from the fighter
@@ -33,6 +34,7 @@ TOOLS = Path(os.environ.get("FILM3D_TOOLS", ROOT.parent / "film3d-tools"))
 BLENDER = TOOLS / "Blender.app/Contents/MacOS/Blender"
 PYTHON = TOOLS / "Blender.app/Contents/Resources/5.2/python/bin/python3.13"
 CLIPS = ROOT / "video/public/clips"
+COVER = ROOT / "video/public/design/cover_frozen_punch.jpg"
 ANCHORS = ROOT / "video/src/data/anchors"  # where labels go: small, and kept in Git
 COUNTS = ("by_rounds_late", "his_wins_run_late_of_100", "a_draws_level_at", "a_is_favourite_from")
 SURFACE = {
@@ -187,6 +189,7 @@ def main() -> None:
     parser.add_argument("--step", type=int, default=1, help="film every nth frame")
     parser.add_argument("--sheet", type=int, help="this many stills on one page, instead of a clip")
     parser.add_argument("--at", help="stills at these seconds, separated by commas")
+    parser.add_argument("--cover", action="store_true", help="one still for the thumbnail")
     parser.add_argument("--redo", action="store_true", help="film only what would look different")
     parser.add_argument(
         "--look", action="store_true", help="with --redo: say what would change, and stop"
@@ -207,6 +210,13 @@ def main() -> None:
         began = time.time()
         first = round(starts[scene.shots.index(name)] * fps)
         last = round(scene.shot_end(name) * fps)
+        if args.cover:
+            png = film(plan_ | {"cover": True}, name, (first, last), [first], 1.0, work, 1)
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-i", png / "00000.png", "-q:v", "2", COVER],
+                check=True,
+            )
+            continue
         if args.at:
             frames = [round(float(s) * fps) for s in args.at.split(",")]
         elif args.sheet:

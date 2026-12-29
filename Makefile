@@ -80,7 +80,7 @@ simulate:
 launch:
 	@$(PYTHON) -m engine.launch
 	@cd video && npx remotion still src/index.ts thumbnail ../site/preview.jpg --image-format=jpeg --jpeg-quality=88 --log=error
-	@ffmpeg -v error -y -i site/preview.jpg -vf scale=1024:-2:flags=lanczos -c:v libsvtav1 -preset 2 -crf 34 -pix_fmt yuv420p -frames:v 1 site/preview.avif 2>/dev/null
+	@ffmpeg -v error -y -i site/preview.jpg -vf scale=1024:-2:flags=lanczos -c:v libsvtav1 -preset 2 -crf 36 -pix_fmt yuv420p -frames:v 1 site/preview.avif 2>/dev/null
 
 # The three film frames on the page, cut from the filmed clips. Run it after re-filming one of these shots.
 page-stills:

@@ -35,6 +35,13 @@ Change a pose or a camera, then film only what you changed. Each clip keeps a no
 .venv/bin/python film3d/film.py the_scare --redo          # film those, and put them into the clips
 ```
 
+The thumbnail's picture is a still of the frozen punch from its own angle (`cover` in `shots/the_scare.py`). This makes it
+again, and `make launch` puts it in the thumbnail:
+
+```bash
+.venv/bin/python film3d/film.py the_scare --shot the_punch --cover
+```
+
 Join all ten into one film. This takes about a minute: the pictures are copied, and only the sound is made again.
 
 ```bash

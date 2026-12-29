@@ -8,7 +8,7 @@ const MILLIONS = Math.round(story.twins.fights_searched / 1_000_000);
 
 /**
  * The YouTube thumbnail and the page's film card (1280x720, still readable at 160x90 in a phone list).
- * The picture is a frame of the film: the frozen punch in The Scare. The fight count comes from artifacts/story.json.
+ * The picture is the film's frozen punch, from The Scare, seen from its own angle (film3d/film.py --cover). The fight count comes from artifacts/story.json.
  */
 export const Thumbnail: React.FC = () => {
   const pal = theme.surfaces.paper;

@@ -195,7 +195,9 @@ def main() -> None:
     for n, frame in enumerate(frames):
         stage.wipe()
         shot.world.anchors = {}
-        shot.frame(frame / plan["scene"]["fps"])
+        shot.frame(shot.cover_at if plan.get("cover") else frame / plan["scene"]["fps"])
+        if plan.get("cover"):
+            shot.world.look(shot.cover)
         if shot.world.anchors:
             words[frame] = shot.world.anchors
         prints[frame] = fingerprint()

@@ -4,8 +4,8 @@ title: "Pacquiao vs. Mayweather at Their Peaks: We Simulated the Fight $fights_t
 hook: "They fought five years too late. So we sent them back. $fights_title times."
 page_url: "https://toolate.fourdge.com/"
 repo_url: "https://github.com/fourdge/fight-science-lab"
-# The part of the YouTube address after "v=". Null until the film is uploaded.
-video_id: null
+# The part of the YouTube address after "v=".
+video_id: "NogArdlmJwI"
 # How the one run of the final test went: not_run, PASS or FAIL. Set it once, from `make holdout`.
 final_test: "FAIL"
 # Printed after the result. The numbers are in artifacts/final_test.json.

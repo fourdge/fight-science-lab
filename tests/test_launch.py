@@ -256,7 +256,7 @@ def test_a_visit_to_the_page_stays_light(built):
 
 
 def test_what_an_ai_made_is_owned_up_to(built):
-    """The cover is a frame of the film. If it ever goes back to the AI-made plate, both texts have to say so again."""
+    """The cover is a still from our own 3D figures. If it ever goes back to the AI-made plate, both texts have to say so again."""
     cover = (REPO_ROOT / "video/src/compositions/Thumbnail.tsx").read_text(encoding="utf-8")
     for name in ("site/index.html", "docs/launch/youtube.md"):
         assert re.search(r"voice and (?:the )?sound effects are AI-made", words(built[name])), name
