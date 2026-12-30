@@ -8,6 +8,8 @@ Pacquiao vs. Mayweather at Their Peaks: We Simulated the Fight 40 Million Times
 
 ## Description
 
+https://toolate.fourdge.com/
+
 They fought five years too late. So we sent them back. 40 million times.
 
 Nine rounds gone. One round between them. Manny Pacquiao and Floyd Mayweather sit on their stools, both at their peaks, and nobody can tell you who wins.
@@ -20,8 +22,7 @@ In our model, the fight comes down to timing: how many rounds Mayweather needs t
 
 We come back to that argument once, near the end, with our own opinion, clearly labelled: what if the fight was in Mayweather's head? That gives a second set of odds, shown beside the first. Each man also gets an imagined highlight reel, built from moves in real fights.
 
-We kept four real fights back to test the model. It picked every winner, and it still failed. The page explains why, and how the model works:
-https://toolate.fourdge.com/
+We kept four real fights back to test the model. It picked every winner, and it still failed. The website explains why, and how the model works.
 
 Got a suggestion, a challenge or a correction? Log it as an issue on our GitHub. You don't need to know any code:
 https://github.com/fourdge/fight-science-lab/issues/new?template=tell-us.yml
