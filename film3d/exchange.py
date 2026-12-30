@@ -60,6 +60,21 @@ def reaches(joints: Joints, pose: Pose, side: str, target: Vector) -> Pose:
     return pose
 
 
+LIMBS = {"arm": ("upper_arm", "forearm", "hand"), "leg": ("thigh", "shin", "foot")}
+
+
+def apart_cm(one: Joints, his: str, other: Joints, its: str) -> float:
+    """How close two limbs come as both men stand now, bone to bone. An arm is about 5 cm thick each way, a leg about 7."""
+
+    def along(man: Joints, limb: str) -> list[Vector]:
+        kind, side = limb.split(".")
+        ends = [man.rig.matrix_world @ man.placed[f"{b}.{side}"].translation for b in LIMBS[kind]]
+        return [p.lerp(q, k / 12) for p, q in pairwise(ends) for k in range(13)]
+
+    stage.bpy.context.view_layer.update()
+    return 100 * min((p - q).length for p in along(one, his) for q in along(other, its))
+
+
 def meets(
     by: tuple[Joints, list[Key]],
     on: tuple[Joints, list[Key]],

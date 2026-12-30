@@ -30,7 +30,7 @@ APART = replace(  # his gloves, just before he claps them together
 )  # fmt: skip
 TOGETHER = replace(APART, left=(0.345, 0.054, 1.31), right=(0.340, -0.050, 1.31), bend=14)
 LEANS_IN = replace(  # chin over his front knee: go on, jab it
-    moves.SHELL, hips=(0.13, 0, 0.765), bend=25, twist=-14, chin=2, look=50, right=(0.24, -0.09, 1.30),
+    moves.SHELL, hips=(0.13, 0, 0.765), bend=25, twist=-14, chin=2, look=50, right=(0.27, -0.09, 1.30),
     left=(0.33, -0.03, 0.98),
 )  # fmt: skip
 LEANS_BACK = replace(  # the same feet, and his head is no longer there
@@ -53,7 +53,7 @@ ROCKED = replace(
 )
 SMOTHERS = replace(moves.HOLDING, hips=(-0.04, 0, 0.765), bend=24)
 CHARGES = replace(  # head down, all his weight in front of his feet
-    moves.COCKED, hips=(0.17, 0, 0.725), bend=30, chin=-10, right=(0.16, -0.18, 1.22), left=(0.42, 0.12, 1.24),
+    moves.COCKED, hips=(0.17, 0, 0.725), bend=30, chin=-10, right=(0.40, -0.26, 1.14), left=(0.60, 0.13, 1.24),
 )  # fmt: skip
 TURNED_ROUND = replace(  # it catches him on his way in, and turns his head
     moves.CAUGHT, hips=(0.08, 0, 0.77), bend=9, tip=-9, chin=-12, look=-30, cock=16,
@@ -154,8 +154,11 @@ def both_at_once(x: Exchange, t: float, a_at: float, b_at: float) -> None:
     """The last thing the bell hears: his left and the other man's right, each on the other's chin."""
     m = moves
     him, other = x.w.men[x.men["a"]], x.w.men[x.men["b"]]
-    his = x._place("a", replace(m.STRAIGHT, bend=9, chin=4), a_at, 0.05)
-    back = x._place("b", replace(m.STRAIGHT, bend=9, chin=4), b_at, 0.05)
+    # Two straight arms on one line would go through each other. So his goes over the top, and the other man's comes under it.
+    # Neither shoulder comes up to the chin, because that is where the other man's glove lands.
+    level = replace(m.STRAIGHT, bend=9, chin=4, right_shoulder=(0, 0))
+    his = x._place("a", replace(level, right_elbow=(-0.2, -0.5, 1.0)), a_at, 0.05)
+    back = x._place("b", replace(level, right_elbow=(-0.2, -0.3, -1.0)), b_at, 0.09)
     for _ in range(4):
         his = reaches(him, his, "left", other.apply(back)["chin"])
         back = reaches(other, back, "right", him.apply(his)["chin"])

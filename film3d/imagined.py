@@ -14,7 +14,7 @@ import arena
 import highlights as hl
 import moves
 import stage
-from exchange import LEFT, RIGHT, Exchange, put
+from exchange import LEFT, RIGHT, Exchange, apart_cm, put
 from highlights import Clock, Piece, flurry
 from mathutils import Vector
 from moves import Key, go, southpaw
@@ -72,7 +72,7 @@ class Clip:
     def proof(self) -> dict:
         """Every punch we hear, measured at the moment we hear it, and how each man held up."""
         out: dict = {"seconds": round(self.end - self.start, 3), "chin_cm": [], "ribs_cm": [], "kept_off_chin_cm": [],
-                     "taps_cm": [], "held_in_cm": [], "unseen": [], "thrown": {"a": 0, "b": 0}, "landed": {"a": 0, "b": 0}, "lowest_head_cm": 999.0}  # fmt: skip
+                     "taps_cm": [], "held_in_cm": [], "arms_apart_cm": [], "unseen": [], "thrown": {"a": 0, "b": 0}, "landed": {"a": 0, "b": 0}, "lowest_head_cm": 999.0}  # fmt: skip
         for piece in self.pieces:
             x = piece.fight
             until = min(piece.end, self.end)
@@ -85,6 +85,11 @@ class Clip:
                 blows = [b for b in x.blows if abs(b[0] - now) < 0.02]
                 if not blows:
                     out["unseen"].append(t)
+                if len({who for _, who, _ in blows}) == 2:  # both land at once, so their arms cross
+                    x.spots("a", now), x.spots("b", now)
+                    hand = {who: f"arm.{glove}" for _, who, glove in blows}
+                    him, other = (x.w.men[x.men[w]] for w in "ab")
+                    out["arms_apart_cm"].append(apart_cm(him, hand["a"], other, hand["b"]))
                 for when, who, glove in blows:
                     out["thrown"][who] += 1
                     if sound == "punch_body":
@@ -415,7 +420,7 @@ def trade_to_the_bell(
             hurt=replace(m.CAUGHT, bend=-3, chin=-12),
             trading=True,
         )
-    hl.both_at_once(x, bell, 0.63, -0.66)  # far enough apart for both arms to be nearly straight
+    hl.both_at_once(x, bell, 0.57, -0.60)  # far enough apart for both arms to be nearly straight
     return x, bell
 
 

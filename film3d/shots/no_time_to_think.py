@@ -12,7 +12,7 @@ from dataclasses import replace
 import bpy
 import moves
 import stage
-from exchange import LEFT, RIGHT, Exchange, on_twos, put
+from exchange import LEFT, RIGHT, Exchange, apart_cm, on_twos, put
 from mathutils import Vector
 from moves import Key, clip, go, southpaw
 from pose import land
@@ -34,7 +34,9 @@ LOW = replace(
 )  # hands out of the picture
 FELT = 0.07  # seconds from the blow to his head going back: long enough to see the glove arrive
 LOWERED = 0.40  # seconds they take to get there, so that they never just vanish
-SLIPPED = replace(moves.EYES_UP, hips=(-0.03, -0.12, 0.745), tip=-17, cock=8, bend=10)
+SLIPPED = replace(  # his left glove drops, or the fist going past would go through his arm
+    moves.EYES_UP, hips=(-0.03, -0.12, 0.745), tip=-17, cock=8, bend=10, left=(0.40, 0.18, 1.06),
+)  # fmt: skip
 
 
 class HisEyes:
@@ -254,12 +256,17 @@ class HisEyes:
         guard = w.men["a"].apply(put(southpaw(moves.GUARD), 0.5, 0, RIGHT))
         seen = {k: w.men["a"].apply(put(southpaw(moves.LOADED[k]), 0.5, 0, RIGHT)) for k in TELLS}
         at_body = x.spots("a", self.body)["glove.L"]
+        past = []  # his left arm and the arm of the left hand that goes past him
+        for k in range(-3, 9):
+            self.second.spots("a", self.miss + k / 30), self.second.spots("b", self.miss + k / 30)
+            past.append(apart_cm(w.men["a"], "arm.L", w.men["b"], "arm.L"))
         return {
             "left_to_chin_cm": x.gap_cm(self.left, "L"),
             "right_to_chin_cm": x.gap_cm(self.right, "R"),
             "left_to_body_cm": 100 * (at_body - self.belly).length,
             "body_shot_height_cm": 100 * at_body.z,
             "left_misses_by_cm": self.second.gap_cm(self.miss, "L"),
+            "and_his_arm_by_cm": min(past),
             # The tells: how much lower his left shoulder is than his right, and how far both have dropped.
             "left_shoulder_lower_cm": {
                 k: 100 * (s["shoulder.R"].z - s["shoulder.L"].z) for k, s in seen.items()
@@ -366,9 +373,9 @@ class WorkedOut:
             x.key("b", t - 0.05, m.GUARD, -0.70)
             x.key("b", t + 0.15, m.PARRY, -0.76, 0, "settle")
             x.key("b", t + 0.8, m.GUARD, -0.70)
-        x.throw("a", hit - 0.13, m.JAB, "R", 0.32, 0.02, load=0.24, after=0.07, rest=0.26)
+        x.throw("a", hit - 0.13, m.JAB, "R", 0.42, 0.02, load=0.24, after=0.07, rest=0.32)
         x.key("b", hit - 0.4, m.GUARD, -0.58)
-        x.key("b", hit - 0.13, replace(m.GUARD, bend=2, chin=-4), -0.56, 0, "snap")
+        x.lands(hit - 0.13, "a", "R", (replace(m.GUARD, bend=2, chin=-4), -0.56, 0.0))
         x.throw("a", hit, m.STRAIGHT, "L", 0.26, 0.04, load=0.06, after=0.7, rest=0.50)
         x.lands(hit, "a", "L", (m.CAUGHT, -0.56, 0.0))
         self._falls(x, hit, 0)

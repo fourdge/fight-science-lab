@@ -12,7 +12,7 @@ import bpy
 import numpy as np
 from arena import EDGE, LAMP, ROPE, ROPES, WHITE, _object, _tube
 from mathutils import Matrix, Vector
-from mathutils.kdtree import KDTree
+from mathutils.bvhtree import BVHTree
 from stage import material
 
 CHALK, SLOT_A, SLOT_B, GREY, OUT = (
@@ -72,11 +72,19 @@ def _small_ropes() -> bpy.types.Mesh:
     return mesh
 
 
-def _whole(joints) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Every point, triangle and shade of the man as he stands now, clothes and all, as one piece."""
+def _whole(joints) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Every point, triangle and shade of the man as he stands now, and which of his parts each point belongs to."""
+    hide = [
+        m
+        for name in joints.rig["parts"]
+        for m in bpy.data.objects[name].modifiers
+        if m.type == "MASK"
+    ]
+    for mod in hide:  # leave out the skin under his shorts, or it shows through at the waist
+        mod.show_viewport = True
     bpy.context.view_layer.update()
     graph = bpy.context.evaluated_depsgraph_get()
-    verts, tris, inks, base = [], [], [], 0
+    verts, tris, inks, owners, base = [], [], [], [], 0
     for name in joints.rig["parts"]:
         obj = bpy.data.objects[name].evaluated_get(graph)
         mesh = obj.to_mesh()
@@ -92,14 +100,34 @@ def _whole(joints) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         verts.append(co)
         tris.append(tri.reshape(-1, 3) + base)
         inks.append(ink.reshape(-1, 3))
+        owners.append(np.full(len(co), len(owners)))
         base += len(co)
         obj.to_mesh_clear()
-    return np.concatenate(verts), np.concatenate(tris), np.concatenate(inks)
+    for mod in hide:
+        mod.show_viewport = False
+    return tuple(np.concatenate(x) for x in (verts, tris, inks, owners))
+
+
+def _where(small: bpy.types.Mesh, co: np.ndarray, tri: np.ndarray, owner: np.ndarray):
+    """For every point of the simple man: the three points of the real one round it, and how near it is to each."""
+    mine = np.zeros(len(small.vertices), np.int32)
+    small.attributes["piece"].data.foreach_get("value", mine)
+    corner, weight = np.zeros((len(mine), 3), int), np.zeros((len(mine), 3))
+    for part in np.unique(mine):
+        here = tri[owner[tri[:, 0]] == part]
+        tree = BVHTree.FromPolygons(co.tolist(), here.tolist())
+        for i in np.flatnonzero(mine == part).tolist():
+            spot, _, face, _ = tree.find_nearest(small.vertices[i].co)
+            corner[i] = here[face]
+            a, b, c = co[here[face]]
+            solve = np.linalg.lstsq(np.stack([b - a, c - a], 1), np.array(spot) - a, rcond=None)[0]
+            weight[i] = (1 - solve.sum(), *solve)
+    return corner, weight.clip(0, 1)
 
 
 def small_man(joints, faces: int = 1500) -> bpy.types.Mesh:
     """The man as he stands now, in far fewer faces."""
-    co, tri, ink = _whole(joints)
+    co, tri, ink, owner = _whole(joints)
     mesh = bpy.data.meshes.new("small_man")
     mesh.vertices.add(len(co))
     mesh.vertices.foreach_set("co", co.ravel())
@@ -107,6 +135,10 @@ def small_man(joints, faces: int = 1500) -> bpy.types.Mesh:
     mesh.loops.foreach_set("vertex_index", tri.ravel())
     mesh.polygons.add(len(tri))
     mesh.polygons.foreach_set("loop_start", np.arange(0, 3 * len(tri), 3))
+    # Each part keeps a number of its own while it is simplified, so skin never borrows its colour from the shorts.
+    for _ in range(owner.max() + 1):
+        mesh.materials.append(None)
+    mesh.polygons.foreach_set("material_index", owner[tri[:, 0]].astype(np.int32))
     mesh.update(calc_edges=True)
     obj = bpy.data.objects.new("small_man", mesh)
     bpy.context.scene.collection.objects.link(obj)
@@ -116,11 +148,13 @@ def small_man(joints, faces: int = 1500) -> bpy.types.Mesh:
     small = bpy.data.meshes.new_from_object(
         obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
     )
-    tree = KDTree(len(co))
-    for i in range(0, len(co), 3):
-        tree.insert(co[i], i)
-    tree.balance()
-    kept = np.array([ink[tree.find(v.co)[1]] for v in small.vertices], np.float32)
+    piece = np.zeros(len(small.vertices), np.int32)
+    for face in small.polygons:
+        piece[list(face.vertices)] = face.material_index
+    small.attributes.new("piece", "INT", "POINT").data.foreach_set("value", piece)
+    corner, weight = _where(small, co, tri, owner)
+    first = corner[np.arange(len(corner)), weight.argmax(1)]
+    kept = ink[first].astype(np.float32)
     spots = np.array([v.co[:] for v in small.vertices], np.float32)
     for name, values in (("ink", kept), ("rest", spots)):
         layer = small.attributes.get(name) or small.attributes.new(name, "FLOAT_VECTOR", "POINT")
@@ -140,19 +174,14 @@ class Miniature:
         self.joints = joints
         joints.apply(pose)
         self.base = small_man(joints, faces)
-        co = _whole(joints)[0]
-        tree = KDTree(len(co))
-        for i, p in enumerate(co):
-            tree.insert(p, i)
-        tree.balance()
-        self.same = np.array([tree.find(v.co)[1] for v in self.base.vertices])
+        co, tri, _, owner = _whole(joints)
+        self.corner, self.weight = _where(self.base, co, tri, owner)
 
     def page(self, pose) -> bpy.types.Mesh:
         self.joints.apply(pose)
         mesh = self.base.copy()
-        mesh.vertices.foreach_set(
-            "co", _whole(self.joints)[0][self.same].astype(np.float32).ravel()
-        )
+        spots = (_whole(self.joints)[0][self.corner] * self.weight[..., None]).sum(1)
+        mesh.vertices.foreach_set("co", spots.astype(np.float32).ravel())
         mesh.update()
         return mesh
 

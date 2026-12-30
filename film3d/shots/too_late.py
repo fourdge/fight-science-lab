@@ -20,7 +20,7 @@ import bpy
 import moves
 import numpy as np
 import stage
-from exchange import LEFT, RIGHT, Exchange, on_twos, put
+from exchange import LEFT, RIGHT, Exchange, apart_cm, on_twos, put
 from mathutils import Matrix, Vector
 from moves import Key, Track, go, southpaw
 from scales import stand
@@ -312,8 +312,8 @@ class ThePage:
         self.walks = {
             "a": SimpleNamespace(goes=go_, pace=1.02, start=(2.45, 2.45), end=(0.50, 0.02), then=RIGHT),
             "b": SimpleNamespace(goes=go_, pace=1.02, start=(-2.45, -2.45), end=(-0.48, 0.0), then=LEFT),
-            0: SimpleNamespace(goes=go_ + 0.5, pace=1.0, start=(2.05, 2.90), end=(1.22, 0.30), then=-82),
-            1: SimpleNamespace(goes=go_ + 0.5, pace=1.0, start=(-2.92, -2.00), end=(-1.13, 0.24), then=82),
+            0: SimpleNamespace(goes=go_ + 0.9, pace=1.0, start=(1.68, 2.66), end=(1.22, 0.30), then=-82),
+            1: SimpleNamespace(goes=go_ + 0.9, pace=1.0, start=(-2.72, -1.62), end=(-1.13, 0.24), then=82),
             2: SimpleNamespace(goes=self.last[3] + 1.9, pace=1.0, start=(0.05, 2.45), end=(0.02, 0.62), then=0),
         }  # fmt: skip
         ready = self.end - 2.6
@@ -622,7 +622,18 @@ class ThePage:
                 "b": "R" if stand_["b"]["foot.R"].x > stand_["b"]["foot.L"].x else "L",
             },
             "apart_m": stand_["a"]["chin"].x - stand_["b"]["chin"].x,
+            "trainers_legs_apart_cm": [self.walks_clear(0, "a"), self.walks_clear(1, "b")],
         }
+
+    def walks_clear(self, trainer: int, his: str) -> float:
+        """The nearest a trainer's legs come to his fighter's on the way in."""
+        near, t = 999.0, self.walks[his].goes
+        while t < self.end:
+            self.walks_in(trainer, t, t), self.walks_in(his, t, t)
+            pair = self._joints(trainer), self.world.men[his]
+            near = min([near, *(apart_cm(pair[0], f"leg.{p}", pair[1], f"leg.{q}") for p in "LR" for q in "LR")])  # fmt: skip
+            t += 1 / 15
+        return near
 
 
 SHOTS = {

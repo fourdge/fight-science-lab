@@ -232,6 +232,13 @@ def test_the_film_and_the_page_give_the_same_address(dataset, built):
     assert settings["page_url"] in built["docs/launch/youtube.md"]
 
 
+def test_the_readme_links_to_the_film_and_the_page_we_have_now():
+    settings = yaml.safe_load((SOURCE / "launch.yaml").read_text(encoding="utf-8"))
+    top = (REPO_ROOT / "README.md").read_text(encoding="utf-8").split("### Start here")[0]
+    assert f"https://youtu.be/{settings['video_id']})" in top
+    assert f"({settings['page_url']})" in top
+
+
 def test_nothing_public_carries_a_personal_detail(built):
     """The project is published as Fourdge: no home folder, and no personal email address."""
     assert json.loads((REPO_ROOT / "firebase.json").read_text(encoding="utf-8"))["hosting"]["public"] == "site"

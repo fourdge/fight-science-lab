@@ -1,5 +1,7 @@
 # Fight Science Lab — Peak Pacquiao vs. Peak Mayweather
 
+**[Watch the film on YouTube](https://youtu.be/Z9IgD9EDLt8)** (13 minutes) or **[visit the website](https://toolate.fourdge.com/)**.
+
 **They had a date: March 13, 2010. They fought five years later.** It fell apart in an argument over blood tests. We leave that argument out, on purpose. We rebuilt Manny Pacquiao (2008–2010) and Floyd Mayweather Jr. (2006–2013) from published punch counts and ran their peak matchup 40 million times.
 
 There are two answers:

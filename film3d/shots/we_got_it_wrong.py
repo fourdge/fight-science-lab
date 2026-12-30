@@ -128,7 +128,7 @@ class Theory:
         w.rings[0].show(False)
         stage.floor(120)
         stage.light((-3.4, -4.6, 5.6))
-        small = Miniature(w.men["b"], put(moves.GUARD, 0, 0, LEFT), 15000)
+        small = Miniature(w.men["b"], put(moves.GUARD, 0, 0, LEFT), 30000)
         turned = LEFT - 34
         self.pages = {}
         for k in range(self.LIFT):
@@ -216,7 +216,7 @@ class TheCount:
         high, low, hidden = (self.action(s) for s in self.stops)
         x = Exchange(self.world, self.start - 1.0, 0.72, men={"a": "other", "b": "b"}, ink={"a": 3, "b": 3})  # fmt: skip
         x.key("b", high - 0.7, m.SHELL, -0.56)
-        x.throw("a", high, m.JAB, "R", 0.56, 0.02, load=0.2, after=0.3, rest=0.62)
+        x.throw("a", high, m.JAB, "R", 0.56, -0.05, load=0.2, after=0.3, rest=0.62)
         x.key("b", high - 0.15, m.PARRY, -0.58)
         x.key("b", high + 0.05, m.PARRY, -0.58, 0.0)
         x.key("b", low - 0.12, m.SHELL, -0.56)
@@ -300,7 +300,7 @@ class ThreeGuards:
         )
         if not w.bare:
             stage.light((-3.4, -3.6, 5.2))
-            small = Miniature(w.men["b"], put(moves.GUARD, 0, 0, LEFT), 15000)
+            small = Miniature(w.men["b"], put(moves.GUARD, 0, 0, LEFT), 30000)
             self.pages = [
                 [
                     small.page(put(moves.alive(pose, k / 10, 0.9, phase), 0, 0, LEFT - 30))

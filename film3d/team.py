@@ -85,7 +85,7 @@ def cornerman(slot: str, number: int, referee: bool = False) -> Joints:
     for shoe in shoes:
         fighter._ink(shoe.data, PAINT, 0.9)
     # Only the hands of the body itself are left to see.
-    hands = (side > 0.24) & (co[:, 2] < wrist + 0.02) & (co[:, 2] > 0.6)
+    hands = (side > 0.24) & (co[:, 2] < wrist + 0.07) & (co[:, 2] > 0.6)
     bm = bmesh.new()
     bm.from_mesh(body.data)
     bm.verts.ensure_lookup_table()

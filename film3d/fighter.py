@@ -186,9 +186,29 @@ def _body(name: str, rig: bpy.types.Object, detail: int) -> bpy.types.Object:
     out = np.abs(co[:, 0])
     # Less on the arms, where it turns an elbow into a step.
     trunk *= 1 - 0.65 * _smoothstep(0.20, 0.24, out)
+    # A flat, square chest, a spine that is a dent and not a ditch, and a stomach in condition.
+    front, height = _smoothstep(-0.02, -0.06, co[:, 1]), co[:, 2]
+    chest = front * _smoothstep(1.13, 1.18, height) * _smoothstep(1.38, 1.32, height)
+    spine = _smoothstep(0.00, 0.03, co[:, 1]) * _smoothstep(0.050, 0.015, out)
+    stomach = front * _smoothstep(1.16, 1.12, height) * _smoothstep(0.96, 1.00, height)
+    trunk *= (1 - 1.9 * chest) * (1 - 0.9 * spine) * (1 + 0.6 * stomach)
+    # The pencil fills any small hollow in black, so the ones that aren't muscle are ironed out: above and below the
+    # collarbone, on top of the chest, at the throat, and inside the elbow.
+    yoke = np.maximum(front, _smoothstep(0.045, 0.015, co[:, 1]) * _smoothstep(1.35, 1.38, height))
+    yoke *= _smoothstep(1.27, 1.31, height) * _smoothstep(1.45, 1.42, height)
+    yoke *= 0.5 + 0.5 * _smoothstep(0.018, 0.04, out)
+    bend = np.stack([out, co[:, 1], height], 1) - ARM[2]
+    elbow = _smoothstep(0.085, 0.045, np.linalg.norm(bend, axis=1))
+    # And his flanks, which would bunch into lumps when he bends.
+    flank = _smoothstep(0.085, 0.115, out) * _smoothstep(0.215, 0.19, out)
+    flank *= _smoothstep(1.00, 1.04, height) * _smoothstep(1.24, 1.18, height)
+    trunk *= (1 - yoke) * (1 - elbow) * (1 - 0.8 * flank)
     _set_coords(
         body.data, co + trunk[:, None] * (MUSCLE[0] * (fine - broad) + MUSCLE[1] * (co - fine))
     )
+    _smooth(body.data, spine, 30 if detail > 1 else 8)
+    for where, rounds in ((yoke, 45), (elbow, 40), (flank, 40)):
+        _smooth(body.data, where, rounds if detail > 1 else rounds // 4)
     # A round shoulder, not a square one.
     corner = _smoothstep(0.12, 0.16, out) * _smoothstep(1.31, 1.35, co[:, 2])
     _smooth(body.data, corner, 60 if detail > 1 else 15)
@@ -370,43 +390,43 @@ def _remesh(obj: bpy.types.Object, voxel: float, soften: int) -> None:
 # --- Clothes ---------------------------------------------------------------------------------------
 
 
+def _thigh_cut(co: np.ndarray) -> np.ndarray:
+    """How far up inside the shorts his legs go on, or a low camera sees where they end. Less near the seam between them."""
+    return 0.77 - 0.12 * _smoothstep(0.095, 0.055, np.abs(co[:, 0]))
+
+
 def _shorts(name: str, body: bpy.types.Object, rig: bpy.types.Object) -> list[bpy.types.Object]:
     waist, hem = 1.015, 0.585
     co = _coords(body.data)
     arms = np.abs(co[:, 0]) > 0.235
     keep = (co[:, 2] < waist) & (co[:, 2] > hem - 0.085) & ~arms
     grow = 0.010 + 0.015 * np.clip((0.95 - co[:, 2]) / 0.36, 0, 1)
+    outer = _smoothstep(0.12, 0.19, np.abs(co[:, 0])) * _smoothstep(0.70, 0.80, co[:, 2])
+    grow *= 1 - 0.6 * outer  # it lies flat on the hip, and only stands away lower down
     shorts = _part(body, f"{name}_shorts", keep, grow, 0.0055, 9, legs_apart=True)
 
     mesh = shorts.data
-    co = _coords(mesh)
-    # Cloth hangs across the middle, front and back. It doesn't cling.
-    middle = (
-        _smoothstep(0.095, 0.05, np.abs(co[:, 0]))
-        * _smoothstep(0.795, 0.84, co[:, 2])
-        * _smoothstep(0.97, 0.93, co[:, 2])
-    )
-    _smooth(mesh, middle, 260)
+    _hang(mesh, waist, hem)
     co, normal = _coords(mesh), _normals(mesh)
     # Folds: long, mostly downward, deeper towards the hem and at the crease of the hip.
     turn = np.arctan2(co[:, 1], np.abs(co[:, 0]) - 0.11)
     side = np.sign(co[:, 0])
     loose = _smoothstep(0.97, 0.70, co[:, 2])
     drift = 1.7 * np.sin(3.1 * turn + side) + 1.1 * np.sin(11 * co[:, 2] + 2 * turn)
-    fold = np.sin(turn * 4 + 7 * co[:, 2] + drift) + 0.5 * np.sin(
-        turn * 9 - 13 * co[:, 2] + 1.6 * drift + side
-    )
+    # A fold in satin is a sharp ridge with a wide, soft valley beside it.
+    fold = 1.6 * (1 - np.abs(np.sin(turn * 2.5 + 3 * co[:, 2] + 0.6 * drift))) ** 2 - 0.5
+    fold += 0.35 * np.sin(turn * 9 - 13 * co[:, 2] + 1.6 * drift + side)
     crease = (
         np.sin(46 * (co[:, 2] - 0.62 * np.abs(co[:, 0])) + 3 * turn)
         * _smoothstep(0.80, 0.88, co[:, 2])
         * _smoothstep(0.98, 0.93, co[:, 2])
     )
     _set_coords(
-        mesh, co + normal * (0.0045 * loose * fold + 0.0035 * crease * (co[:, 1] < 0.02))[:, None]
+        mesh, co + normal * (0.0090 * loose * fold + 0.0035 * crease * (co[:, 1] < 0.02))[:, None]
     )
 
     stripe = (
-        _smoothstep(0.31, 0.21, np.abs(turn))
+        _smoothstep(0.031, 0.012, np.abs(co[:, 1]))  # the same width all the way down
         * _smoothstep(0.1, 0.3, normal[:, 0] * side)
         * _smoothstep(0.952, 0.946, co[:, 2])
     )
@@ -414,7 +434,9 @@ def _shorts(name: str, body: bpy.types.Object, rig: bpy.types.Object) -> list[bp
     _ink(
         mesh,
         PAINT + (LEATHER_WHITE - PAINT) * stripe,
-        np.where(band, 0.35, 0.0),
+        np.where(
+            band, 0.35, 0.55 * _smoothstep(hem + 0.024, hem + 0.020, co[:, 2])
+        ),  # a stitched hem
         np.where(band, 1.0, 0.0),
     )
     # Cut straight across at the hem, so the cloth is open and hangs away from the leg.
@@ -432,7 +454,78 @@ def _shorts(name: str, body: bpy.types.Object, rig: bpy.types.Object) -> list[bp
     mesh.shade_smooth()
     _wear(shorts, body, rig)
     _own_leg(shorts)
+    ease = shorts.modifiers.new("ease", "CORRECTIVE_SMOOTH")
+    ease.factor, ease.iterations, ease.smooth_type = 0.5, 20, "LENGTH_WEIGHTED"
+    ease.rest_source = "ORCO"
+    # Skin that the shorts cover is left out, so no pose can push it through the cloth.
+    # It carries on a little way up inside, slimmer, or a camera down by the floor looks up his shorts at a torn edge.
+    co = _coords(body.data)
+    thigh = np.abs(co[:, 0]) < 0.235
+    hip, knee = np.array(LEG[0]), np.array(LEG[1])
+    middle = knee + (hip - knee) * ((co[:, 2] - knee[2]) / (hip[2] - knee[2]))[:, None]
+    middle[:, 0] *= np.sign(co[:, 0])
+    slim = 0.22 * thigh * _smoothstep(hem + 0.008, hem + 0.035, co[:, 2]) * _smoothstep(0.92, 0.82, co[:, 2])  # fmt: skip
+    co[:, :2] += slim[:, None] * (middle - co)[:, :2]
+    _set_coords(body.data, co)
+    under = (co[:, 2] < waist - 0.025) & (co[:, 2] > _thigh_cut(co)) & thigh
+    group = body.vertex_groups.new(name="under_shorts")
+    group.add(np.flatnonzero(under).tolist(), 1.0, "REPLACE")
+    hide = body.modifiers.new("under_shorts", "MASK")
+    hide.vertex_group, hide.invert_vertex_group = group.name, True
+    hide.show_viewport = False  # only in the picture: check.py still measures the whole of him
     return [shorts]
+
+
+def _hang(mesh: bpy.types.Mesh, waist: float, hem: float) -> None:
+    """Satin hangs. It falls from the widest part of him to the hem, and goes straight across every hollow on the way."""
+    co, step = _coords(mesh), 0.01
+    xs, zs = np.arange(-0.27, 0.275, step), np.arange(waist, hem - 0.10, -step)
+    col = np.rint((co[:, 0] - xs[0]) / step).astype(int).clip(0, len(xs) - 1)
+    row = np.rint((waist - co[:, 2]) / step).astype(int).clip(0, len(zs) - 1)
+    normal = _normals(mesh)
+    for way in (1, -1):  # behind him, then in front
+        deep = np.full((len(zs), len(xs)), -np.inf)
+        np.maximum.at(deep, (row, col), way * co[:, 1])
+        if way == -1:  # in front it spans from thigh to thigh
+            deep[(zs < 0.95)[:, None] & (np.abs(xs) < 0.06)[None, :]] = -np.inf
+        for r in range(len(zs)):
+            seen = np.flatnonzero(np.isfinite(deep[r]))
+            hull: list[int] = []
+            for c in seen.tolist():
+                while len(hull) > 1 and (deep[r, hull[-1]] - deep[r, hull[-2]]) * (
+                    c - hull[-2]
+                ) <= (deep[r, c] - deep[r, hull[-2]]) * (hull[-1] - hull[-2]):
+                    hull.pop()
+                hull.append(c)
+            deep[r] = np.interp(np.arange(len(xs)), hull, deep[r, hull])
+            if r:
+                deep[r] = np.maximum(deep[r], deep[r - 1] - 0.0012)
+        for _ in range(3):
+            soft = np.pad(deep, 1, mode="edge")
+            deep = (
+                soft[:-2, 1:-1] + soft[2:, 1:-1] + soft[1:-1, :-2] + soft[1:-1, 2:] + 4 * deep
+            ) / 8
+        x, z = (co[:, 0] - xs[0]) / step, (waist - co[:, 2]) / step
+        c, r = (
+            np.floor(x).astype(int).clip(0, len(xs) - 2),
+            np.floor(z).astype(int).clip(0, len(zs) - 2),
+        )
+        u, v = (x - c).clip(0, 1), (z - r).clip(0, 1)
+        cloth = (deep[r, c] * (1 - u) + deep[r, c + 1] * u) * (1 - v) + (
+            deep[r + 1, c] * (1 - u) + deep[r + 1, c + 1] * u
+        ) * v
+        much = _smoothstep(0.10, 0.60, way * normal[:, 1]) * _smoothstep(
+            waist - 0.01, waist - 0.05, co[:, 2]
+        )
+        if way == -1:  # and between his legs it turns back underneath him
+            between = _smoothstep(0.085, 0.035, np.abs(co[:, 0]))
+            much *= 1 - 0.85 * between * _smoothstep(0.89, 0.80, co[:, 2])
+        co[:, 1] += much * (way * cloth - co[:, 1])
+    _set_coords(mesh, co)
+    _smooth(mesh, np.ones(len(co)), 14)
+    # The seam between the legs is where the two sides meet, and the cloth bunches.
+    seam = _smoothstep(0.075, 0.03, np.abs(co[:, 0])) * _smoothstep(0.68, 0.74, co[:, 2]) * _smoothstep(0.93, 0.86, co[:, 2])  # fmt: skip
+    _smooth(mesh, seam, 160)
 
 
 def _own_leg(shorts: bpy.types.Object) -> None:
@@ -643,6 +736,10 @@ def _gloves(name: str, rig: bpy.types.Object) -> list[bpy.types.Object]:
         # thumb. (At rest it is the other way, so measure it in a guard.)
         for v in bm.verts:
             up = min(1, max(0, -v.co.y / 0.08))
+            if (
+                v.co.y < -0.070
+            ):  # a thicker rim, so that his arm goes into the end of it and not through its corner
+                v.co.x, v.co.z = 1.08 * v.co.x, 1.08 * v.co.z
             v.co.x = v.co.x * 0.93 - sign * 0.0050 * up
             v.co.z -= 0.0102 * up
         mesh = bpy.data.meshes.new(f"{name}_cuff.{side}")
@@ -759,10 +856,7 @@ def build(
     hidden = (np.abs(co[:, 0]) > 0.24) & (co[:, 2] < 0.862) & (co[:, 2] > 0.6)
     hidden |= co[:, 2] > np.where(co[:, 1] < -0.05, NECK_CUT - 0.025, NECK_CUT)
     hidden |= co[:, 2] < 0.175
-    above = 0.645 - 0.055 * _smoothstep(
-        0.10, 0.06, np.abs(co[:, 0])
-    )  # the inside of the thigh, nearly to the hem
-    hidden |= (co[:, 2] < 0.985) & (co[:, 2] > above) & (np.abs(co[:, 0]) < 0.235)
+    hidden |= (co[:, 2] < 0.985) & (co[:, 2] > _thigh_cut(co)) & (np.abs(co[:, 0]) < 0.235)
     bm = bmesh.new()
     bm.from_mesh(body.data)
     bm.verts.ensure_lookup_table()

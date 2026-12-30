@@ -167,13 +167,14 @@ JAB = replace(
 )  # fmt: skip
 COCKED = replace(
     GUARD, hips=(0.10, 0.02, 0.745), hips_turn=-46, twist=-18, bend=20, look=56, chin=15,
-    left=(0.36, 0.16, 1.27), right=(0.06, -0.17, 1.30), right_elbow=(-0.6, -0.6, -0.7), left_fist=-15, right_fist=-40,
+    left=(0.46, 0.17, 1.27), left_elbow=(-0.1, 0.9, -0.8), right=(0.06, -0.17, 1.30), right_elbow=(-0.6, -0.6, -0.7),
+    left_fist=-15, right_fist=-40,
     left_foot=(0.36, 0.17, 0), right_heel=30,
 )  # fmt: skip
 STRAIGHT = Pose(  # the back hand, with everything behind it
     hips=(0.14, -0.02, 0.79), hips_turn=42, hips_tilt=6, bend=12, twist=36, chin=12, look=-64,
     right=(0.86, -0.115, 1.505), right_elbow=(-0.2, -0.7, -0.7), right_shoulder=(24, 14), right_fist=25,
-    left=(0.20, 0.17, 1.40), left_elbow=(-0.1, 0.5, -1), left_fist=-20,
+    left=(0.20, 0.17, 1.40), left_elbow=(-0.8, 0.4, -0.6), left_fist=-20,
     right_foot=(-0.42, -0.17, 0), right_toes=48 - 90, right_heel=36, left_foot=(0.27, 0.19, 0), left_toes=-10,
 )  # fmt: skip
 SHELL = Pose(  # front hand low across the belt, back hand by the chin, weight behind
@@ -237,7 +238,7 @@ HELD = Pose(  # and the man inside them
 )  # fmt: skip
 TIED_UP = replace(  # the same from close to: his near arm clamped over the other man's, and their heads side by side
     HOLDING, hips=(-0.04, 0, 0.785), bend=20, tip=-9, cock=-6, chin=16, look=-14,
-    left=(0.46, 0.26, 1.20), left_elbow=(0.1, 1, -0.05), left_fist=-70,
+    left=(0.46, 0.34, 1.20), left_elbow=(0.1, 1, -0.05), left_fist=-70,
     right=(0.50, -0.10, 1.22), right_elbow=(0.15, -1, -0.1), right_fist=-70,
 )  # fmt: skip
 TRAPPED = replace(  # and the man inside that
@@ -274,9 +275,10 @@ DUCK = replace(
     bend=30,
     tip=-6,
     chin=4,
-    left=(0.26, 0.02, 0.98),
+    left=(0.44, 0.10, 1.02),
+    left_elbow=(0.2, 1.0, -0.3),
     left_fist=20,
-    right=(0.19, -0.08, 1.20),
+    right=(0.34, -0.12, 1.20),
 )
 SEATED = Pose(  # on the stool, elbows on his knees, too tired to sit up
     hips=(-0.06, 0, 0.52), bend=27, chin=14,
@@ -337,12 +339,12 @@ def southpaw(pose: Pose) -> Pose:
 
 _STEPPED = replace(
     COCKED, left=(0.47, 0.17, 1.24), right=(0.43, -0.18, 1.24), right_elbow=(-0.1, -1, -0.7),
-    left_fist=-10, right_fist=-30, chin=-4,  # his eyes stay up, or from outside it could be the back of his head
+    left_elbow=(-0.1, 0.5, -1), left_fist=-10, right_fist=-30, chin=-4,  # his eyes stay up, or from outside it could be the back of his head
 )  # fmt: skip
 LOADED = {
     "back": replace(  # the back shoulder drops away
         _STEPPED, hips=(0.05, 0.0, 0.755), hips_turn=-36, twist=-10, tip=-14, bend=14, look=44, cock=8,
-        right_shoulder=(-16, -10), left_shoulder=(16, 10),
+        right_shoulder=(-16, -10), left_shoulder=(16, 10), left=(0.469, 0.178, 1.246), left_elbow=(0.0, 1.0, -0.8),
     ),
     "front": replace(  # the front shoulder does
         _STEPPED, hips=(0.08, 0.02, 0.750), hips_turn=-18, twist=24, tip=13, bend=17, look=-4, cock=-8,
@@ -355,7 +357,7 @@ LOADED = {
 }  # fmt: skip
 BODY = replace(  # the back hand again, under the elbows
     STRAIGHT, hips=(0.16, -0.02, 0.655), bend=36, chin=-8, right=(0.80, -0.10, 1.02), right_shoulder=(24, 4),
-    left=(0.24, 0.17, 1.22), left_foot=(0.34, 0.19, 0),
+    left=(0.52, 0.16, 1.22), left_foot=(0.34, 0.19, 0),
 )  # fmt: skip
 EYES_UP = replace(  # hands where he can see over them, for a camera behind his eyes
     SHELL, bend=6, twist=-6, hips_turn=-34, look=40, chin=6,

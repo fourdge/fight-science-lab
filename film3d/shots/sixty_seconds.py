@@ -15,7 +15,7 @@ import bpy
 import moves
 import stage
 import team
-from exchange import LEFT, RIGHT, Exchange, drawn_at, on_twos, put, reaches
+from exchange import LEFT, RIGHT, Exchange, apart_cm, drawn_at, on_twos, put, reaches
 from mathutils import Matrix, Vector
 from moves import clip, go, southpaw
 from scales import stand
@@ -34,7 +34,7 @@ BEHIND_POST = (
 ON_HIS_NECK = Vector((-0.062, -0.062, 0))  # the ice, from the middle of his neck
 MOUTH = Vector((0, 0, 0.045))  # from the point of his chin
 SPOUT = Vector((0, 0, 0.158))  # from the middle of the bottle
-LEANS = 16  # degrees, to reach him
+LEANS = 24  # degrees, to reach him
 SMALL = 0.27  # how big a chess piece is, next to a man
 RING = 0.37  # the chalk circle each piece stands in
 # Seconds a page. Every other flip-book turns ten a second. Two of them end in a punch, which would jump at that.
@@ -90,8 +90,14 @@ class TheStool:
         self.start, self.end = beat.start, beat.end
         self.legs, self.up = beat.lines[1], beat.lines[1] + 1.5
         self.drink = w.cue("water")
-        offers = replace(team.KNEELING, right=(0.44, -0.06, 0.98), right_fist=-62)
-        self.kneels = beside(offers, 122, 0.72)
+        # His knee is out to the side, or it would go through the leg of the man on the stool.
+        offers = replace(
+            team.KNEELING, right=(0.44, -0.06, 0.98), right_fist=-62, left=(0.32, 0.26, 0.80),
+            left_foot=(0.14, 0.33, 0),
+        )  # fmt: skip
+        self.kneels = beside(offers, 116, 0.72)
+        # His other hand is on his own knee, clear of the man on the stool.
+        self.leans = replace(team.BENDING, right=(0.12, -0.30, 0.66), right_elbow=(-0.8, -0.8, 0))
         self.path = Flight(
             (self.start, near(88, 2.15, 1.05), (-2.14, -2.36, 0.90), 38),
             (3.4, near(68, 2.05, 0.92), (-2.14, -2.30, 0.86), 38),
@@ -136,7 +142,7 @@ class TheStool:
         )
         w.men["a"].apply(moves.alive(southpaw(put(eager, 1.95, 1.95, -45)), now, 1.6))
         front = moves.alive(self.kneels, now, 0.55, 0.0)
-        side = moves.alive(beside(team.BENDING, 214, 0.60, 8), now, 0.55, 1.9)
+        side = moves.alive(beside(self.leans, 214, 0.60, 8), now, 0.55, 1.9)
         if not w.bare:
             self.bottle.hold(self.drinks(w.team[0], front, spots, lift))
             leaning = on_his_neck(w, side, self.ice, spots)
@@ -175,6 +181,11 @@ class TheStool:
         return {
             "from_deg": turn[0],
             "to_deg": turn[1],
+            "legs_apart_cm": min(
+                apart_cm(trainer, f"leg.{a}", self.world.men["b"], f"leg.{b}")
+                for a in "LR"
+                for b in "LR"
+            ),
             "water_to_mouth_cm": 100 * (spout - his["chin"] - MOUTH).length,
         }
 
@@ -208,7 +219,7 @@ class OneMinute:
         )
         if not w.bare:
             stage.light((3.2, -3.0, 6.0), 3.2, 0.26)
-            arena.stool(SEAT * 1.02, FACING)
+            arena.stool(SEAT * 1.02, FACING, bucket=0.50)  # clear of the second man's feet
             self.stool = bpy.data.objects["stool"]
             self.towel, self.padding = team.towel(), Padding()
 
@@ -478,7 +489,7 @@ class YourCall:
         )
         if not w.bare:
             stage.light((-3.4, -2.6, 6.4), 3.2, 0.24)
-            arena.stool(SEAT * 1.02, FACING)
+            arena.stool(SEAT * 1.02, FACING, bucket=0.50)  # clear of the second man's feet
             self.ice, self.towel, self.padding = team.ice(), team.towel(), Padding()
 
     def frame(self, t: float) -> None:
@@ -563,7 +574,7 @@ class TwoDoors:
         s, m = self.start, moves
         self.rises = moves.Track([
             moves.Key(s + 0.25, put(replace(m.SEATED_BACK, chin=1, bend=-3), SEAT.x, SEAT.y, FACING)),
-            moves.Key(s + 0.85, put(replace(m.SEATED, hips=(0.16, 0, 0.62), bend=34), SEAT.x, SEAT.y, FACING)),
+            moves.Key(s + 0.85, put(replace(m.SEATED, hips=(0.16, 0, 0.62), bend=34, left=(0.46, 0.22, 0.72), right=(0.46, -0.22, 0.71)), SEAT.x, SEAT.y, FACING)),
             moves.Key(s + 1.55, put(m.GUARD, SEAT.x + 0.10, SEAT.y + 0.10, FACING)),
             moves.Key(s + 2.3, put(m.SHELL, SEAT.x + 0.10, SEAT.y + 0.10, FACING)),
         ], w.scale("b"))  # fmt: skip

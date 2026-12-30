@@ -137,8 +137,8 @@ def _ring(sides: str) -> None:
     _object("skirt", bm, SKIRT, WHITE)
 
 
-def stool(at: Vector, facing: float) -> None:
-    """A corner stool, a bucket beside it, and a bottle."""
+def stool(at: Vector, facing: float, bucket: float = -0.50) -> None:
+    """A corner stool, a bucket that far to his left (or his right, below 0), and a bottle."""
     bm = bmesh.new()
     turn = Matrix.Rotation(math.radians(facing), 4, "Z")
     place = Matrix.Translation(at) @ turn
@@ -153,7 +153,7 @@ def stool(at: Vector, facing: float) -> None:
             Vector((0.19 * math.cos(a), 0.19 * math.sin(a), 0.0)),
         )
         _tube(bm, [place @ top, place @ foot], 0.012)
-    side = place @ Vector((-0.50, 0.12, 0))
+    side = place @ Vector((bucket, 0.12, 0))
     bmesh.ops.create_cone(
         bm, cap_ends=False, segments=24, radius1=0.115, radius2=0.15, depth=0.27,
         matrix=Matrix.Translation(side + Vector((0, 0, 0.135))),

@@ -117,15 +117,53 @@ def _frame(along: Vector, side: Vector) -> Matrix:
 
 
 def _two_bones(
-    root: Vector, target: Vector, upper: float, lower: float, pole: Vector
+    root: Vector, target: Vector, upper: float, lower: float, pole: Vector, tightest: float = 0
 ) -> tuple[Vector, Vector]:
-    """Where the elbow or knee goes, and where the wrist or ankle really ends up."""
+    """Where the elbow or knee goes, and where the wrist or ankle really ends up.
+
+    It never folds tighter than `tightest` degrees, or a forearm would go inside its own upper arm.
+    """
     line = target - root
-    far = min(max(line.length, abs(upper - lower) + 1e-4), (upper + lower) * 0.9995)
+    least = math.sqrt(upper**2 + lower**2 - 2 * upper * lower * math.cos(math.radians(tightest)))
+    far = min(max(line.length, least + 1e-4), (upper + lower) * 0.9995)
     line = line.normalized()
     along = (upper**2 - lower**2 + far**2) / (2 * far)
     out = (pole - line * pole.dot(line)).normalized()
     return root + line * along + out * math.sqrt(max(upper**2 - along**2, 0.0)), root + line * far
+
+
+# His trunk at rest, from the waist to the collarbones: height, half its width, how far its front and its back are from
+# the middle. Measured from the body (fighter.py).
+TRUNK = (
+    (0.98, 1.06, 1.10, 1.14, 1.18, 1.22, 1.26, 1.30, 1.34, 1.38, 1.42),
+    (0.155, 0.150, 0.153, 0.165, 0.175, 0.181, 0.177, 0.171, 0.150, 0.130, 0.100),
+    (0.139, 0.143, 0.152, 0.153, 0.136, 0.138, 0.135, 0.119, 0.097, 0.072, 0.050),
+    (0.066, 0.076, 0.089, 0.096, 0.106, 0.117, 0.123, 0.116, 0.110, 0.095, 0.077),
+)
+# How far the middle of an arm has to stay off the skin: so much of the way along it, so many metres.
+ELBOW_ROOM = ((-0.25, 0.006), (0.0, 0.030), (0.35, 0.030), (0.70, 0.028), (1.0, 0.024))
+KNUCKLES = 0.108  # from the wrist to the middle of the fist, in line with the forearm
+FOLDED = 34  # degrees between the two halves of an arm bent as far as a real one goes
+# A glove: so far from the wrist, and how thick it is there. Then how far the middle of it has to stay off his chest, his
+# face, his other upper arm, his other forearm and his other glove.
+GLOVE = ((0.05, 0.65), (0.10, 1.0), (0.15, 0.95))
+GLOVE_ROOM = {"chest": 0.050, "head": 0.046, "upper": 0.080, "fore": 0.072, "glove": 0.088}
+HEAD = (Vector((0, -0.052, 1.565)), (0.082, 0.108, 0.125))  # its middle and half its size, at rest
+
+
+def _clear_of_trunk(q: Vector) -> tuple[float, Vector]:
+    """How far a point is from the skin of the resting trunk (below 0, inside it), and which way is out."""
+    z = max(TRUNK[0][0], min(TRUNK[0][-1], q.z))
+    i = max(0, min(len(TRUNK[0]) - 2, sum(h <= z for h in TRUNK[0]) - 1))
+    k = (z - TRUNK[0][i]) / (TRUNK[0][i + 1] - TRUNK[0][i])
+    wide, front, back = (row[i] + k * (row[i + 1] - row[i]) for row in TRUNK[1:])
+    middle, deep = (back - front) / 2, (back + front) / 2
+    x, y = q.x / wide, (q.y - middle) / deep
+    size = (abs(x) ** 3 + abs(y) ** 3) ** (1 / 3)
+    if size < 1e-3:
+        return -min(wide, deep), Vector((0, -1, 0))
+    out = Vector((x * abs(x) / wide, y * abs(y) / deep, 0)).normalized()
+    return math.hypot(q.x, q.y - middle) * (1 - 1 / size), out
 
 
 class Joints:
@@ -141,6 +179,120 @@ class Joints:
         self.stretch = float(rig.get("arm_stretch", 1.0))
         for bone in rig.pose.bones:
             bone.rotation_mode = "QUATERNION"
+
+    def _off_his_body(self, point: Vector, placed: dict[str, Matrix]) -> tuple[float, Vector]:
+        """How far a point is from the skin of his own trunk as it is bent now, and which way is out."""
+        nearest = (1.0, Vector((0, -1, 0)))
+        for name in ("belly", "chest", "upper_chest"):
+            q = self.rest[name] @ placed[name].inverted() @ point
+            above = q.z - self.tail[name].z
+            if self.head[name].z - 0.03 <= q.z and above <= (0.10 if name == "upper_chest" else 0.01):  # fmt: skip
+                gap, out = _clear_of_trunk(q)
+                if name == "upper_chest" and above > gap:  # over his collarbones, the way out is up
+                    side = max(gap, 0.0)
+                    gap = math.hypot(side, above) if above > 0 else above
+                    out = (out * side + Vector((0, 0, 1)) * max(above, 0.001)).normalized()
+                if gap < nearest[0]:
+                    turn = placed[name].to_3x3() @ self.rest[name].to_3x3().inverted()
+                    nearest = (gap, (turn @ out).normalized())
+        return nearest
+
+    def _off_his_head(self, point: Vector, placed: dict[str, Matrix]) -> tuple[float, Vector]:
+        """The same for his head. The way out leans towards his face, so a glove never comes out behind his ear."""
+        middle, half = HEAD
+        q = self.rest["head"] @ placed["head"].inverted() @ point - middle
+        size = math.sqrt(sum((a / b) ** 2 for a, b in zip(q, half, strict=True)))
+        out = Vector([a / b**2 for a, b in zip(q, half, strict=True)])
+        out = out.normalized() if size > 1e-3 else Vector((0, 0, 0))
+        out = (out + Vector((0, -1, 0)) * 0.6 * max(0.0, 1.2 - size)).normalized()
+        turn = placed["head"].to_3x3() @ self.rest["head"].to_3x3().inverted()
+        return q.length * (1 - 1 / max(size, 0.2)), (turn @ out).normalized()
+
+    def _push(self, wrist: Vector, line: Vector, placed: dict, other: tuple | None) -> Vector:
+        """How far a glove has to move so that it isn't inside his chest, his head or his other arm."""
+        worst: dict[str, Vector] = {}
+        for along, thick in GLOVE:
+            spot = wrist + line * along
+            near = [("chest", *self._off_his_body(spot, placed)), ("head", *self._off_his_head(spot, placed))]  # fmt: skip
+            if other:
+                socket, joint, end, way = other
+                for part, a, b in (("upper", socket, joint), ("fore", joint, end), ("glove", end + way * GLOVE[0][0], end + way * GLOVE[-1][0])):  # fmt: skip
+                    run = b - a
+                    off = spot - a - run * max(0, min(1, (spot - a).dot(run) / run.length_squared))
+                    near.append((part, off.length, off.normalized()))
+            for part, gap, out in near:
+                short = GLOVE_ROOM[part] * thick - gap
+                if short > worst.get(part, Vector((0, 0, 0))).length:
+                    worst[part] = out * short
+        return sum(worst.values(), Vector((0, 0, 0)))
+
+    def _arm(
+        self,
+        socket: Vector,
+        target: Vector,
+        reach: list,
+        asked: Vector,
+        wide: Vector,
+        placed: dict,
+        other: tuple | None,
+    ) -> tuple[Vector, Vector, Vector]:
+        """His elbow, his wrist and the way his elbow points, for a glove that should be at `target`."""
+        upper, fore = reach
+        for _ in range(8):
+            pole = self._tuck(socket, target, reach, asked, wide, placed)
+            joint, fist = _two_bones(socket, target, upper, fore + KNUCKLES, pole, FOLDED)
+            line = (fist - joint).normalized()
+            wrist = joint + line * fore
+            push = self._push(wrist, line, placed, other)
+            if push.length < 0.001:
+                break
+            target = target + push * 0.6
+        return joint, wrist, pole
+
+    def _tuck(
+        self, socket: Vector, target: Vector, reach: list, pole: Vector, wide: Vector, placed: dict
+    ) -> Vector:
+        """Which way his elbow hangs, so that no part of his arm goes through his own body.
+
+        A tightly folded arm can put the elbow inside his chest. Then it swings out to the side, only as far as it has to.
+        """
+        line = (target - socket).normalized()
+        flat = [(p - line * p.dot(line)).normalized() for p in (pole, wide)]
+        out = math.degrees(math.atan2(line.dot(flat[0].cross(flat[1])), flat[0].dot(flat[1])))
+
+        def inside(degrees: float) -> float:
+            way = Matrix.Rotation(math.radians(degrees), 3, line) @ flat[0]
+            elbow, fist = _two_bones(socket, target, reach[0], reach[1] + KNUCKLES, way, FOLDED)
+            wrist = elbow + (fist - elbow).normalized() * reach[1]
+            worst = 0.0
+            for along, room in ELBOW_ROOM:
+                spot = elbow.lerp(wrist if along > 0 else socket, abs(along))
+                worst = max(worst, room - self._off_his_body(spot, placed)[0])
+            return worst
+
+        if inside(0) <= 0:
+            return pole
+
+        def cost(degrees: float) -> float:
+            """A centimetre inside him is as bad as a turn of 30 degrees."""
+            return (100 * inside(degrees)) ** 2 + (degrees / 30) ** 2
+
+        # Only from the way he was asked to hold it towards his side, and no further than the first place that will do, or it
+        # would flip from one side of him to the other.
+        step, best, least = math.copysign(5.0, out), 0.0, cost(0)
+        for n in range(1, int(abs(out) / 5) + 1):
+            now = cost(step * n)
+            if now < least:
+                best, least = step * n, now
+            elif abs(step * n - best) > 16:
+                break
+        low, high = max(0.0, abs(best) - 5), min(abs(out), abs(best) + 5)
+        for _ in range(7):
+            a, b = low + (high - low) / 3, high - (high - low) / 3
+            nearer = cost(math.copysign(a, out)) <= cost(math.copysign(b, out))
+            low, high = (low, b) if nearer else (a, high)
+        degrees = math.copysign((low + high) / 2, out)
+        return Matrix.Rotation(math.radians(degrees), 3, line) @ flat[0]
 
     def apply(self, pose: Pose) -> dict[str, Vector]:
         """Set the skeleton. Returns the points the film cares about, in world space."""
@@ -170,29 +322,28 @@ class Joints:
         spots["chest"] = neck_from
 
         root = placed["upper_chest"] @ rest["upper_chest"].inverted()
-        for side, sign, glove, elbow, fist, shoulder in (
-            ("L", 1, pose.left, pose.left_elbow, pose.left_fist, pose.left_shoulder),
-            ("R", -1, pose.right, pose.right_elbow, pose.right_fist, pose.right_shoulder),
-        ):
-            collar, upper, fore, hand = (
-                f"{b}.{side}" for b in ("collar", "upper_arm", "forearm", "hand")
-            )
-            start = root @ head[collar]
+        arms: dict[str, tuple] = {}
+        asked = {
+            "L": (1, pose.left, pose.left_elbow, pose.left_fist, pose.left_shoulder),
+            "R": (-1, pose.right, pose.right_elbow, pose.right_fist, pose.right_shoulder),
+        }
+        for side, (sign, *_, shoulder) in asked.items():
             swing = (
                 chest
                 @ Matrix.Rotation(math.radians(-sign * shoulder[0]), 3, "Z")
                 @ Matrix.Rotation(math.radians(-sign * shoulder[1]), 3, "Y")
             )
-            socket = place(collar, start, swing)
-            reach = [(tail[b] - head[b]).length * self.stretch for b in (upper, fore)]
-            knuckles, target, pole = 0.108, _v(glove), _v(elbow)
-            wrist = target
-            for _ in range(
-                5
-            ):  # the wrist sits behind the knuckles, along a forearm that depends on the wrist
-                joint, wrist_at = _two_bones(socket, wrist, *reach, pole)
-                wrist = target - (wrist_at - joint).normalized() * knuckles
-            joint, wrist_at = _two_bones(socket, wrist, *reach, pole)
+            arms[side] = (place(f"collar.{side}", root @ head[f"collar.{side}"], swing),)
+        for side in "LRLR":  # twice, because each arm has to stay out of the other
+            sign, glove, elbow = asked[side][:3]
+            socket, across = arms[side][0], arms["R" if side == "L" else "L"]
+            reach = [(tail[f"{b}.{side}"] - head[f"{b}.{side}"]).length * self.stretch for b in ("upper_arm", "forearm")]  # fmt: skip
+            other = (*across[:3], (across[2] - across[1]).normalized()) if len(across) > 1 else None
+            wide = chest @ Vector((0.75 * sign, -0.35, -0.55))
+            arms[side] = (socket, *self._arm(socket, _v(glove), reach, _v(elbow), wide, placed, other))  # fmt: skip
+        for side, (sign, _, _, fist, _) in asked.items():
+            upper, fore, hand = (f"{b}.{side}" for b in ("upper_arm", "forearm", "hand"))
+            socket, joint, wrist_at, pole = arms[side]
             normal_rest = (tail[upper] - head[upper]).cross(tail[fore] - head[fore])
             bent = (joint - socket).cross(wrist_at - joint)
             guide = (joint - socket).cross(pole)  # a nearly straight arm has no bend to read
@@ -258,6 +409,7 @@ class Joints:
             spots[f"foot.{side}"] = ball
             spots[f"knee.{side}"] = knee
 
+        self.placed = placed
         for bone in self.rig.pose.bones:
             up = self.parent[bone.name]
             if up:

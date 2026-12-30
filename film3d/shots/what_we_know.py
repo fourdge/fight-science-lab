@@ -85,6 +85,10 @@ class WhoWins:
 class DontBet(FirstNight):
     """The last thing the bell heard, held still, on paper."""
 
+    def frame(self, t: float) -> None:
+        super().frame(t)
+        stage.wipe("trail")  # nothing moves here, and on paper the streaks look like torn edges
+
     def proof(self) -> dict:
         t = self.world.beat("dont_bet").start
         return {"held_since_the_bell": self.pieces[-1].clock.at(t)[1] is not None}
@@ -127,7 +131,7 @@ class TwoNights:
         """He leans on him, and keeps hitting whatever he can reach."""
         x, m, s = self._pair(-9), moves, self.start
         close = replace(m.GUARD, bend=22, hips=(0.08, 0, 0.755), chin=16)
-        at, back = 0.21, -0.36
+        at, back = 0.29, -0.36
         x.key("a", s - 1, close, at)
         x.key("b", s - 1, hl.ON_THE_ROPES, back)
         self.scored = []

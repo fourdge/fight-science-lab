@@ -141,5 +141,7 @@ One man can be in two rings at once: `a2` and `b2` are the same two men again, f
 - **A thumb has a side.** Gloves are built round the hand inside them, and a test compares them with the bare hands of the body.
   In a guard the thumbs point up and back at his own face. At the end of a straight blow the palm is down. Change a glove or a
   fist and every shot with a man in it has to be filmed again.
+- **Shorts hang.** `_hang` in `fighter.py` drops the cloth straight from the widest part of him to the hem. The skin under them is left out of
+  the picture, so no pose pushes it through, but `check.py` still measures the whole body.
 - **Hair means one man.** `figure_hair_cm` in the matchup file. Everyone else is bald, and other opponents are grey.
 - **Corner voices are never understandable.** We don't put words in real trainers' mouths.

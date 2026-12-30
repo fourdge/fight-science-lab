@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { nameA, nameB, story } from "../film/cast";
 import { theme } from "../theme";
 
-const FADE = "linear-gradient(90deg, transparent 17%, #000 34%), linear-gradient(180deg, transparent 0%, #000 12%)";
+const FADE = "linear-gradient(90deg, transparent 13%, #000 21%), linear-gradient(180deg, transparent 0%, #000 12%)";
 const MILLIONS = Math.round(story.twins.fights_searched / 1_000_000);
 
 /**
@@ -19,10 +19,10 @@ export const Thumbnail: React.FC = () => {
         src={staticFile("design/cover_frozen_punch.jpg")}
         style={{
           position: "absolute",
-          left: 232,
+          left: 320,
           bottom: 0,
-          width: 1200,
-          height: 675,
+          width: 1096,
+          height: 616.5,
           WebkitMaskImage: FADE,
           maskImage: FADE,
           WebkitMaskComposite: "source-in",

@@ -6,6 +6,7 @@ Blender -b -P check.py -- <plan.json> <answers.json>
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -13,11 +14,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import exchange
 import fighter
+import highlights
 import moves
 import numpy as np
 import shoot
 import team
 from mathutils import Vector
+from pose import Pose
 
 
 def _forearms(man) -> dict[str, np.ndarray]:
@@ -96,6 +99,33 @@ def shoulders(man) -> dict[str, float]:
     return ahead
 
 
+def arms(man) -> dict[str, dict[str, float]]:
+    """For every pose in the film, does an arm go through his own body, a glove through his own face, or an elbow fold flat?"""
+    poses = {f"LOADED.{k}": p for k, p in moves.LOADED.items()}
+    for module in (
+        moves,
+        highlights,
+    ):  # a name that starts with _ is only what other poses are made from
+        poses |= {
+            n: p for n, p in vars(module).items() if isinstance(p, Pose) and not n.startswith("_")
+        }
+    seen = {}
+    for name, pose in poses.items():
+        man.apply(pose)
+        for side in "LR":
+            socket, elbow, wrist = (
+                man.placed[f"{b}.{side}"].translation for b in ("upper_arm", "forearm", "hand")
+            )
+            fist = wrist + (wrist - elbow).normalized() * 0.10
+            along = [elbow.lerp(wrist, k / 4) for k in range(5)]
+            seen[f"{name}.{side}"] = {
+                "off_chest_cm": 100 * min(man._off_his_body(p, man.placed)[0] for p in along),
+                "off_face_cm": 100 * man._off_his_head(fist, man.placed)[0],
+                "bend": math.degrees((socket - elbow).angle(wrist - elbow)),
+            }
+    return seen
+
+
 def main() -> None:
     plan_file, out = sys.argv[sys.argv.index("--") + 1 :]
     plan = json.loads(Path(plan_file).read_text())
@@ -111,6 +141,7 @@ def main() -> None:
     }
     answers = {"hair": hair, "gloves": gloves(everyone.men["a"])}
     answers["shoulders"] = shoulders(everyone.men["a"])
+    answers["arms"] = {s: arms(everyone.men[s]) for s in plan["men"]}
     answers["drawn_at"] = [exchange.drawn_at(k / 30, [1.013, 1.55]) for k in range(60)]
     done: dict = {}  # several shots can be one take
     for name, make in shoot.shots(plan["scene"]["scene_id"]).items():

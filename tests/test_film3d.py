@@ -231,6 +231,16 @@ def test_the_gloves_are_on_the_right_way_round(measured):
                 )
 
 
+def test_no_arm_goes_through_his_own_body(measured):
+    """The owner spotted this too: a folded arm put the elbow inside his chest, and a dark lump came out of the skin."""
+    for scene in measured.values():
+        for man, poses in scene["arms"].items():
+            for name, arm in poses.items():
+                assert arm["off_chest_cm"] > 0.5, (man, name, arm)
+                assert arm["off_face_cm"] > 2.5, (man, name, arm)
+                assert arm["bend"] > 33, (man, name, arm)
+
+
 def test_every_punch_has_its_own_shoulder_behind_it(measured):
     """The front-hand hook once turned his body the other way, as if he were throwing the other hand."""
     for scene in measured.values():
@@ -314,6 +324,7 @@ def test_the_shoulders_give_the_punch_away_and_the_gloves_do_not(measured):
     )
     assert 90 < seen["body_shot_height_cm"] < 120
     assert seen["left_misses_by_cm"] > 15  # the last one, once he can read it
+    assert seen["and_his_arm_by_cm"] > 9  # close up, so it can't go through his own left arm either
     assert seen["gloves_differ_cm"] < 1
     lower, dropped = seen["left_shoulder_lower_cm"], seen["shoulders_dropped_cm"]
     assert (
@@ -360,6 +371,7 @@ def test_the_two_wrong_answers_get_him_hit_and_the_third_does_not(measured):
     stool, real, answers = seen["the_stool"], seen["one_minute"], seen["two_doors"]
     assert stool["from_deg"] - stool["to_deg"] > 120  # a third of the way round him, without a cut
     assert stool["water_to_mouth_cm"] < 3  # in the trainer's hand, and at his lips
+    assert stool["legs_apart_cm"] > 12  # he kneels beside his leg, not in it
     # 1981: an orthodox man's right hand, then a left, on another orthodox man.
     assert real["right_to_chin_cm"] < 1 and real["last_left_to_chin_cm"] < 1
     assert real["left_foot_ahead_cm"] > 25 and real["other_left_foot_ahead_cm"] > 25
@@ -417,6 +429,7 @@ def test_the_years_between_are_counted_from_the_two_records(measured):
     # And in the ring they never shared, each has his own front foot forward.
     missed = seen["the_one_they_missed"]
     assert missed["front_foot"] == {"a": "R", "b": "L"} and missed["starts_over_blank_paper"]
+    assert min(missed["trainers_legs_apart_cm"]) > 25  # nobody walks through his own fighter
 
 
 def test_the_body_shots_land_on_his_ribs_and_every_one_leaves_a_mark(measured):
@@ -541,6 +554,8 @@ def test_the_two_nights_are_real_exchanges_that_end_on_the_bell(measured):
         assert min(seen["kept_off_chin_cm"]) > 8  # and what is blocked or missed does not
         # Where time stops on a punch, the glove is on his jaw. It gives way a little, but it is never swallowed by his head.
         assert seen["held_in_cm"] and 1 < min(seen["held_in_cm"]) <= max(seen["held_in_cm"]) < 5
+        # The last two punches land together, and the camera stays on them. One arm goes over the other, not through it.
+        assert len(seen["arms_apart_cm"]) == 1 and seen["arms_apart_cm"][0] > 7
         assert seen["lowest_head_cm"] > 110  # hurt is fine, but nobody goes down
         assert (seen["a_front_foot"], seen["b_front_foot"]) == ("R", "L")
         assert min(seen["landed"].values()) >= 4  # both men have their moments
